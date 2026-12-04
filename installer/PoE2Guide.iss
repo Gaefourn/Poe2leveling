@@ -24,6 +24,7 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\PoE2Guide.exe
+SetupIconFile=..\src\app.ico
 CloseApplications=yes
 RestartApplications=no
 

@@ -815,7 +815,7 @@ namespace PoE2Guide
         NotifyIcon tray;
 
         // ---------- Mise à jour (uniquement sur clic, depuis les GitHub Releases ; aucun échange avec le jeu) ----------
-        public const string AppVersion = "1.0.1";
+        public const string AppVersion = "1.0.2";
         const string UpdateRepo = "Gaefourn/Poe2leveling";
         static readonly string[] UpdateFiles = { "PoE2Guide.exe", "guide.json", "gems.tsv" };
         bool updating;
@@ -954,6 +954,7 @@ namespace PoE2Guide
                 settings.version = 4;
             }
             Text = "PoE2 Guide";
+            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             BackColor = Bg;
             ForeColor = Fg;
             Font = new Font("Segoe UI", settings.fontSize);

@@ -5,7 +5,7 @@ $csc  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $out  = Join-Path $root "dist"
 New-Item -ItemType Directory -Force $out | Out-Null
 
-& $csc /nologo /target:winexe /optimize+ /codepage:65001 `
+& $csc /nologo /target:winexe /optimize+ /codepage:65001 /win32icon:"$root\src\app.ico" `
   /out:"$out\PoE2Guide.exe" `
   /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll `
   "$root\src\PoE2Guide.cs"
