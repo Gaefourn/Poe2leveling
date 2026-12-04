@@ -1,0 +1,14 @@
+# Binaires compilés (publiés via les GitHub Releases, pas dans le repo)
+dist/
+*.exe
+*.old
+*.new
+
+# Données perso de l'utilisateur (réglages, run, historique)
+/*.json
+/*.csv
+/gems.tsv
+/layouts/
+
+# Cartes de layout (images de sites tiers, fonction retirée)
+src/layouts/
