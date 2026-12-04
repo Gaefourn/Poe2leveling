@@ -37,6 +37,7 @@ Name: "desktopicon"; Description: "Créer un raccourci sur le Bureau"; GroupDesc
 [Files]
 Source: "..\dist\PoE2Guide.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\dist\guide.json"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dist\guide.en.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\dist\gems.tsv"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]

@@ -210,16 +210,165 @@ namespace PoE2Guide
         }
     }
 
+    // ---------- Menus au thème Path of Exile : fond sombre, filets dorés, texte parchemin ----------
+    public class PoeMenuRenderer : ToolStripProfessionalRenderer
+    {
+        public static readonly Color BgTop = Color.FromArgb(26, 21, 16), BgBot = Color.FromArgb(12, 10, 8);
+        public static readonly Color Gold = Color.FromArgb(175, 140, 80), GoldDim = Color.FromArgb(95, 75, 45);
+        public static readonly Color GoldLight = Color.FromArgb(240, 215, 150), Text = Color.FromArgb(205, 192, 165), TextDim = Color.FromArgb(115, 105, 90);
+        public static readonly Color HiTop = Color.FromArgb(78, 38, 22), HiBot = Color.FromArgb(44, 20, 12);
+
+        public PoeMenuRenderer() : base(new PoeColors()) { RoundedEdges = false; }
+
+        class PoeColors : ProfessionalColorTable
+        {
+            public override Color ToolStripDropDownBackground { get { return BgBot; } }
+            public override Color ImageMarginGradientBegin { get { return BgBot; } }
+            public override Color ImageMarginGradientMiddle { get { return BgBot; } }
+            public override Color ImageMarginGradientEnd { get { return BgBot; } }
+            public override Color MenuBorder { get { return Gold; } }
+            public override Color MenuItemBorder { get { return Gold; } }
+            public override Color MenuItemSelected { get { return HiTop; } }
+            public override Color SeparatorDark { get { return GoldDim; } }
+            public override Color SeparatorLight { get { return BgBot; } }
+        }
+
+        public static bool IsHeader(ToolStripItem it) { string t = it.Tag as string; return t == "header" || t == "title"; }
+        public static bool IsTitle(ToolStripItem it) { return "title" == it.Tag as string; }
+
+        protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+        {
+            Rectangle r = new Rectangle(Point.Empty, e.ToolStrip.Size);
+            using (System.Drawing.Drawing2D.LinearGradientBrush b = new System.Drawing.Drawing2D.LinearGradientBrush(r, BgTop, BgBot, 90f))
+                e.Graphics.FillRectangle(b, r);
+        }
+
+        protected override void OnRenderImageMargin(ToolStripRenderEventArgs e) { }
+
+        protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+        {
+            Rectangle r = new Rectangle(0, 0, e.ToolStrip.Width - 1, e.ToolStrip.Height - 1);
+            using (Pen p = new Pen(Gold)) e.Graphics.DrawRectangle(p, r);
+            r.Inflate(-2, -2);
+            using (Pen p = new Pen(GoldDim)) e.Graphics.DrawRectangle(p, r);
+            // petits losanges dorés dans les coins
+            foreach (Point c in new Point[] { new Point(2, 2), new Point(r.Right, 2), new Point(2, r.Bottom), new Point(r.Right, r.Bottom) })
+                Diamond(e.Graphics, c, 3, Gold);
+        }
+
+        static void Diamond(Graphics g, Point c, int s, Color col)
+        {
+            System.Drawing.Drawing2D.SmoothingMode old = g.SmoothingMode;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            using (SolidBrush b = new SolidBrush(col))
+                g.FillPolygon(b, new Point[] { new Point(c.X, c.Y - s), new Point(c.X + s, c.Y), new Point(c.X, c.Y + s), new Point(c.X - s, c.Y) });
+            g.SmoothingMode = old;
+        }
+
+        protected override void OnRenderMenuItemBackground(ToolStripItemRenderEventArgs e)
+        {
+            Rectangle r = new Rectangle(3, 0, e.Item.Width - 6, e.Item.Height);
+            if (IsHeader(e.Item))
+            {
+                // Titre de section : ── ◆ TEXTE ◆ ──
+                Size ts = TextRenderer.MeasureText(e.Item.Text, e.Item.Font);
+                int mid = r.Top + r.Height / 2 + 1, cx = r.Left + r.Width / 2;
+                int x1 = cx - ts.Width / 2 - 10, x2 = cx + ts.Width / 2 + 10;
+                using (System.Drawing.Drawing2D.LinearGradientBrush b = new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(r.Left + 6, mid, Math.Max(1, x1 - r.Left - 6), 1), Color.FromArgb(0, Gold), Gold, 0f))
+                    e.Graphics.FillRectangle(b, r.Left + 6, mid, Math.Max(1, x1 - r.Left - 6), 1);
+                using (System.Drawing.Drawing2D.LinearGradientBrush b = new System.Drawing.Drawing2D.LinearGradientBrush(new Rectangle(x2, mid, Math.Max(1, r.Right - 6 - x2), 1), Gold, Color.FromArgb(0, Gold), 0f))
+                    e.Graphics.FillRectangle(b, x2, mid, Math.Max(1, r.Right - 6 - x2), 1);
+                Diamond(e.Graphics, new Point(x1 + 4, mid), 3, Gold);
+                Diamond(e.Graphics, new Point(x2 - 4, mid), 3, Gold);
+                return;
+            }
+            if (!e.Item.Selected || !e.Item.Enabled) return;
+            using (System.Drawing.Drawing2D.LinearGradientBrush b = new System.Drawing.Drawing2D.LinearGradientBrush(r, HiTop, HiBot, 90f))
+                e.Graphics.FillRectangle(b, r);
+            using (Pen p = new Pen(Gold)) e.Graphics.DrawRectangle(p, r.X, r.Y, r.Width - 1, r.Height - 1);
+        }
+
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+        {
+            if (IsHeader(e.Item))
+            {
+                Rectangle r = new Rectangle(0, 0, e.Item.Width, e.Item.Height);
+                TextRenderer.DrawText(e.Graphics, e.Item.Text, e.Item.Font, r, IsTitle(e.Item) ? GoldLight : Gold, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                return;
+            }
+            e.TextColor = !e.Item.Enabled ? TextDim : e.Item.Selected ? GoldLight : Text;
+            base.OnRenderItemText(e);
+        }
+
+        protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
+        {
+            Rectangle r = e.ImageRectangle;
+            Diamond(e.Graphics, new Point(r.Left + r.Width / 2, r.Top + r.Height / 2), Math.Max(3, r.Height / 4), GoldLight);
+        }
+
+        protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
+        {
+            e.ArrowColor = e.Item != null && e.Item.Selected ? GoldLight : Gold;
+            base.OnRenderArrow(e);
+        }
+
+        protected override void OnRenderSeparator(ToolStripSeparatorRenderEventArgs e)
+        {
+            int y = e.Item.Height / 2, w = e.Item.Width;
+            Rectangle r = new Rectangle(12, y, Math.Max(1, w - 24), 1);
+            using (System.Drawing.Drawing2D.LinearGradientBrush b = new System.Drawing.Drawing2D.LinearGradientBrush(r, Color.FromArgb(0, GoldDim), GoldDim, 0f))
+            {
+                System.Drawing.Drawing2D.ColorBlend cb = new System.Drawing.Drawing2D.ColorBlend();
+                cb.Colors = new Color[] { Color.FromArgb(0, GoldDim), GoldDim, Color.FromArgb(0, GoldDim) };
+                cb.Positions = new float[] { 0f, 0.5f, 1f };
+                b.InterpolationColors = cb;
+                e.Graphics.FillRectangle(b, r);
+            }
+        }
+
+        // Applique police + marges à un menu et à tous ses sous-menus
+        public static void Style(ToolStrip ts, Font itemFont, Font headerFont)
+        {
+            ts.Renderer = new PoeMenuRenderer();
+            ts.Font = itemFont;
+            ts.Padding = new Padding(4, 6, 4, 6);
+            foreach (ToolStripItem it in ts.Items)
+            {
+                if (IsTitle(it)) { it.Font = new Font(headerFont.FontFamily, headerFont.Size + 3f, FontStyle.Bold); it.Padding = new Padding(0, 4, 0, 4); }
+                else if (IsHeader(it)) { it.Font = headerFont; it.Padding = new Padding(0, 6, 0, 2); }
+                else it.Font = itemFont;
+                ToolStripMenuItem mi = it as ToolStripMenuItem;
+                if (mi != null && mi.HasDropDownItems) Style(mi.DropDown, itemFont, headerFont);
+            }
+        }
+
+        public static ToolStripMenuItem Header(string text)
+        {
+            ToolStripMenuItem h = new ToolStripMenuItem(text.ToUpperInvariant());
+            h.Tag = "header"; h.Enabled = false;
+            return h;
+        }
+        public static ToolStripMenuItem Title(string text)
+        {
+            ToolStripMenuItem h = Header(text);
+            h.Tag = "title";
+            return h;
+        }
+    }
+
     // Lignes "libellé + regex" du bloc VENDOR ; clic sur une ligne = copie la regex (à coller soi-même dans la recherche du vendor)
     public class VendorRows : Control
     {
         public List<KeyValuePair<string, string>> Rows = new List<KeyValuePair<string, string>>();
         public Font LabelFont, RegexFont;
         public Color LabelColor = Color.Gold, RegexColor = Color.White, CopiedColor = Color.LightGreen;
-        public int PadX = 10, PadY = 3, Gap = 4;
+        public int PadX = 10, PadY = 3, Gap = 4, BtnW = 28;
         public event Action<string> RowClicked;
         int copied = -1; readonly Timer t = new Timer();
         List<Rectangle> rects = new List<Rectangle>();
+        Font iconFont;
+        public string CopiedText = "✔ Copié : Ctrl+V dans la recherche du vendor";
+        static string RowIcon(string key) { return key.StartsWith("Armes") || key.StartsWith("Weapons") ? "⚔" : key.StartsWith("Armure") || key.StartsWith("Armour") ? "🛡" : "⧉"; }
 
         public VendorRows()
         {
@@ -233,11 +382,11 @@ namespace PoE2Guide
 
         int RowH(int width, KeyValuePair<string, string> r)
         {
-            return LabelH(width, r.Key + "   ✔ copié, Ctrl+V au vendor") + TextH(width, r.Value, RegexFont) + Gap;
+            return LabelH(width, r.Key) + TextH(width, r.Value, RegexFont) + Gap;
         }
         int TextH(int width, string s, Font f)
         {
-            return TextRenderer.MeasureText(s, f, new Size(Math.Max(50, width - PadX * 2), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height;
+            return TextRenderer.MeasureText(s, f, new Size(Math.Max(50, width - PadX * 2 - BtnW), int.MaxValue), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix).Height;
         }
         int LabelH(int width, string s) { return TextH(width, s, LabelFont); }
 
@@ -253,16 +402,22 @@ namespace PoE2Guide
         {
             e.Graphics.Clear(BackColor);
             rects.Clear();
-            int y = PadY, w = Width - PadX * 2;
+            int y = PadY, w = Width - PadX * 2 - BtnW, tx = PadX + BtnW;
             for (int i = 0; i < Rows.Count; i++)
             {
                 KeyValuePair<string, string> r = Rows[i];
                 int h = RowH(Width, r);
                 rects.Add(new Rectangle(0, y, Width, h));
-                string lab = r.Key + (i == copied ? "   ✔ copié, Ctrl+V au vendor" : "   ⧉");
-                int lh = LabelH(Width, r.Key + "   ✔ copié, Ctrl+V au vendor");
-                TextRenderer.DrawText(e.Graphics, lab, LabelFont, new Rectangle(PadX, y, w, lh), i == copied ? CopiedColor : LabelColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
-                TextRenderer.DrawText(e.Graphics, r.Value, RegexFont, new Rectangle(PadX, y + lh, w, h - lh), RegexColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                // Icône du bouton correspondant de la barre du haut (⚔ / 🛡), à gauche, centrée sur la ligne
+                int bs = BtnW - 6, by = y + Math.Max(0, (h - Gap - bs) / 2);
+                Rectangle br = new Rectangle(PadX - 4, by, bs, bs);
+                if (iconFont == null || iconFont.Size != LabelFont.Size) iconFont = new Font("Segoe UI Emoji", LabelFont.Size);
+                TextRenderer.DrawText(e.Graphics, i == copied ? "✔" : RowIcon(r.Key), iconFont, br, i == copied ? CopiedColor : LabelColor,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.NoPadding);
+                string lab = i == copied ? CopiedText : r.Key;
+                int lh = LabelH(Width, r.Key);
+                TextRenderer.DrawText(e.Graphics, lab, LabelFont, new Rectangle(tx, y, w, lh), i == copied ? CopiedColor : LabelColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                TextRenderer.DrawText(e.Graphics, r.Value, RegexFont, new Rectangle(tx, y + lh, w, h - lh), RegexColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
                 y += h;
             }
         }
@@ -332,7 +487,7 @@ namespace PoE2Guide
             e.Graphics.DrawImage(imgs[idx], ClientRectangle);
             if (imgs.Count > 1)
                 using (Font f = new Font("Segoe UI", 10f, FontStyle.Bold))
-                    TextRenderer.DrawText(e.Graphics, (idx + 1) + "/" + imgs.Count + "  (clic = suivante)", f, new Point(8, Height - 26), Color.FromArgb(240, 215, 150), Color.Black);
+                    TextRenderer.DrawText(e.Graphics, (idx + 1) + "/" + imgs.Count + "  (click = next)", f, new Point(8, Height - 26), Color.FromArgb(240, 215, 150), Color.Black);
         }
 
         protected override void OnMouseUp(MouseEventArgs e)
@@ -358,6 +513,17 @@ namespace PoE2Guide
         public Dictionary<string, List<WeaponBase>> weapons { get; set; }
         public string weaponGuide { get; set; }
         public string expGuide { get; set; }
+        public List<XpZone> xpZones { get; set; }   // bonnes zones pour rattraper de l'XP (aide-mémoire XP)
+        public Dictionary<string, int> areaLevels { get; set; } // level des monstres par code de zone (relevé dans Client.txt)
+    }
+
+    public class XpZone
+    {
+        public string code { get; set; }   // code de zone Client.txt
+        public string zone { get; set; }
+        public int level { get; set; }     // level des monstres (relevé dans Client.txt)
+        public string note { get; set; }
+        public double bonus { get; set; }  // densité de monstres / packs garantis (1 = zone normale ; défaut 1,3)
     }
 
     public class Settings
@@ -384,6 +550,7 @@ namespace PoE2Guide
         public int ow { get; set; }
         public int oh { get; set; }
         public int version { get; set; }
+        public string lang { get; set; }   // "fr" (défaut) ou "en" : textes de l'app + guide.json / guide.en.json
 
         public Settings()
         {
@@ -426,9 +593,12 @@ namespace PoE2Guide
         public string runId { get; set; }
         public string curZone { get; set; }
         public long zoneEnterMs { get; set; }
+        // Level des monstres de chaque zone, appris dans Client.txt (« Generating level 40 area "G3_7" »)
+        public Dictionary<string, int> areaLevels { get; set; }
 
         public RunState()
         {
+            areaLevels = new Dictionary<string, int>();
             actSplits = new List<long>();
             bestActTimes = new List<long>();
             farAct = -1; farStep = -1;
@@ -614,6 +784,8 @@ namespace PoE2Guide
                 string prevCode = areaCode;
                 areaLevel = int.Parse(m.Groups[1].Value);
                 areaCode = m.Groups[2].Value;
+                if (state.areaLevels == null) state.areaLevels = new Dictionary<string, int>();
+                if (!IsTownCode(areaCode)) state.areaLevels[areaCode] = areaLevel;
                 areaName = "";
                 // Nouveau perso : The Riverbank alors que le guide est au tout début → level 1,
                 // et le prochain perso qui monte de niveau devient le perso suivi.
@@ -742,21 +914,22 @@ namespace PoE2Guide
             }
         }
 
-        // Multiplicateur d'XP approximatif (formule PoE1, proche de PoE2 selon GuyThatDies)
+        // Multiplicateur d'XP (formule de GuyThatDies, valable jusqu'au level 65) :
+        // ((level + 5) / (level + 5 + écart effectif^2,5))^1,3 ; écart effectif = levels hors du seuil (3 + 1 par tranche de 16 levels)
         static double XpMultiplier(int player, int area)
         {
             if (player <= 0 || area <= 0) return 1;
             int thr = 3 + player / 16;
             int diff = Math.Max(Math.Abs(player - area) - thr, 0);
             if (diff == 0) return 1;
-            return Math.Pow((player + 5.0) / (player + 5.0 + Math.Pow(diff, 2.5)), 1.5);
+            return Math.Pow((player + 5.0) / (player + 5.0 + Math.Pow(diff, 2.5)), 1.3);
         }
 
         void ChooseLogFile()
         {
             OpenFileDialog d = new OpenFileDialog();
-            d.Title = "Choisir Client.txt (dossier logs de Path of Exile 2)";
-            d.Filter = "Client.txt|Client.txt|Fichiers texte|*.txt";
+            d.Title = L("Choisir Client.txt (dossier logs de Path of Exile 2)", "Choose Client.txt (Path of Exile 2 logs folder)");
+            d.Filter = L("Client.txt|Client.txt|Fichiers texte|*.txt", "Client.txt|Client.txt|Text files|*.txt");
             string cur = logPath ?? FindLogPath();
             if (cur != null) d.InitialDirectory = Path.GetDirectoryName(cur);
             if (d.ShowDialog(this) == DialogResult.OK)
@@ -771,8 +944,16 @@ namespace PoE2Guide
         float k = 1f; // facteur DPI
         int S(float px) { return (int)Math.Round(px * k); }
 
-        Label lblZoneTime, hdrGems, btnGems, btnCopy, btnMap;
-        int copyIdx = -1, copyTick = int.MinValue / 2;
+        Label lblZoneTime, hdrGems, btnGems, btnCopy, btnCopyA, btnMap;
+        void CopyVendorRow(string prefix)
+        {
+            for (int i = 0; i < lblVendor.Rows.Count; i++)
+                if (lblVendor.Rows[i].Key.StartsWith(prefix))
+                {
+                    try { Clipboard.SetText(lblVendor.Rows[i].Value); lblVendor.MarkCopied(i); } catch { }
+                    return;
+                }
+        }
         RichView lblGems;
         Label lblAct, lblTimer, lblZone, lblTitle, lblNext, lblBonus, lblActTime, lblLevel, lblWeapon, lblXp, lblXpWhy;
         Label hdrXp, hdrRoute, hdrObj, hdrLayout;
@@ -815,9 +996,9 @@ namespace PoE2Guide
         NotifyIcon tray;
 
         // ---------- Mise à jour (uniquement sur clic, depuis les GitHub Releases ; aucun échange avec le jeu) ----------
-        public const string AppVersion = "1.0.2";
+        public const string AppVersion = "1.0.3";
         const string UpdateRepo = "Gaefourn/Poe2leveling";
-        static readonly string[] UpdateFiles = { "PoE2Guide.exe", "guide.json", "gems.tsv" };
+        static readonly string[] UpdateFiles = { "PoE2Guide.exe", "guide.json", "guide.en.json", "gems.tsv" };
         bool updating;
 
         void CheckUpdate()
@@ -845,7 +1026,7 @@ namespace PoE2Guide
                         }
                     }
                 }
-                catch (Exception ex) { msg = "Impossible de vérifier les mises à jour :\n" + ex.Message; }
+                catch (Exception ex) { msg = L("Impossible de vérifier les mises à jour :\n", "Could not check for updates:\n") + ex.Message; }
                 BeginInvoke((MethodInvoker)delegate { updating = false; OnUpdateInfo(msg, tag, urls); });
             });
         }
@@ -859,10 +1040,10 @@ namespace PoE2Guide
         {
             if (err != null) { MessageBox.Show(this, err, "PoE2 Guide"); return; }
             if (ParseVer(tag) <= ParseVer(AppVersion))
-            { MessageBox.Show(this, "Tu as déjà la dernière version (" + AppVersion + ").", "PoE2 Guide"); return; }
+            { MessageBox.Show(this, L("Tu as déjà la dernière version (", "You already have the latest version (") + AppVersion + ").", "PoE2 Guide"); return; }
             if (!urls.ContainsKey("PoE2Guide.exe"))
-            { MessageBox.Show(this, "La version " + tag + " existe mais n'a pas de PoE2Guide.exe.", "PoE2 Guide"); return; }
-            if (MessageBox.Show(this, "Nouvelle version " + tag + " (tu as " + AppVersion + ").\nTélécharger et redémarrer l'app ?\n\nTes réglages, ton run et ton historique sont conservés.",
+            { MessageBox.Show(this, L("La version ", "Version ") + tag + L(" existe mais n'a pas de PoE2Guide.exe.", " exists but has no PoE2Guide.exe."), "PoE2 Guide"); return; }
+            if (MessageBox.Show(this, L("Nouvelle version ", "New version ") + tag + L(" (tu as ", " (you have ") + AppVersion + L(").\nTélécharger et redémarrer l'app ?\n\nTes réglages, ton run et ton historique sont conservés.", ").\nDownload and restart the app?\n\nYour settings, run and history are kept."),
                 "PoE2 Guide", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
             updating = true;
             System.Threading.ThreadPool.QueueUserWorkItem(delegate
@@ -877,7 +1058,7 @@ namespace PoE2Guide
                             if (urls.ContainsKey(f)) wc.DownloadFile(urls[f], Path.Combine(baseDir, f + ".new"));
                     }
                 }
-                catch (Exception ex) { e2 = "Téléchargement échoué :\n" + ex.Message; }
+                catch (Exception ex) { e2 = L("Téléchargement échoué :\n", "Download failed:\n") + ex.Message; }
                 BeginInvoke((MethodInvoker)delegate { updating = false; ApplyUpdate(e2); });
             });
         }
@@ -904,10 +1085,12 @@ namespace PoE2Guide
                     File.Move(nw, cur);
                 }
                 SaveAll();
-                Process.Start(exe);
+                IntPtr game = FindWindow(null, GameTitle);
+                if (game != IntPtr.Zero) SetForegroundWindow(game);
+                Process.Start(new ProcessStartInfo(exe, "--wait " + Process.GetCurrentProcess().Id));
                 Close();
             }
-            catch (Exception ex) { MessageBox.Show(this, "Installation de la mise à jour échouée :\n" + ex.Message, "PoE2 Guide"); }
+            catch (Exception ex) { MessageBox.Show(this, L("Installation de la mise à jour échouée :\n", "Installing the update failed:\n") + ex.Message, "PoE2 Guide"); }
         }
 
         void CleanupOldFiles()
@@ -988,9 +1171,11 @@ namespace PoE2Guide
             try { tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { tray.Icon = SystemIcons.Application; }
             tray.Text = "PoE2 Guide (overlay)";
             ContextMenuStrip tm = new ContextMenuStrip();
-            tm.Items.Add("Afficher / masquer l'overlay (jeu fermé)", null, delegate { forceShow = !forceShow; CheckGameFocus(); });
-            tm.Items.Add("Replacer l'overlay à l'écran", null, delegate { forceShow = true; ResetPosition(); CheckGameFocus(); });
-            tm.Items.Add("Quitter PoE2 Guide", null, delegate { Close(); });
+            tm.Items.Add(PoeMenuRenderer.Title("PoE2 Guide"));
+            tm.Items.Add(L("Afficher / masquer l'overlay (jeu fermé)", "Show / hide the overlay (game closed)"), null, delegate { forceShow = !forceShow; CheckGameFocus(); });
+            tm.Items.Add(L("Replacer l'overlay à l'écran", "Move the overlay back on screen"), null, delegate { forceShow = true; ResetPosition(); CheckGameFocus(); });
+            tm.Items.Add(L("Quitter PoE2 Guide", "Quit PoE2 Guide"), null, delegate { Close(); });
+            StyleMenu(tm);
             tray.ContextMenuStrip = tm;
             tray.DoubleClick += delegate { forceShow = !forceShow; CheckGameFocus(); };
             tray.Visible = true;
@@ -1094,7 +1279,7 @@ namespace PoE2Guide
             foreach (string z in zones) esc.Add(Regex.Escape(z));
             Regex zoneRx = new Regex(string.Join("|", esc.ToArray()));
             Regex reward = new Regex(@"(Level \d+ )?(Skill|Spirit) Gems?( garantie)?|Uncut Support Gem( \(T\d\))?|\d+ Passive Skill Points|\+\d+%? (Maximum )?[A-Z][a-z]+( Resistance)?|Charm Slot|Artificer's Orbs?|Salvage Bench|Sapphire Charm|Lesser \w+ Rune|Movement Speed|Amulets?\b|Iron Ring|Lazuli Ring");
-            Regex danger = new Regex(@"\b(SKIP|[Ss]kip|ARRÊTE[^.]*|AVANT|AU MOINS|PAS|Attention|mortels?|dangereuse|fait mal|LAISSE|TOUS|Low Life)\b");
+            Regex danger = new Regex(@"\b(SKIP|[Ss]kip|ARRÊTE[^.]*|AVANT|AU MOINS|PAS|Attention|mortels?|dangereuse|fait mal|LAISSE|TOUS|Low Life|STOP[^.]*|BEFORE|AT LEAST|NOT|DON'T|Careful|deadly|dangerous|hits hard|LEAVE|ALL)\b");
             Regex nav = new Regex(@"\b(Portal|Waypoint|Checkpoint|Desert Map|Elevator)\b");
             zoneNames = zones;
             foreach (RichView r in new RichView[] { lblText, lblRoute })
@@ -1146,39 +1331,33 @@ namespace PoE2Guide
             lblTimer.Padding = new Padding(0, 0, S(4), 0);
             lblTimer.TextAlign = ContentAlignment.MiddleRight;
             lblTimer.Font = new Font("Consolas", settings.fontSize + 1, FontStyle.Bold);
-            lblLock = MkIcon("🔓", "Verrouiller / déverrouiller la position\nDéverrouillé : glisse l'overlay, coin ↘ pour redimensionner", DockStyle.Left, delegate { ToggleOverlayLock(); });
+            lblLock = MkIcon("🔓", L("Verrouiller / déverrouiller la position\nDéverrouillé : glisse l'overlay, coin ↘ pour redimensionner", "Lock / unlock the position\nUnlocked: drag the overlay, ↘ corner to resize"), DockStyle.Left, delegate { ToggleOverlayLock(); });
             lblLock.Font = new Font("Segoe UI Emoji", 10f);
-            btnPrev = MkIcon("◀", "Étape précédente" + HkTip(settings.hotkeyPrev), DockStyle.Right, delegate { Go(-1); });
-            btnNext = MkIcon("▶", "Étape suivante" + HkTip(settings.hotkeyNext), DockStyle.Right, delegate { Go(1); });
-            btnTimer = MkIcon("▶", "Play / pause du chrono" + HkTip(settings.hotkeyTimer) + "\nIl reprend aussi tout seul au prochain changement de zone (sauf si tu l'as mis en pause)", DockStyle.Right, delegate { ToggleTimer(); });
+            btnPrev = MkIcon("◀", L("Étape précédente", "Previous step") + HkTip(settings.hotkeyPrev), DockStyle.Right, delegate { Go(-1); });
+            btnNext = MkIcon("▶", L("Étape suivante", "Next step") + HkTip(settings.hotkeyNext), DockStyle.Right, delegate { Go(1); });
+            btnTimer = MkIcon("▶", L("Play / pause du chrono", "Play / pause the timer") + HkTip(settings.hotkeyTimer) + L("\nIl reprend aussi tout seul au prochain changement de zone (sauf si tu l'as mis en pause)", "\nIt also resumes by itself on the next zone change (unless you paused it)"), DockStyle.Right, delegate { ToggleTimer(); });
             btnTimer.Width = S(20);
-            btnTimer.Font = new Font("Segoe UI Symbol", 8f);            btnMenu = MkIcon("☰", "Menu : étapes, Weapon type, options, quitter…", DockStyle.Right, null);
+            btnTimer.Font = new Font("Segoe UI Symbol", 8f);            btnMenu = MkIcon("☰", L("Menu : étapes, Weapon type, options, quitter…", "Menu: steps, Weapon type, options, quit…"), DockStyle.Right, null);
             btnMenu.MouseClick += delegate(object s, MouseEventArgs e) { ShowMenu(btnMenu, new Point(0, btnMenu.Height)); };
-            btnFold = MkIcon("▲", "Replier l'overlay sur sa barre (pour voir le vendor, le stash…)\nIl se déplie tout seul au prochain changement de zone", DockStyle.Right, delegate { SetCollapsed(!collapsed); });
+            btnFold = MkIcon("▲", L("Replier l'overlay sur sa barre (pour voir le vendor, le stash…)\nIl se déplie tout seul au prochain changement de zone", "Fold the overlay to its bar (to see the vendor, stash…)\nIt unfolds by itself on the next zone change"), DockStyle.Right, delegate { SetCollapsed(!collapsed); });
             btnFold.Width = S(22);
             btnFold.Font = new Font("Segoe UI Symbol", 8f);
             // Raccourcis souris de la barre (le corps de l'overlay verrouillé laisse passer les clics vers le jeu)
-            btnGems = MkIcon("💎", "Gems du build : affiche / masque la liste complète à ton level\n(les nouvelles gems s'affichent toutes seules quand tu montes de level)", DockStyle.Right, delegate { gemsAll = !gemsAll; RefreshView(); });
-            btnCopy = MkIcon("⧉", "Copier la regex vendor (puis Ctrl+V dans la recherche du vendor)", DockStyle.Right, delegate
-            {
-                // Plusieurs regex : chaque clic copie la suivante
-                if (lblVendor.Rows.Count == 0) return;
-                copyIdx = (copyIdx + 1) % lblVendor.Rows.Count;
-                if (Environment.TickCount - copyTick > 20000) copyIdx = 0; // longtemps après : on repart de la 1re
-                copyTick = Environment.TickCount;
-                try { Clipboard.SetText(lblVendor.Rows[copyIdx].Value); lblVendor.MarkCopied(copyIdx); } catch { }
-            });
-            btnMap = MkIcon("🗺", "Agrandir le layout de la zone", DockStyle.Right, delegate
+            btnGems = MkIcon("💎", L("Gems du build : affiche / masque la liste complète à ton level\n(les nouvelles gems s'affichent toutes seules quand tu montes de level)", "Build gems: show / hide the full list at your level\n(new gems show up by themselves when you level up)"), DockStyle.Right, delegate { gemsAll = !gemsAll; RefreshView(); });
+            btnMap = MkIcon("🗺", L("Agrandir le layout de la zone", "Enlarge the zone layout"), DockStyle.Right, delegate
             {
                 if (lblLayout.Images.Count == 0) return;
                 if (layoutPopup.Visible) { layoutPopup.Hide(); return; }
                 layoutShownIdx = 0; layoutPopup.ShowImages(lblLayout.Images, 0, Bounds);
             });
-            foreach (Label b in new Label[] { btnGems, btnCopy, btnMap }) { b.Width = S(24); b.Font = new Font("Segoe UI Emoji", 9f); b.Visible = false; }
+            btnCopy = MkIcon("⚔", L("Copier la regex ARMES (puis Ctrl+V dans la recherche du vendor)", "Copy the WEAPONS regex (then Ctrl+V in the vendor search)"), DockStyle.Right, delegate { CopyVendorRow(L("Armes", "Weapons")); });
+            btnCopyA = MkIcon("🛡", L("Copier la regex ARMURE (puis Ctrl+V dans la recherche du vendor)\nType de défense : menu ☰ → Défense", "Copy the ARMOUR regex (then Ctrl+V in the vendor search)\nDefence type: menu ☰ → Defence"), DockStyle.Right, delegate { CopyVendorRow(L("Armure", "Armour")); });
+            foreach (Label b in new Label[] { btnGems, btnCopy, btnCopyA, btnMap }) { b.Width = S(24); b.Font = new Font("Segoe UI Emoji", 9f); b.Visible = false; }
             // Fill d'abord ; ensuite les derniers ajoutés sont placés le plus à l'extérieur
             top.Controls.Add(lblAct);
             top.Controls.Add(lblLock);
             top.Controls.Add(btnGems);
+            top.Controls.Add(btnCopyA);
             top.Controls.Add(btnCopy);
             top.Controls.Add(btnTimer);
             top.Controls.Add(lblTimer);
@@ -1198,7 +1377,7 @@ namespace PoE2Guide
             lblZoneTime = MkLabel(-1.5f, FontStyle.Bold, Dim, DockStyle.Right);
             lblZoneTime.TextAlign = ContentAlignment.BottomRight;
             lblZoneTime.Width = S(10);
-            new ToolTip().SetToolTip(lblZoneTime, "Temps passé dans la zone où tu es (tous les passages de ce run)\net meilleur temps des runs précédents. Vert = en avance, rouge = en retard.\nHistorique complet : menu ☰ → Ouvrir l'historique des temps.");
+            new ToolTip().SetToolTip(lblZoneTime, L("Temps passé dans la zone où tu es (tous les passages de ce run)\net meilleur temps des runs précédents. Vert = en avance, rouge = en retard.\nHistorique complet : menu ☰ → Temps.", "Time spent in your current zone (all visits this run)\nand best time from previous runs. Green = ahead, red = behind.\nFull history: menu ☰ → Times."));
             lblZone.Controls.Add(lblZoneTime);
 
             // Bloc 1 : EXP (verdict + pourquoi + levels)
@@ -1214,7 +1393,7 @@ namespace PoE2Guide
             lblLevel.TextAlign = ContentAlignment.TopLeft;
 
             // Bloc 2 : SORTIE (où aller + zones optionnelles)
-            hdrRoute = MkHeader("SORTIE", RouteBg, Color.FromArgb(120, 160, 215));
+            hdrRoute = MkHeader(L("SORTIE", "EXIT"), RouteBg, Color.FromArgb(120, 160, 215));
             lblRoute = MkRich(1.5f, FontStyle.Bold, Color.FromArgb(235, 240, 250), RouteBg);
             lblRoute.Pad = new Padding(S(10), S(2), S(10), S(8));
             lblRoute.ParaGap = S(3);
@@ -1238,7 +1417,7 @@ namespace PoE2Guide
             };
 
             // Bloc VENDOR (en ville) : regex de recherche du vendor, clic = copie dans le presse-papiers
-            hdrVendor = MkHeader("VENDOR  ·  clic = copier la regex", VendorBg, Color.FromArgb(120, 200, 190));
+            hdrVendor = MkHeader(L("VENDOR  ·  clic = copier la regex", "VENDOR  ·  click = copy the regex"), VendorBg, Color.FromArgb(120, 200, 190));
             hdrVendor.Dock = DockStyle.Bottom;
             lblVendor = new VendorRows();
             lblVendor.Dock = DockStyle.Bottom;
@@ -1248,7 +1427,8 @@ namespace PoE2Guide
             lblVendor.LabelColor = Color.FromArgb(120, 200, 190);
             lblVendor.RegexColor = Color.FromArgb(235, 235, 225);
             lblVendor.CopiedColor = Green;
-            lblVendor.PadX = S(10); lblVendor.PadY = S(2); lblVendor.Gap = S(5);
+            lblVendor.CopiedText = L("✔ Copié : Ctrl+V dans la recherche du vendor", "✔ Copied: Ctrl+V in the vendor search");
+            lblVendor.PadX = S(10); lblVendor.PadY = S(2); lblVendor.Gap = S(5); lblVendor.BtnW = S(26);
             lblVendor.RowClicked += delegate(string rx)
             {
                 if (edgeResized) { edgeResized = false; return; }
@@ -1265,11 +1445,11 @@ namespace PoE2Guide
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^[^:]+:?"), Color.FromArgb(150, 200, 230)));
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"(?<=[:,] )[^,]+"), Color.FromArgb(200, 198, 190)));
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"✦[^,:]+"), Gold));
-            lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^Prochain.*"), Dim));
+            lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^(Prochain|Next).*"), Dim));
             hdrGems.Visible = lblGems.Visible = false;
 
             // Bloc 3 : OBJECTIFS (titre + instructions + optionnels dans la zone)
-            hdrObj = MkHeader("OBJECTIFS", ObjBg, Color.FromArgb(200, 170, 110));
+            hdrObj = MkHeader(L("OBJECTIFS", "OBJECTIVES"), ObjBg, Color.FromArgb(200, 170, 110));
             lblTitle = MkLabel(2.5f, FontStyle.Bold, Fg, DockStyle.Top);
             lblTitle.BackColor = ObjBg;
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -1323,6 +1503,7 @@ namespace PoE2Guide
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string cls, string title);
+        [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
         [DllImport("user32.dll")] static extern bool ReleaseCapture();
         [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr w, IntPtr l);
         const int WS_EX_LAYERED = 0x80000, WS_EX_TRANSPARENT = 0x20, WS_EX_TOOLWINDOW = 0x80, WS_EX_NOACTIVATE = 0x08000000;
@@ -1384,12 +1565,19 @@ namespace PoE2Guide
         {
             if (WindowState != FormWindowState.Normal || !IsHandleCreated) return;
             settings.ox = Location.X; settings.oy = Location.Y; settings.ow = Size.Width;
-            settings.oh = collapsed && expandedH > 0 ? expandedH : Size.Height;
+            // Hauteur choisie par toi (pas celle agrandie automatiquement pour tout afficher)
+            settings.oh = baseH > 0 ? baseH : collapsed && expandedH > 0 ? expandedH : Size.Height;
         }
+
+        // Hauteur auto : la fenêtre s'agrandit vers le bas quand le contenu (regex en ville, gems…) dépasse,
+        // puis revient à la hauteur choisie (baseH) quand il y a de nouveau la place.
+        int baseH, sizeMoveH; bool fitting;
+        const int WM_ENTERSIZEMOVE = 0x231, WM_EXITSIZEMOVE = 0x232;
 
         void ApplyGeometry()
         {
             StartPosition = FormStartPosition.Manual;
+            baseH = 0; // recalculée à partir de la hauteur enregistrée
             // Par défaut : collé en haut à gauche de l'écran principal (sous le compteur FPS),
             // ~19 % de la largeur et ~60 % de la hauteur de l'écran
             Rectangle sb = Screen.PrimaryScreen.Bounds;
@@ -1438,7 +1626,22 @@ namespace PoE2Guide
             int used = 0;
             foreach (Control c in dockOrder)
                 if (c != lblText && c != lblLayout && IsShown(c)) used += c.Height;
-            int avail = DisplayRectangle.Height - used - lblText.MeasureHeight(DisplayRectangle.Width);
+            int textH = lblText.MeasureHeight(DisplayRectangle.Width);
+            if (!fitting && IsHandleCreated && WindowState == FormWindowState.Normal)
+            {
+                if (baseH <= 0) baseH = Height;
+                int chrome = Height - DisplayRectangle.Height;
+                int want = Math.Max(baseH, used + textH + chrome + S(4));
+                int maxH = Screen.FromControl(this).WorkingArea.Bottom - Top;
+                want = Math.Min(want, Math.Max(baseH, maxH));
+                if (want != Height)
+                {
+                    fitting = true;
+                    Height = want;
+                    fitting = false;
+                }
+            }
+            int avail = DisplayRectangle.Height - used - textH;
             // (les objectifs sont toujours affichés en entier ; agrandir l'overlay agrandit la carte)
             lblLayout.MaxThumbH = Math.Max(S(110), avail);
             lblLayout.Height = lblLayout.MeasureHeight(DisplayRectangle.Width);
@@ -1586,98 +1789,146 @@ namespace PoE2Guide
             if (e.Button == MouseButtons.Right) ShowMenu((Control)sender, e.Location);
         }
 
+        // Texte de l'interface selon la langue choisie (menu ☰ → Langue)
+        bool En { get { return settings.lang == "en"; } }
+        string L(string fr, string en) { return En ? en : fr; }
+
+        Font menuFont, menuHeaderFont;
+        void StyleMenu(ToolStrip ts)
+        {
+            if (menuFont == null)
+            {
+                // Police à empattements proche de celle du jeu (Fontin) : Palatino Linotype, livrée avec Windows
+                string serif = FontExists("Fontin SmallCaps") ? "Fontin SmallCaps" : FontExists("Palatino Linotype") ? "Palatino Linotype" : "Georgia";
+                menuFont = new Font(serif, 10f);
+                menuHeaderFont = new Font(serif, 8.5f, FontStyle.Bold);
+            }
+            PoeMenuRenderer.Style(ts, menuFont, menuHeaderFont);
+        }
+        static bool FontExists(string name)
+        {
+            using (Font f = new Font(name, 10f)) return string.Equals(f.Name, name, StringComparison.OrdinalIgnoreCase);
+        }
+
+        static ToolStripMenuItem Check(string text, bool on, EventHandler click)
+        {
+            ToolStripMenuItem it = new ToolStripMenuItem(text);
+            it.Checked = on; it.Click += click;
+            return it;
+        }
+
         void ShowMenu(Control anchor, Point p)
         {
             ContextMenuStrip m = new ContextMenuStrip();
+            m.ShowImageMargin = true;
+            ToolStripMenuItem title = PoeMenuRenderer.Title("PoE2 Guide  ·  v" + AppVersion);
+            m.Items.Add(title);
+
+            // ── GUIDE ──
+            m.Items.Add(PoeMenuRenderer.Header(L("Campagne", "Campaign")));
             for (int a = 0; a < guide.acts.Count; a++)
             {
-                ToolStripMenuItem actItem = new ToolStripMenuItem(guide.acts[a].name);
+                ToolStripMenuItem actItem = new ToolStripMenuItem(guide.acts[a].name + (a == state.act ? "   ◂" : ""));
                 for (int s = 0; s < guide.acts[a].steps.Count; s++)
                 {
                     Step st = guide.acts[a].steps[s];
                     int ca = a, cs = s;
-                    ToolStripMenuItem si = new ToolStripMenuItem((s + 1) + ". " + st.zone + " — " + st.title);
+                    ToolStripMenuItem si = new ToolStripMenuItem((s + 1) + ".  " + st.zone + "  —  " + st.title);
                     if (a == state.act && s == state.step) si.Checked = true;
                     si.Click += delegate { state.act = ca; state.step = cs; ClearFar(); RefreshView(); SaveAll(); };
                     actItem.DropDownItems.Add(si);
                 }
                 m.Items.Add(actItem);
             }
-            m.Items.Add(new ToolStripSeparator());
-            ToolStripMenuItem wItem = new ToolStripMenuItem("Weapon type : " + (string.IsNullOrEmpty(settings.weapon) ? "(aucun)" : settings.weapon));
+            m.Items.Add(L("Nouveau run (chrono et étape à zéro)", "New run (reset timer and step)"), null, delegate { NewRun(); });
+            ToolStripMenuItem help = new ToolStripMenuItem(L("Aide-mémoire", "Cheat sheets"));
+            help.DropDownItems.Add(L("XP / levels", "XP / levels"), null, delegate { ShowHelp("XP / levels", guide.expGuide); });
+            help.DropDownItems.Add("Weapon crafting", null, delegate { ShowHelp("Weapon crafting", guide.weaponGuide); });
+            m.Items.Add(help);
+
+            // ── BUILD ──
+            m.Items.Add(PoeMenuRenderer.Header(L("Personnage", "Character")));
+            ToolStripMenuItem wItem = new ToolStripMenuItem("Weapon : " + (string.IsNullOrEmpty(settings.weapon) ? L("(aucune)", "(none)") : settings.weapon));
             FillWeaponItems(wItem.DropDownItems);
             m.Items.Add(wItem);
             m.Items.Add(DefenseMenu());
             m.Items.Add(BuildMenu());
-            m.Items.Add("Aide-mémoire : Weapon crafting", null, delegate { ShowHelp("Weapon crafting", guide.weaponGuide); });
-            m.Items.Add("Aide-mémoire : XP / levels", null, delegate { ShowHelp("XP / levels", guide.expGuide); });
-            m.Items.Add(new ToolStripSeparator());
-            ToolStripMenuItem lk = new ToolStripMenuItem("Position verrouillée (🔒 en haut à gauche)");
-            lk.Checked = settings.overlayLocked;
-            lk.Click += delegate { ToggleOverlayLock(); };
-            m.Items.Add(lk);
-            ToolStripMenuItem disp = new ToolStripMenuItem("Afficher");
-            ToolStripMenuItem d1 = new ToolStripMenuItem("Chrono de l'Act + état du log");
-            d1.Checked = settings.showActTime;
-            d1.Click += delegate { settings.showActTime = !settings.showActTime; ApplyMode(); SaveAll(); };
-            ToolStripMenuItem d2 = new ToolStripMenuItem("Ensuite (3 prochaines étapes)");
-            d2.Checked = settings.showNext;
-            d2.Click += delegate { settings.showNext = !settings.showNext; ApplyMode(); SaveAll(); };
-            ToolStripMenuItem d3 = new ToolStripMenuItem("Bonus permanents de l'Act");
-            d3.Checked = settings.showBonus;
-            d3.Click += delegate { settings.showBonus = !settings.showBonus; ApplyMode(); SaveAll(); };
-            disp.DropDownItems.AddRange(new ToolStripItem[] { d1, d2, d3 });
+
+            // ── OVERLAY ──
+            m.Items.Add(PoeMenuRenderer.Header("Overlay"));
+            m.Items.Add(Check(L("Position verrouillée (🔒)", "Lock position (🔒)"), settings.overlayLocked, delegate { ToggleOverlayLock(); }));
+            ToolStripMenuItem disp = new ToolStripMenuItem(L("Blocs affichés", "Visible blocks"));
+            disp.DropDownItems.Add(Check(L("Chrono de l'Act + état du log", "Act timer + log status"), settings.showActTime, delegate { settings.showActTime = !settings.showActTime; ApplyMode(); SaveAll(); }));
+            disp.DropDownItems.Add(Check(L("Ensuite (3 prochaines étapes)", "Up next (3 next steps)"), settings.showNext, delegate { settings.showNext = !settings.showNext; ApplyMode(); SaveAll(); }));
+            disp.DropDownItems.Add(Check(L("Bonus permanents de l'Act", "Act permanent buffs"), settings.showBonus, delegate { settings.showBonus = !settings.showBonus; ApplyMode(); SaveAll(); }));
             m.Items.Add(disp);
-            ToolStripMenuItem ah = new ToolStripMenuItem("Masquer si le jeu n'est pas lancé ou pas au premier plan");
-            ah.Checked = settings.overlayAutoHide;
-            ah.Click += delegate { settings.overlayAutoHide = !settings.overlayAutoHide; SaveAll(); };
-            m.Items.Add(ah);
-            ToolStripMenuItem op = new ToolStripMenuItem("Opacité");
+            m.Items.Add(Check(L("Masquer si le jeu n'est pas lancé / au premier plan", "Hide when the game is closed / not in front"), settings.overlayAutoHide, delegate { settings.overlayAutoHide = !settings.overlayAutoHide; SaveAll(); }));
+            ToolStripMenuItem op = new ToolStripMenuItem(L("Opacité", "Opacity") + " : " + Math.Round(settings.overlayOpacity * 100) + " %");
             foreach (int pct in new int[] { 70, 80, 85, 90, 95, 99 })
             {
                 int cp = pct;
-                ToolStripMenuItem oi = new ToolStripMenuItem(pct + " %");
-                oi.Checked = Math.Abs(settings.overlayOpacity * 100 - pct) < 1;
-                oi.Click += delegate { settings.overlayOpacity = cp / 100.0; Opacity = Math.Min(0.99, settings.overlayOpacity); SaveAll(); };
-                op.DropDownItems.Add(oi);
+                op.DropDownItems.Add(Check(pct + " %", Math.Abs(settings.overlayOpacity * 100 - pct) < 1, delegate { settings.overlayOpacity = cp / 100.0; Opacity = Math.Min(0.99, settings.overlayOpacity); SaveAll(); }));
             }
             m.Items.Add(op);
-            m.Items.Add(new ToolStripSeparator());
-            ToolStripMenuItem logItem = new ToolStripMenuItem("Lecture de Client.txt");
-            ToolStripMenuItem logOn = new ToolStripMenuItem("Activée (avance auto + level réel)");
-            logOn.Checked = settings.logEnabled;
-            logOn.Click += delegate { settings.logEnabled = !settings.logEnabled; SaveAll(); StartLog(); };
-            logItem.DropDownItems.Add(logOn);
-            logItem.DropDownItems.Add("Choisir le fichier Client.txt…", null, delegate { ChooseLogFile(); });
+            ToolStripMenuItem lang = new ToolStripMenuItem(L("Langue : Français", "Language: English"));
+            lang.DropDownItems.Add(Check("Français", !En, delegate { SetLang("fr"); }));
+            lang.DropDownItems.Add(Check("English", En, delegate { SetLang("en"); }));
+            m.Items.Add(lang);
+
+            // ── CLIENT.TXT ──
+            m.Items.Add(PoeMenuRenderer.Header("Client.txt"));
+            ToolStripMenuItem logItem = new ToolStripMenuItem(L("Suivi des zones : ", "Zone tracking: ") + (logPath != null ? L("actif", "on") : settings.logEnabled ? L("Client.txt introuvable", "Client.txt not found") : L("désactivé", "off")));
+            logItem.DropDownItems.Add(Check(L("Activé (avance auto + level réel)", "Enabled (auto-advance + real level)"), settings.logEnabled, delegate { settings.logEnabled = !settings.logEnabled; SaveAll(); StartLog(); }));
+            logItem.DropDownItems.Add(L("Choisir le fichier Client.txt…", "Choose Client.txt…"), null, delegate { ChooseLogFile(); });
             if (!string.IsNullOrEmpty(settings.clientTxtPath))
-                logItem.DropDownItems.Add("Revenir à la détection automatique", null, delegate { settings.clientTxtPath = ""; SaveAll(); StartLog(); });
-            logItem.DropDownItems.Add("Changer de perso suivi (" + (string.IsNullOrEmpty(settings.characterName) ? "auto" : settings.characterName) + ")", null, delegate
+                logItem.DropDownItems.Add(L("Revenir à la détection automatique", "Back to auto-detection"), null, delegate { settings.clientTxtPath = ""; SaveAll(); StartLog(); });
+            logItem.DropDownItems.Add(L("Changer de perso suivi", "Change tracked character") + " (" + (string.IsNullOrEmpty(settings.characterName) ? "auto" : settings.characterName) + ")", null, delegate
             {
                 settings.characterName = ""; playerLevel = 0; SaveAll(); RefreshView();
             });
-            ToolStripMenuItem logStatus = new ToolStripMenuItem(logPath != null ? "Fichier : " + logPath : (settings.logEnabled ? "Client.txt introuvable" : "Désactivée"));
+            ToolStripMenuItem logStatus = new ToolStripMenuItem(logPath != null ? L("Fichier : ", "File: ") + logPath : (settings.logEnabled ? L("Client.txt introuvable", "Client.txt not found") : L("Désactivée", "Disabled")));
             logStatus.Enabled = false;
             logItem.DropDownItems.Add(logStatus);
             m.Items.Add(logItem);
-            m.Items.Add(new ToolStripSeparator());
-            m.Items.Add("Recharger guide.json", null, delegate { LoadGuide(true); });
-            m.Items.Add("Ouvrir le dossier de l'app", null, delegate { Process.Start("explorer.exe", "\"" + baseDir + "\""); });
-            m.Items.Add("Ouvrir l'historique des temps zone par zone", null, delegate
+            ToolStripMenuItem hist = new ToolStripMenuItem(L("Temps", "Times"));
+            hist.DropDownItems.Add(L("Historique zone par zone", "Zone by zone history"), null, delegate
             {
                 SaveHistory();
                 try { Process.Start(CsvPath()); }
-                catch { MessageBox.Show(this, "Fichier : " + CsvPath(), "PoE2 Guide"); }
+                catch { MessageBox.Show(this, L("Fichier : ", "File: ") + CsvPath(), "PoE2 Guide"); }
             });
-            m.Items.Add("Nouveau run (remet le chrono et l'étape à zéro)", null, delegate { NewRun(); });
-            m.Items.Add("Effacer les meilleurs temps", null, delegate
+            hist.DropDownItems.Add(L("Effacer les meilleurs temps", "Clear best times"), null, delegate
             {
-                if (MessageBox.Show(this, "Effacer tous les meilleurs temps par Act ?", "PoE2 Guide", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show(this, L("Effacer tous les meilleurs temps par Act ?", "Clear all best Act times?"), "PoE2 Guide", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 { state.bestActTimes.Clear(); RefreshView(); SaveAll(); }
             });
-            m.Items.Add(new ToolStripSeparator());
-            m.Items.Add("Mettre à jour l'app (version " + AppVersion + ")", null, delegate { CheckUpdate(); });
-            m.Items.Add("Quitter PoE2 Guide", null, delegate { Close(); });
+            m.Items.Add(hist);
+
+            // ── APP ──
+            m.Items.Add(PoeMenuRenderer.Header("Application"));
+            ToolStripMenuItem files = new ToolStripMenuItem(L("Fichiers", "Files"));
+            files.DropDownItems.Add(L("Recharger le guide", "Reload the guide"), null, delegate { LoadGuide(true); });
+            files.DropDownItems.Add(L("Ouvrir le dossier de l'app", "Open the app folder"), null, delegate { Process.Start("explorer.exe", "\"" + baseDir + "\""); });
+            m.Items.Add(files);
+            m.Items.Add(L("Mettre à jour l'app", "Update the app"), null, delegate { CheckUpdate(); });
+            m.Items.Add(L("Quitter", "Quit"), null, delegate { Close(); });
+            StyleMenu(m);
             m.Show(anchor, p);
+        }
+
+        void SetLang(string lang)
+        {
+            if (settings.lang == lang) return;
+            settings.lang = lang;
+            SaveAll();
+            // Les textes fixes de l'interface sont créés au démarrage : on relance l'app pour tout basculer.
+            // Avant de fermer, on rend le premier plan à la fenêtre du jeu (comme un Alt+Tab, aucune touche envoyée) :
+            // sinon Windows ne donne le focus à personne et la nouvelle instance se cache (masquage auto).
+            IntPtr game = FindWindow(null, GameTitle);
+            if (game != IntPtr.Zero) SetForegroundWindow(game);
+            ProcessStartInfo psi = new ProcessStartInfo(Application.ExecutablePath, "--wait " + Process.GetCurrentProcess().Id);
+            Process.Start(psi);
+            Close();
         }
 
         // ---------- Données ----------
@@ -1688,7 +1939,7 @@ namespace PoE2Guide
             try { return json.Deserialize<T>(File.ReadAllText(path, Encoding.UTF8)); }
             catch (Exception ex)
             {
-                MessageBox.Show("Erreur de lecture de " + name + " :\n" + ex.Message, "PoE2 Guide");
+                MessageBox.Show(L("Erreur de lecture de ", "Could not read ") + name + " :\n" + ex.Message, "PoE2 Guide");
                 return null;
             }
         }
@@ -1800,40 +2051,49 @@ namespace PoE2Guide
             return null;
         }
 
-        // Choix de défense → réserve ("life" / "es" / "any")
-        // (la recherche du jeu ne lit pas les lignes de propriétés « Armour: 45 » : impossible de filtrer le type de base,
-        //  on ne choisit donc que la réserve demandée en plus de la Resistance)
-        static readonly string[] DefenseNames = { "Life", "Energy Shield" };
-        static string[] DefenseRx(string d)
+        // Choix de défense : "Energy Shield" / "Evasion" / "Armour" (ou "" = pas de préférence)
+        // Le type de défense est repéré par son mot sur l'objet : ligne de propriété (« Evasion Rating: 30 ») et mods
+        // de défense (« +12 to Evasion Rating », « 20% increased Armour and Evasion »…). Les bases mixtes contiennent
+        // les 2 mots, elles s'allument donc pour les 2 choix.
+        static readonly string[] DefenseNames = { "Energy Shield", "Evasion", "Armour" };
+        static string DefenseKey(string d)
         {
             string s = d ?? "";
-            // anciens choix (« Evasion · Life », « Armour/ES · ES »…) → réserve correspondante
-            if (s == "Life" || s.EndsWith("· Life")) return new string[] { "life" };
-            if (s == "Energy Shield" || s.EndsWith("· ES")) return new string[] { "es" };
-            return new string[] { "any" };
+            if (s == "Energy Shield" || s.EndsWith("· ES")) return "es"; // anciens choix (« Armour/ES · ES »…)
+            if (s == "Evasion") return "eva";
+            if (s == "Armour") return "ar";
+            return "";
         }
         static string DefenseLabel(string d)
         {
-            string p = DefenseRx(d)[0];
-            return p == "life" ? "Life" : p == "es" ? "Energy Shield" : "";
+            string p = DefenseKey(d);
+            return p == "es" ? "Energy Shield" : p == "eva" ? "Evasion" : p == "ar" ? "Armour" : "";
+        }
+        string DefenseDesc(string key)
+        {
+            return key == "es" ? "Energy Shield + Res" : key == "eva" ? "Evasion + Life + Res" : key == "ar" ? "Armour + Life + Res" : L("Res + Life ou ES", "Res + Life or ES");
         }
 
         ToolStripMenuItem DefenseMenu()
         {
             string cur = DefenseLabel(settings.defense);
-            ToolStripMenuItem di = new ToolStripMenuItem("Défense (regex vendor) : " + (cur == "" ? "Life ou ES" : cur));
-            ToolStripMenuItem gen = new ToolStripMenuItem("Life ou ES : Res + Life ou ES");
-            gen.Checked = cur == "";
-            gen.Click += delegate { settings.defense = ""; RefreshView(); SaveAll(); };
-            di.DropDownItems.Add(gen);
+            ToolStripMenuItem di = new ToolStripMenuItem(L("Défense (regex 🛡) : ", "Defence (🛡 regex): ") + (cur == "" ? L("pas de préférence", "no preference") : cur));
             foreach (string n in DefenseNames)
             {
                 string name = n;
-                ToolStripMenuItem it = new ToolStripMenuItem(name + " : Res + " + name);
+                ToolStripMenuItem it = new ToolStripMenuItem(name + " : " + DefenseDesc(DefenseKey(name)));
                 it.Checked = cur == name;
                 it.Click += delegate { settings.defense = name; RefreshView(); SaveAll(); };
                 di.DropDownItems.Add(it);
             }
+            di.DropDownItems.Add(new ToolStripSeparator());
+            ToolStripMenuItem gen = new ToolStripMenuItem(L("Pas de préférence : Res + Life ou ES (tous types)", "No preference: Res + Life or ES (all types)"));
+            gen.Checked = cur == "";
+            gen.Click += delegate { settings.defense = ""; RefreshView(); SaveAll(); };
+            di.DropDownItems.Add(gen);
+            ToolStripMenuItem note = new ToolStripMenuItem(L("Les bases mixtes (ex. Evasion/ES) s'allument pour les 2 types", "Hybrid bases (e.g. Evasion/ES) light up for both types"));
+            note.Enabled = false;
+            di.DropDownItems.Add(note);
             return di;
         }
 
@@ -1864,26 +2124,35 @@ namespace PoE2Guide
                 if (w != null)
                 {
                     string wr = "\"" + w[0] + "\" \"" + w[1] + "\"";
-                    rows.Add(new KeyValuePair<string, string>("Armes : " + settings.weapon + "  (" + wr.Length + "/250)", wr));
+                    rows.Add(new KeyValuePair<string, string>(L("Armes : ", "Weapons: ") + settings.weapon + "  (" + wr.Length + "/250)", wr));
                 }
                 // 2) ARMURE : termes en ET. Chaque objet doit avoir un mod du 2e terme ET un mod du 3e :
                 //    Helmet / Body Armour / Gloves / Rings / Amulets → Resistance ET (Life ou ES selon la défense choisie)
                 //    Boots → Movement Speed (présent dans les 2 termes) ; Belts → toutes ("s: belt" dans les 2 termes)
                 //    Gloves / Rings / Amulets → aussi les mods de dégâts du build (dans les 2 termes)
-                string[] def = DefenseRx(settings.defense);
+                //    Type de défense choisi : Helmet / Body Armour / Gloves / Boots doivent en plus avoir le mot de la défense
+                //    (Rings / Amulets n'ont pas de type de défense : elles passent ce filtre)
+                string key = DefenseKey(settings.defense);
                 string dmg = caster ? @"ell.*ge$" : @"ph.*da|\d [cfl].+da";
                 string both = @"s: belt|\d+% i.+mov|" + dmg;
-                // (les Rings n'ont jamais d'ES : en build ES, une Resistance suffit sur une Ring)
-                string pool = def[0] == "es" ? "[md] energy sh|s: ri" : def[0] == "life" ? RxLife : RxLife + "|[md] energy sh";
+                string defWord = key == "es" ? "energy sh" : key == "eva" ? "evasion" : key == "ar" ? "armour($|:| a)" : null;
+                // ES : l'ES sert de réserve. Evasion / Armour : il faut de la Life. Sans préférence : Life ou ES.
+                string pool = key == "es" ? null : key == "" ? RxLife + "|[md] energy sh" : RxLife;
                 StringBuilder ar = new StringBuilder();
-                ar.Append("\"s: (he|bod|gl|boo|be|am|ri)\" \"").Append(both).Append("|").Append(RxRes).Append("\" \"").Append(both).Append("|").Append(pool).Append("\"");
+                ar.Append("\"s: (he|bod|gl|boo|be|am|ri)\"");
+                if (defWord != null) ar.Append(" \"").Append(both).Append("|s: (am|ri)|").Append(defWord).Append("\"");
+                ar.Append(" \"").Append(both).Append("|").Append(RxRes).Append("\"");
+                if (pool != null) ar.Append(" \"").Append(both).Append("|").Append(pool).Append("\"");
                 string arx = ar.ToString();
-                string dname = DefenseLabel(settings.defense) == "" ? "Res + Life/ES" : "Res + " + DefenseLabel(settings.defense);
-                rows.Add(new KeyValuePair<string, string>("Armure : " + dname + " · Boots MS · Belts  (" + arx.Length + "/250)", arx));            }
+                rows.Add(new KeyValuePair<string, string>(L("Armure : ", "Armour: ") + DefenseDesc(key) + " · Boots MS · Belts  (" + arx.Length + "/250)", arx));
+            }
             lblVendor.SetRows(rows);
             hdrVendor.Visible = rows.Count > 0;
             lblVendor.Visible = rows.Count > 0;
-            btnCopy.Visible = rows.Count > 0;
+            bool hasW = false, hasA = false;
+            foreach (KeyValuePair<string, string> r in rows) { if (r.Key.StartsWith(L("Armes", "Weapons"))) hasW = true; if (r.Key.StartsWith(L("Armure", "Armour"))) hasA = true; }
+            btnCopy.Visible = hasW;
+            btnCopyA.Visible = hasA;
         }
 
         string layoutKey = null; int layoutShownIdx = -1;
@@ -1903,15 +2172,16 @@ namespace PoE2Guide
         void LoadGuide(bool reload)
         {
             layoutKey = null;
-            GuideData g = LoadJson<GuideData>("guide.json");
+            // Guide anglais si la langue est EN et que guide.en.json existe, sinon le guide français
+            GuideData g = En && File.Exists(Path.Combine(baseDir, "guide.en.json")) ? LoadJson<GuideData>("guide.en.json") : LoadJson<GuideData>("guide.json");
             if (g == null || g.acts == null || g.acts.Count == 0)
             {
                 if (!reload)
                 {
                     g = new GuideData();
                     g.acts = new List<Act>();
-                    Act a = new Act(); a.name = "Aucun guide";
-                    Step s = new Step(); s.zone = "guide.json introuvable"; s.title = "Place guide.json à côté de l'exe"; s.text = baseDir; s.type = "nav";
+                    Act a = new Act(); a.name = L("Aucun guide", "No guide");
+                    Step s = new Step(); s.zone = L("guide.json introuvable", "guide.json not found"); s.title = L("Place guide.json à côté de l'exe", "Put guide.json next to the exe"); s.text = baseDir; s.type = "nav";
                     a.steps = new List<Step> { s };
                     g.acts.Add(a);
                     guide = g;
@@ -1921,7 +2191,7 @@ namespace PoE2Guide
             {
                 foreach (Act a in g.acts) if (a.steps == null || a.steps.Count == 0)
                 {
-                    Step s = new Step(); s.zone = "—"; s.title = "Pas encore d'étapes"; s.text = ""; s.type = "nav";
+                    Step s = new Step(); s.zone = "—"; s.title = L("Pas encore d'étapes", "No steps yet"); s.text = ""; s.type = "nav";
                     a.steps = new List<Step> { s };
                 }
                 guide = g;
@@ -1984,7 +2254,7 @@ namespace PoE2Guide
 
         void NewRun()
         {
-            if (MessageBox.Show(this, "Recommencer un run ? (étape 1, chrono à 0, meilleurs temps conservés)", "PoE2 Guide", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (MessageBox.Show(this, L("Recommencer un run ? (étape 1, chrono à 0, meilleurs temps conservés)", "Start a new run? (step 1, timer at 0, best times kept)"), "PoE2 Guide", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
             CloseZone(); state.runId = null; SaveHistory(); ComputeBest();
             sw.Reset(); elapsedBase = 0;
             state.act = 0; state.step = 0; state.elapsedMs = 0; state.actSplits.Clear();
@@ -2111,20 +2381,20 @@ namespace PoE2Guide
                 }
 
             StringBuilder sb = new StringBuilder();
-            StringBuilder head = new StringBuilder("Act;Zone;Meilleur");
+            StringBuilder head = new StringBuilder(L("Act;Zone;Meilleur", "Act;Zone;Best"));
             foreach (RunRec r in runs)
             {
                 DateTime d;
                 string lbl = DateTime.TryParse(r.id, out d) ? d.ToString("dd/MM HH:mm") : r.id;
                 if (!string.IsNullOrEmpty(r.character)) lbl += " " + r.character;
                 if (!string.IsNullOrEmpty(r.weapon)) lbl += " (" + r.weapon + ")";
-                if (r.id == state.runId) lbl += " [en cours]";
+                if (r.id == state.runId) lbl += L(" [en cours]", " [current]");
                 head.Append(";").Append(lbl.Replace(";", ","));
             }
 
             for (int block = 0; block < 2; block++)
             {
-                sb.AppendLine(block == 0 ? "TEMPS PASSÉ DANS LA ZONE (tous les passages)" : "CHRONO À L'ARRIVÉE DANS LA ZONE");
+                sb.AppendLine(block == 0 ? L("TEMPS PASSÉ DANS LA ZONE (tous les passages)", "TIME SPENT IN THE ZONE (all visits)") : L("CHRONO À L'ARRIVÉE DANS LA ZONE", "TIMER WHEN ENTERING THE ZONE"));
                 sb.AppendLine(head.ToString());
                 foreach (string code in order)
                 {
@@ -2199,7 +2469,7 @@ namespace PoE2Guide
             {
                 if (line.StartsWith("[attaque] "))
                 {
-                    if (none) keep.Add("Arme d'attaque : " + line.Substring(10));
+                    if (none) keep.Add(L("Arme d'attaque : ", "Attack weapon: ") + line.Substring(10));
                     else if (!spell) keep.Add(line.Substring(10));
                 }
                 else if (line.StartsWith("[sort] "))
@@ -2235,9 +2505,9 @@ namespace PoE2Guide
 
         ToolStripMenuItem BuildMenu()
         {
-            string cur = string.IsNullOrEmpty(settings.buildFile) ? "(aucun)" : Path.GetFileNameWithoutExtension(settings.buildFile);
+            string cur = string.IsNullOrEmpty(settings.buildFile) ? L("(aucun)", "(none)") : Path.GetFileNameWithoutExtension(settings.buildFile);
             ToolStripMenuItem bi = new ToolStripMenuItem("Build (gems) : " + cur);
-            ToolStripMenuItem none = new ToolStripMenuItem("Aucun (masque le bloc GEMS)");
+            ToolStripMenuItem none = new ToolStripMenuItem(L("Aucun (masque le bloc GEMS)", "None (hides the GEMS block)"));
             none.Checked = string.IsNullOrEmpty(settings.buildFile);
             none.Click += delegate { settings.buildFile = ""; state.gemAck = 0; state.gemDeltaZones = 0; LoadBuild(); RefreshView(); SaveAll(); };
             bi.DropDownItems.Add(none);
@@ -2252,9 +2522,9 @@ namespace PoE2Guide
                 it.Click += delegate { settings.buildFile = path; state.gemAck = 0; state.gemDeltaZones = 0; gemsAll = false; LoadBuild(); RefreshView(); SaveAll(); };
                 bi.DropDownItems.Add(it);
             }
-            if (files.Length == 0) bi.DropDownItems.Add(new ToolStripMenuItem("(aucun fichier .build trouvé)") { Enabled = false });
+            if (files.Length == 0) bi.DropDownItems.Add(new ToolStripMenuItem(L("(aucun fichier .build trouvé)", "(no .build file found)")) { Enabled = false });
             bi.DropDownItems.Add(new ToolStripSeparator());
-            bi.DropDownItems.Add("Ouvrir le dossier BuildPlanner", null, delegate
+            bi.DropDownItems.Add(L("Ouvrir le dossier BuildPlanner", "Open the BuildPlanner folder"), null, delegate
             {
                 try { Process.Start(Directory.Exists(dir) ? dir : Path.GetDirectoryName(dir)); } catch { }
             });
@@ -2417,11 +2687,11 @@ namespace PoE2Guide
                     if (Avail(sk) < next && sk.support_skills != null)
                         foreach (BuildSkill sp in sk.support_skills) if (AvailSup(sk, sp) == next) up.Add(GemName(sp.id) + " (" + GemName(sk.id) + ")");
                 }
-                sb.Append("Prochain au level ").Append(next).Append(" : ").Append(string.Join(", ", up.ToArray()));
+                sb.Append(L("Prochain au level ", "Next at level ")).Append(next).Append(" : ").Append(string.Join(", ", up.ToArray()));
             }
             string txt = sb.ToString().TrimEnd('\n');
             if (lblGems.Text != txt) lblGems.Text = txt;
-            hdrGems.Text = gemsAll ? "GEMS  ·  tout le build au level " + lvl : "GEMS  ·  à équiper (level " + lvl + ")";
+            hdrGems.Text = gemsAll ? L("GEMS  ·  tout le build au level ", "GEMS  ·  whole build at level ") + lvl : L("GEMS  ·  à équiper (level ", "GEMS  ·  to equip (level ") + lvl + ")";
         }
 
         // ---------- Chrono ----------
@@ -2460,21 +2730,21 @@ namespace PoE2Guide
             if (state.act < state.bestActTimes.Count && state.bestActTimes[state.act] > 0)
                 actPart += "   (record " + Fmt(state.bestActTimes[state.act]) + ")";
             if (sw.IsRunning) pausedByClose = false;
-            if (!sw.IsRunning) actPart += e == 0 ? "   ⏸ démarre au 1er ▶" : (pausedByClose ? "   ⏸ jeu fermé" : "   ⏸ en pause");
-            string logTxt = logPath != null ? "● log" : (settings.logEnabled ? "○ log introuvable" : "○ log off");
+            if (!sw.IsRunning) actPart += e == 0 ? L("   ⏸ démarre au 1er ▶", "   ⏸ starts on first ▶") : (pausedByClose ? L("   ⏸ jeu fermé", "   ⏸ game closed") : L("   ⏸ en pause", "   ⏸ paused"));
+            string logTxt = logPath != null ? "● log" : (settings.logEnabled ? L("○ log introuvable", "○ log not found") : "○ log off");
             lblActTime.Text = logTxt + "      " + actPart;
             UpdateZoneTime();
         }
 
         // ---------- Affichage ----------
-        static string TypeTag(string type)
+        string TypeTag(string type)
         {
             switch (type)
             {
-                case "town": return "⌂ VILLE  ";
+                case "town": return L("⌂ VILLE  ", "⌂ TOWN  ");
                 case "boss": return "⚔ ";
                 case "bonus": return "★ ";
-                case "optional": return "(optionnel) ";
+                case "optional": return L("(optionnel) ", "(optional) ");
                 default: return "";
             }
         }
@@ -2496,9 +2766,11 @@ namespace PoE2Guide
         void ShowWeaponMenu(Control anchor, Point p)
         {
             ContextMenuStrip m = new ContextMenuStrip();
+            m.Items.Add(PoeMenuRenderer.Header("Weapon"));
             FillWeaponItems(m.Items);
             m.Items.Add(new ToolStripSeparator());
-            m.Items.Add("Aide-mémoire : Weapon crafting", null, delegate { ShowHelp("Weapon crafting", guide.weaponGuide); });
+            m.Items.Add(L("Aide-mémoire : Weapon crafting", "Cheat sheet: Weapon crafting"), null, delegate { ShowHelp("Weapon crafting", guide.weaponGuide); });
+            StyleMenu(m);
             m.Show(anchor, p);
         }
 
@@ -2515,7 +2787,7 @@ namespace PoE2Guide
             tb.Dock = DockStyle.Fill; tb.BorderStyle = BorderStyle.None;
             tb.BackColor = Bg; tb.ForeColor = Fg;
             tb.Font = new Font("Segoe UI", settings.fontSize);
-            tb.Text = (text ?? "(vide dans guide.json)").Replace("\r\n", "\n").Replace("\n", "\r\n");
+            tb.Text = (text ?? L("(vide dans guide.json)", "(empty in guide.json)")).Replace("\r\n", "\n").Replace("\n", "\r\n");
             tb.Select(0, 0);
             f.Padding = new Padding(S(10));
             f.Controls.Add(tb);
@@ -2552,10 +2824,10 @@ namespace PoE2Guide
             while (true)
             {
                 s++;
-                if (s >= guide.acts[a].steps.Count) { a++; s = 0; if (a >= guide.acts.Count) return "fin du guide"; }
+                if (s >= guide.acts[a].steps.Count) { a++; s = 0; if (a >= guide.acts.Count) return L("fin du guide", "end of guide"); }
                 Step n = guide.acts[a].steps[s];
                 if (n.type == "optional") continue;
-                return n.zone == st.zone ? "reste dans " + st.zone : st.zone + " → " + n.zone;
+                return n.zone == st.zone ? L("reste dans ", "stay in ") + st.zone : st.zone + " → " + n.zone;
             }
         }
 
@@ -2574,10 +2846,12 @@ namespace PoE2Guide
         //  - level de sortie déjà atteint → un cran en dessous. La note du guide ne s'affiche que si rien n'a changé le verdict.
         void UpdateXpAdvice(Step st, bool town, bool live, double rec, double outLv, bool inZone, double mult)
         {
+            string catchUp = live ? CatchUpText(town ? outLv : rec) : null;
             if (town || string.IsNullOrEmpty(st.xp))
             {
-                lblXp.Text = ""; lblXpWhy.Text = town ? "En ville : rien à tuer." : "";
-                lblXpWhy.ForeColor = Dim;
+                lblXp.Text = "";
+                lblXpWhy.Text = (town ? L("En ville : rien à tuer.", "In town: nothing to kill.") : "") + (catchUp != null ? (town ? "\n" : "") + catchUp : "");
+                lblXpWhy.ForeColor = catchUp != null ? Orange : Dim;
                 return;
             }
             int rank = st.xp == "clear" ? 2 : st.xp == "rush" ? 0 : 1;
@@ -2586,23 +2860,85 @@ namespace PoE2Guide
             {
                 int thr = 3 + playerLevel / 16;
                 if (inZone && playerLevel > areaLevel + thr)
-                { rank = 0; why = "Trop haut level pour la zone : XP à " + Math.Round(mult * 100) + " %."; whyCol = Orange; }
+                { rank = 0; why = L("Trop haut level pour la zone : XP à ", "Overleveled for the zone: XP at ") + Math.Round(mult * 100) + " %."; whyCol = Orange; }
                 else if (playerLevel <= rec - 1)
-                { rank = Math.Min(2, rank + 1); why = "En retard : level " + playerLevel + ", il faudrait " + Lv(rec) + " en entrant."; whyCol = Orange; }
+                { rank = Math.Min(2, rank + 1); why = L("En retard : level ", "Behind: level ") + playerLevel + L(", il faudrait ", ", you should be ") + Lv(rec) + L(" en entrant.", " when entering."); whyCol = Orange; }
                 else if (playerLevel >= outLv && rank > 0)
-                { rank--; why = "Level visé (" + Lv(outLv) + ") déjà atteint : pas besoin de plus d'XP ici."; whyCol = Green; }
+                { rank--; why = L("Level visé (", "Target level (") + Lv(outLv) + L(") déjà atteint : pas besoin de plus d'XP ici.", ") already reached: no need for more XP here."); whyCol = Green; }
             }
             if (why == null)
             {
                 why = !string.IsNullOrEmpty(st.xpNote) ? st.xpNote
-                    : live ? "Dans les temps : vise level " + Lv(outLv) + " en sortant." : "";
+                    : live ? L("Dans les temps : vise level ", "On track: aim for level ") + Lv(outLv) + L(" en sortant.", " when leaving.") : "";
                 whyCol = Fg;
             }
-            if (rank == 2) { lblXp.Text = "✔ CLEAR : tue tout ce qui est rentable"; lblXp.ForeColor = Green; }
-            else if (rank == 1) { lblXp.Text = "➜ CHEMIN : tue seulement ce qui est sur ta route"; lblXp.ForeColor = Gold; }
-            else { lblXp.Text = "✘ RUSH : ignore les monstres, fonce à la sortie"; lblXp.ForeColor = Color.FromArgb(175, 175, 170); }
-            lblXpWhy.Text = why;
+            if (rank == 2) { lblXp.Text = L("✔ CLEAR : tue tout ce qui est rentable", "✔ CLEAR: kill everything worth it"); lblXp.ForeColor = Green; }
+            else if (rank == 1) { lblXp.Text = L("➜ CHEMIN : tue seulement ce qui est sur ta route", "➜ PATH: only kill what is on your way"); lblXp.ForeColor = Gold; }
+            else { lblXp.Text = L("✘ RUSH : ignore les monstres, fonce à la sortie", "✘ RUSH: ignore monsters, run to the exit"); lblXp.ForeColor = Color.FromArgb(175, 175, 170); }
+            lblXpWhy.Text = why + (catchUp != null ? "\n" + catchUp : "");
             lblXpWhy.ForeColor = whyCol;
+        }
+
+        // Zone déjà atteinte dans le guide (Waypoint dispo) : présente à l'étape actuelle ou avant
+        bool ZoneReached(string code)
+        {
+            for (int a = 0; a <= state.act && a < guide.acts.Count; a++)
+            {
+                int last = a == state.act ? state.step : guide.acts[a].steps.Count - 1;
+                for (int s = 0; s <= last && s < guide.acts[a].steps.Count; s++)
+                    foreach (string c in (guide.acts[a].steps[s].code ?? "").Split('|'))
+                        if (c == code) return true;
+            }
+            return false;
+        }
+
+        // En retard (1 level ou plus sous le level visé) : meilleure zone XP déjà atteinte pour rattraper.
+        // Score ≈ XP par monstre : plus les monstres sont hauts, plus ils rapportent (~ +10 % par level),
+        // multiplié par la pénalité d'écart de level (seuil = 3 + 1 par tranche de 16 levels).
+        int AreaLevelOf(string code, int fallback)
+        {
+            int l;
+            if (state.areaLevels != null && state.areaLevels.TryGetValue(code, out l)) return l;
+            if (guide.areaLevels != null && guide.areaLevels.TryGetValue(code, out l)) return l;
+            return fallback;
+        }
+
+        string CatchUpText(double needLv)
+        {
+            if (guide == null || guide.xpZones == null || playerLevel <= 0 || playerLevel > needLv - 1) return null;
+            // Candidats : les bonnes zones XP déjà atteintes + la zone où tu es (ou celle de l'étape)
+            List<XpZone> cands = new List<XpZone>();
+            foreach (XpZone z in guide.xpZones) if (ZoneReached(z.code)) cands.Add(z);
+            Step st = guide.acts[state.act].steps[state.step];
+            string hereCode = logPath != null && areaLevel > 0 && !IsTownCode(areaCode) ? areaCode
+                            : IsTown(st) ? null : (st.code ?? "").Split('|')[0];
+            if (!string.IsNullOrEmpty(hereCode))
+            {
+                XpZone h = new XpZone(); h.code = hereCode; h.zone = hereCode == areaCode && areaName != "" ? areaName : st.zone;
+                h.level = hereCode == areaCode ? areaLevel : 0; h.note = "__here";
+                cands.Insert(0, h);
+            }
+            XpZone best = null; int bestLvl = 0; double bestScore = 0, bestMult = 0;
+            foreach (XpZone z in cands)
+            {
+                int lvl = z.note == "__here" && z.level > 0 ? z.level : AreaLevelOf(z.code, z.level);
+                if (lvl <= 0) continue;
+                double mult = XpMultiplier(playerLevel, lvl);
+                double dens = z.note == "__here" ? 1 : (z.bonus > 0 ? z.bonus : 1.3);
+                double score = mult * Math.Pow(1.1, lvl) * dens;
+                if (score > bestScore * 1.001) { best = z; bestLvl = lvl; bestScore = score; bestMult = mult; }
+            }
+            if (best == null) return null;
+            double late = needLv - playerLevel;
+            string head = L("⟳ Rattrapage XP (", "⟳ XP catch-up (") + Lv(late) + " level" + (late >= 2 ? "s" : "") + L(" de retard) : ", " behind): ");
+            string info = L(" · monstres level ", " · monsters level ") + bestLvl + " · XP " + Math.Round(bestMult * 100) + " %";
+            bool here = best.note == "__here" || best.code == areaCode;
+            XpZone known = null;
+            foreach (XpZone z in guide.xpZones) if (z.code == best.code) known = z;
+            string s = here ? head + L("clear ici (", "clear here (") + best.zone + ")" + info
+                            : head + "Waypoint → " + best.zone + info;
+            if (known != null && !string.IsNullOrEmpty(known.note)) s += "\n   " + known.note;
+            return s;
         }
 
         // Niveau à la ville précédente (pour savoir quelles bases sont "nouvelles" depuis)
@@ -2630,22 +2966,22 @@ namespace PoE2Guide
         {
             double rec = EffLevel(state.act, state.step);
             bool live = logPath != null && playerLevel > 0;
-            double L = live ? playerLevel : rec;
+            double Lp = live ? playerLevel : rec;
             bool town = IsTown(st);
             double outLv = NextLevel(state.act, state.step);
-            string target = town ? "level visé en sortant : " + Lv(outLv)
-                                 : "visé : " + Lv(rec) + " en entrant" + (outLv > rec ? " → " + Lv(outLv) + " en sortant" : "");
+            string target = town ? L("level visé en sortant : ", "target level when leaving: ") + Lv(outLv)
+                                 : L("visé : ", "target: ") + Lv(rec) + L(" en entrant", " entering") + (outLv > rec ? " → " + Lv(outLv) + L(" en sortant", " leaving") : "");
             bool inZone = live && areaLevel > 0 && !IsTownCode(areaCode);
             double mult = inZone ? XpMultiplier(playerLevel, areaLevel) : 1;
             if (live)
             {
-                lblLevel.Text = "Toi : level " + playerLevel + "   ·   " + target
+                lblLevel.Text = L("Toi : level ", "You: level ") + playerLevel + "   ·   " + target
                     + (inZone ? "   ·   zone " + areaLevel + " (XP " + Math.Round(mult * 100) + " %)" : "");
                 lblLevel.ForeColor = Dim;
             }
             else
             {
-                lblLevel.Text = "🎯 " + target + "   ·   XP pleine à ±" + (3 + (int)Math.Floor(L / 16.0)) + " levels de la zone";
+                lblLevel.Text = "🎯 " + target + L("   ·   XP pleine à ±", "   ·   full XP within ±") + (3 + (int)Math.Floor(Lp / 16.0)) + L(" levels de la zone", " levels of the zone");
                 lblLevel.ForeColor = Dim;
             }
             UpdateXpAdvice(st, town, live, rec, outLv, inZone, mult);
@@ -2654,19 +2990,19 @@ namespace PoE2Guide
             if (guide.weapons != null && !string.IsNullOrEmpty(settings.weapon)) guide.weapons.TryGetValue(settings.weapon, out list);
             if (list == null || list.Count == 0)
             {
-                lblWeapon.Text = "⚔ Weapon : clic ici (ou ☰) pour choisir ton type de Weapon → rappels de bases au bon level.";
+                lblWeapon.Text = L("⚔ Weapon : clic ici (ou ☰) pour choisir ton type de Weapon → rappels de bases au bon level.", "⚔ Weapon: click here (or ☰) to pick your Weapon type → base reminders at the right level.");
                 lblWeapon.ForeColor = Dim;
                 return;
             }
             WeaponBase cur = null, next = null;
             foreach (WeaponBase w in list)
             {
-                if (w.lvl <= L && (cur == null || w.lvl >= cur.lvl)) cur = w;
-                if (w.lvl > L && (next == null || w.lvl < next.lvl)) next = w;
+                if (w.lvl <= Lp && (cur == null || w.lvl >= cur.lvl)) cur = w;
+                if (w.lvl > Lp && (next == null || w.lvl < next.lvl)) next = w;
             }
             StringBuilder sb = new StringBuilder("⚔ " + settings.weapon + " : ");
             sb.Append(cur != null ? cur.name + " (" + cur.lvl + ")" : "—");
-            if (next != null) sb.Append("   ›  prochaine : " + next.name + " (" + next.lvl + ")" + (next.craft ? " ⚒" : ""));
+            if (next != null) sb.Append(L("   ›  prochaine : ", "   ›  next: ") + next.name + " (" + next.lvl + ")" + (next.craft ? " ⚒" : ""));
 
             bool alert = false;
             if (IsTown(st))
@@ -2674,18 +3010,18 @@ namespace PoE2Guide
                 double prev = live ? state.lastTownLevel : PrevTownLevel(state.act, state.step);
                 foreach (WeaponBase w in list)
                 {
-                    if (w.lvl > prev && w.lvl <= L)
+                    if (w.lvl > prev && w.lvl <= Lp)
                     {
                         alert = true;
-                        sb.Append("\n⚑ Vendor : regarde les " + w.name + " (level " + w.lvl + ")");
-                        if (w.craft) sb.Append(" — ⚒ CRAFT À FOND");
+                        sb.Append(L("\n⚑ Vendor : regarde les ", "\n⚑ Vendor: look for ") + w.name + " (level " + w.lvl + ")");
+                        if (w.craft) sb.Append(L(" — ⚒ CRAFT À FOND", " — ⚒ CRAFT IT HARD"));
                         if (!string.IsNullOrEmpty(w.note)) sb.Append(" — " + w.note);
                     }
                 }
             }
-            else if (next != null && next.lvl <= L + 1.5)
+            else if (next != null && next.lvl <= Lp + 1.5)
             {
-                sb.Append("\nBientôt level " + next.lvl + " → nouvelle base au prochain passage en ville.");
+                sb.Append(L("\nBientôt level ", "\nSoon level ") + next.lvl + L(" → nouvelle base au prochain passage en ville.", " → new base on your next town visit."));
             }
             lblWeapon.Text = sb.ToString();
             lblWeapon.ForeColor = alert ? Gold : Fg;
@@ -2709,21 +3045,21 @@ namespace PoE2Guide
                 {
                     bool zoneDetour = false;
                     foreach (string z in zoneNames) if (sd.StartsWith(z + " ") || sd.StartsWith(z + ":")) { zoneDetour = true; break; }
-                    if (zoneDetour) routeSb.Append("\n★ Zone optionnelle : " + sd);
-                    else { if (objSb.Length > 0) objSb.Append('\n'); objSb.Append("★ Optionnel : " + sd); }
+                    if (zoneDetour) routeSb.Append(L("\n★ Zone optionnelle : ", "\n★ Optional zone: ") + sd);
+                    else { if (objSb.Length > 0) objSb.Append('\n'); objSb.Append(L("★ Optionnel : ", "★ Optional: ") + sd); }
                 }
             if (!anyObj)
             {
                 string r = RouteText(state.act, state.step);
                 int ix = r.LastIndexOf('→');
                 string dest = ix >= 0 ? r.Substring(ix + 1).Trim() : r;
-                objSb.Insert(0, "Rien à faire ici : file vers " + dest + "." + (objSb.Length > 0 ? "\n" : ""));
+                objSb.Insert(0, L("Rien à faire ici : file vers ", "Nothing to do here: head to ") + dest + "." + (objSb.Length > 0 ? "\n" : ""));
             }
             if (HasFar())
             {
                 // Le guide est revenu sur une zone déjà visitée : rappelle où il reprend
                 Step fs = guide.acts[state.farAct].steps[state.farStep];
-                routeSb.Append("\n↩ Zone revisitée : le guide reprend à " + fs.zone + " (« " + fs.title + " ») quand tu y retournes.");
+                routeSb.Append(L("\n↩ Zone revisitée : le guide reprend à ", "\n↩ Revisited zone: the guide resumes at ") + fs.zone + " (« " + fs.title + L(" ») quand tu y retournes.", " ») when you go back there."));
             }
             lblRoute.Text = routeSb.ToString();
             lblText.Text = objSb.ToString();
@@ -2739,11 +3075,11 @@ namespace PoE2Guide
             lblLayout.Visible = showLayout;
             btnMap.Visible = showLayout;
             if (showLayout)
-                hdrLayout.Text = "LAYOUT" + (ZoneSlug(lzone) != ZoneSlug(st.zone) ? "  ·  " + lzone : "") + "  ·  clic = agrandir";
+                hdrLayout.Text = "LAYOUT" + (ZoneSlug(lzone) != ZoneSlug(st.zone) ? "  ·  " + lzone : "") + L("  ·  clic = agrandir", "  ·  click = enlarge");
             UpdateVendor(st);
             UpdateGems();
 
-            StringBuilder nx = new StringBuilder("Ensuite :\n");
+            StringBuilder nx = new StringBuilder(L("Ensuite :\n", "Up next:\n"));
             int a = state.act, s = state.step;
             for (int i = 0; i < 3; i++)
             {
@@ -2754,7 +3090,7 @@ namespace PoE2Guide
             }
             lblNext.Text = nx.ToString();
 
-            StringBuilder b = new StringBuilder("Bonus permanents de l'Act :\n");
+            StringBuilder b = new StringBuilder(L("Bonus permanents de l'Act :\n", "Act permanent buffs:\n"));
             bool any = false;
             for (int i = 0; i < act.steps.Count; i++)
             {
@@ -2829,6 +3165,14 @@ namespace PoE2Guide
 
         protected override void WndProc(ref Message m)
         {
+            // Redimensionnement à la main : la nouvelle hauteur devient la hauteur de base
+            if (m.Msg == WM_ENTERSIZEMOVE) { fitting = true; sizeMoveH = Height; }
+            else if (m.Msg == WM_EXITSIZEMOVE)
+            {
+                fitting = false;
+                if (Height != sizeMoveH && !collapsed) baseH = Height;
+                FitWeapon();
+            }
             if (m.Msg == WM_HOTKEY)
             {
                 int id = m.WParam.ToInt32();
@@ -2844,8 +3188,15 @@ namespace PoE2Guide
     {
         [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
+            // Relance (changement de langue, mise à jour) : on attend que l'ancienne instance ait fini d'enregistrer
+            if (args.Length == 2 && args[0] == "--wait")
+            {
+                int pid;
+                if (int.TryParse(args[1], out pid))
+                    try { Process.GetProcessById(pid).WaitForExit(5000); } catch { }
+            }
             try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

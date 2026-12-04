@@ -1,4 +1,4 @@
-# Publie une nouvelle version : met à jour AppVersion, compile, commit + tag, crée la GitHub Release.
+﻿# Publie une nouvelle version : met à jour AppVersion, compile, commit + tag, crée la GitHub Release.
 # Usage : .\release.ps1 1.0.1 "Ce qui a changé"
 param(
   [Parameter(Mandatory = $true)][string]$Version,
@@ -36,5 +36,5 @@ git push origin "v$Version"
 
 # 4. Release GitHub avec les 3 fichiers que l'app télécharge
 if (-not $Notes) { $Notes = "Version $Version" }
-gh release create "v$Version" "dist\PoE2Guide-Setup.exe" "dist\PoE2Guide.exe" "dist\guide.json" "dist\gems.tsv" --title "v$Version" --notes $Notes
+gh release create "v$Version" "dist\PoE2Guide-Setup.exe" "dist\PoE2Guide.exe" "dist\guide.json" "dist\guide.en.json" "dist\gems.tsv" --title "v$Version" --notes $Notes
 "Release v$Version publiée."
