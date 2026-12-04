@@ -67,6 +67,7 @@ The overlay grows automatically when there is more to show (e.g. vendor regexes 
 ## Credits
 
 - XP advice based on GuyThatDies' [How To: Campaign EXP](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp).
+- Route inspired by GuyThatDies' [How To Complete Act 1](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies) and [How To Complete Act 2](https://mobalytics.gg/poe-2/guides/guythatdies-how-to-complete-act-2).
 - Route and rewards cross-checked with Maxroll's campaign guide and poe2db.
 
 ## Development
