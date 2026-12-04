@@ -1,4 +1,4 @@
-// PoE2 Campaign Guide - application autonome (aucune interaction avec le jeu).
+﻿// PoE2 Campaign Guide - application autonome (aucune interaction avec le jeu).
 // Ne lit aucun fichier du jeu, n'envoie rien au jeu, aucune connexion réseau.
 // Compilation : voir build.ps1 (csc .NET Framework 4, C# 5).
 
