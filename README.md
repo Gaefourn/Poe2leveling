@@ -4,9 +4,10 @@ Overlay Windows de guide de campagne Path of Exile 2 (Acts 1 à 4), en français
 
 ## Installation
 
-1. Télécharge `PoE2Guide.exe`, `guide.json` et `gems.tsv` depuis la dernière [Release](https://github.com/Gaefourn/Poe2leveling/releases/latest).
-2. Mets-les dans un même dossier et lance `PoE2Guide.exe`.
-3. Pour les mises à jour : menu ☰ → « Mettre à jour l'app ».
+1. Télécharge **`PoE2Guide-Setup.exe`** depuis la dernière [Release](https://github.com/Gaefourn/Poe2leveling/releases/latest) et lance-le (pas besoin d'être admin).
+   Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » (l'installeur n'est pas signé) : clique sur « Informations complémentaires » → « Exécuter quand même ».
+2. L'app s'installe dans `%LOCALAPPDATA%\Programs\PoE2Guide`, avec un raccourci dans le menu Démarrer (et sur le Bureau si tu coches la case).
+3. Pour les mises à jour : menu ☰ → « Mettre à jour l'app ». Désinstallation : Paramètres Windows → Applications.
 
 ## Respect des Terms of Service
 
@@ -17,4 +18,4 @@ Overlay Windows de guide de campagne Path of Exile 2 (Acts 1 à 4), en français
 ## Développement
 
 - `build.ps1` : compile `dist\PoE2Guide.exe` avec le csc.exe de .NET Framework 4 (fourni par Windows).
-- `release.ps1 1.0.1 "notes"` : met à jour la version, compile, commit, tag, push et crée la Release GitHub.
+- `release.ps1 1.0.1 "notes"` : met à jour la version, compile l'exe et l'installeur (Inno Setup 6, `installer\PoE2Guide.iss`), commit, tag, push et crée la Release GitHub.
