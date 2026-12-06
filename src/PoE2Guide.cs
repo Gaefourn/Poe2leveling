@@ -1408,7 +1408,7 @@ namespace PoE2Guide
         NotifyIcon tray;
 
         // ---------- Mise à jour (uniquement sur clic, depuis les GitHub Releases ; aucun échange avec le jeu) ----------
-        public const string AppVersion = "1.0.3";
+        public const string AppVersion = "1.0.4";
         const string UpdateRepo = "Gaefourn/Poe2leveling";
         static readonly string[] UpdateFiles = { "PoE2Guide.exe", "guide.json", "guide.en.json", "gems.tsv" };
         bool updating;
