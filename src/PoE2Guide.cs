@@ -363,12 +363,13 @@ namespace PoE2Guide
         public Font LabelFont, RegexFont;
         public Color LabelColor = Color.Gold, RegexColor = Color.White, CopiedColor = Color.LightGreen;
         public int PadX = 10, PadY = 3, Gap = 4, BtnW = 28;
+        public bool ShowRegex = true; // false : juste le nom de la regex (le clic copie toujours)
         public event Action<string> RowClicked;
         int copied = -1; readonly Timer t = new Timer();
         List<Rectangle> rects = new List<Rectangle>();
         Font iconFont;
         public string CopiedText = "✔ Copié : Ctrl+V dans la recherche du vendor";
-        static string RowIcon(string key) { return key.StartsWith("Armes") || key.StartsWith("Weapons") ? "⚔" : key.StartsWith("Armure") || key.StartsWith("Armour") ? "🛡" : "⧉"; }
+        static string RowIcon(string key) { return key.StartsWith("Armes") || key.StartsWith("Weapons") ? "⚔" : key.StartsWith("Armure") || key.StartsWith("Armour") ? "🛡" : key.StartsWith("Bases") ? "★" : key.StartsWith("Build") ? "🎯" : "⧉"; }
 
         public VendorRows()
         {
@@ -382,7 +383,7 @@ namespace PoE2Guide
 
         int RowH(int width, KeyValuePair<string, string> r)
         {
-            return LabelH(width, r.Key) + TextH(width, r.Value, RegexFont) + Gap;
+            return LabelH(width, r.Key) + (ShowRegex ? TextH(width, r.Value, RegexFont) : 0) + Gap;
         }
         int TextH(int width, string s, Font f)
         {
@@ -417,7 +418,7 @@ namespace PoE2Guide
                 string lab = i == copied ? CopiedText : r.Key;
                 int lh = LabelH(Width, r.Key);
                 TextRenderer.DrawText(e.Graphics, lab, LabelFont, new Rectangle(tx, y, w, lh), i == copied ? CopiedColor : LabelColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
-                TextRenderer.DrawText(e.Graphics, r.Value, RegexFont, new Rectangle(tx, y + lh, w, h - lh), RegexColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                if (ShowRegex) TextRenderer.DrawText(e.Graphics, r.Value, RegexFont, new Rectangle(tx, y + lh, w, h - lh), RegexColor, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
                 y += h;
             }
         }
@@ -550,6 +551,7 @@ namespace PoE2Guide
         public int ow { get; set; }
         public int oh { get; set; }
         public int version { get; set; }
+        public bool buildAutoSeries { get; set; } // passe tout seul au fichier .build de l'acte en cours (même série)
         public string lang { get; set; }   // "fr" (défaut) ou "en" : textes de l'app + guide.json / guide.en.json
 
         public Settings()
@@ -561,6 +563,7 @@ namespace PoE2Guide
             showNext = false;
             showBonus = false;
             showLayout = true;
+            buildAutoSeries = true;
             ox = -1; oy = -1; ow = 0; oh = 0;
             weapon = "";
             logEnabled = true;
@@ -589,6 +592,10 @@ namespace PoE2Guide
         // Bloc GEMS : gems vues jusqu'à ce level ; nb de zones traversées depuis l'apparition des nouvelles
         public int gemAck { get; set; }
         public int gemDeltaZones { get; set; }
+        // Bloc ÉQUIPEMENT : objets vus jusqu'à ce level ; nb de zones traversées depuis l'apparition des nouveaux
+        public int equipAck { get; set; }
+        public int equipDeltaZones { get; set; }
+        public int hotAck { get; set; } // grosses upgrades vues dans l'onglet BUILD jusqu'à ce level
         // Historique zone par zone : run en cours + zone où l'on se trouve (temps du chrono à l'entrée)
         public string runId { get; set; }
         public string curZone { get; set; }
@@ -634,12 +641,411 @@ namespace PoE2Guide
         public string id { get; set; }
         public List<int> level_interval { get; set; }
         public List<BuildSkill> support_skills { get; set; }
+        public string additional_text { get; set; } // note du guide sur la gem (maxroll)
+    }
+    public class BuildItem
+    {
+        public string inventory_id { get; set; }   // Weapon1, Helm1, BodyArmour, Ring2, Flask1, Charm1, Trinket1…
+        public List<int> level_interval { get; set; }
+        public string additional_text { get; set; } // base (1re ligne) + stats ; maxroll : balises <b>{…}, "Stat Priority", "Notes"
+        public string unique_name { get; set; }
+    }
+    public class BuildPassive
+    {
+        public string id { get; set; }
+        public List<int> level_interval { get; set; }
+        public string additional_text { get; set; } // maxroll : "Allocation Step #N" / "Next node: X"
     }
     public class BuildFile
     {
         public string name { get; set; }
+        public string author { get; set; }
+        public string link { get; set; }
+        public string description { get; set; }
         public string ascendancy { get; set; }
         public List<BuildSkill> skills { get; set; }
+        public List<BuildItem> inventory_slots { get; set; }
+        public List<BuildPassive> passives { get; set; }
+    }
+
+    // Objet du build, une fois le texte décodé
+    public class GearItem
+    {
+        public string slot;        // Weapon, Offhand, Helm, BodyArmour, Gloves, Boots, Belt, Amulet, Ring, Flask, Charm
+        public int min, max;       // tranche de levels
+        public string baseName;    // base affichée (ou nom de l'unique)
+        public bool highlight;     // base mise en couleur par l'auteur du guide = grosse upgrade
+        public bool unique;
+        public List<string> stats = new List<string>();
+        public List<string> notes = new List<string>();
+    }
+
+    // Décodage du texte des fichiers .build (formats mobalytics et maxroll)
+    public static class BuildText
+    {
+        // maxroll : <b>{<m>{Texte}}, <rgb(1, 2, 3)>{Texte}… → Texte
+        public static string Strip(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            s = Regex.Replace(s, @"\{\d+\}", "…");
+            Regex inner = new Regex(@"<[^<>{}]+>\{([^{}]*)\}");
+            for (int i = 0; i < 12 && inner.IsMatch(s); i++) s = inner.Replace(s, "$1");
+            s = Regex.Replace(s, @"<[^<>{}]+>\{", "");
+            return s.Replace("}", "").Replace("{", "");
+        }
+
+        public static string Slot(string inventoryId)
+        {
+            string s = Regex.Replace(inventoryId ?? "", @"\d+$", "");
+            return s == "Trinket" ? "Charm" : s;
+        }
+
+        public static GearItem Parse(BuildItem it)
+        {
+            GearItem g = new GearItem();
+            g.slot = Slot(it.inventory_id);
+            g.min = it.level_interval != null && it.level_interval.Count > 0 ? Math.Max(1, it.level_interval[0]) : 1;
+            g.max = it.level_interval != null && it.level_interval.Count > 1 ? it.level_interval[1] : 100;
+            string[] lines = (it.additional_text ?? "").Replace("\r", "").Split('\n');
+            if (lines.Length > 0 && lines[0].Trim().Length > 0)
+            {
+                g.highlight = lines[0].Contains("<rgb(");
+                g.baseName = Regex.Replace(Strip(lines[0]).Trim(), @"\s*\((Str|Dex|Int)(/(Str|Dex|Int))? Base\)$", "");
+            }
+            if (!string.IsNullOrEmpty(it.unique_name)) { g.baseName = it.unique_name; g.unique = true; }
+            string section = "";
+            for (int i = 1; i < lines.Length; i++)
+            {
+                string l = Strip(lines[i]).Trim();
+                if (l.Length == 0 || l.StartsWith("---")) continue;
+                if (l == "Stat Priority") { section = "stats"; continue; }
+                if (l == "Notes") { section = "notes"; continue; }
+                Match m = Regex.Match(l, @"^\d+\.\s*(.+)$");
+                if (section == "notes") g.notes.Add(m.Success ? m.Groups[1].Value : l);
+                else if (m.Success) g.stats.Add(m.Groups[1].Value.Trim());
+                else if (section == "") g.stats.Add(l);
+            }
+            return g;
+        }
+
+        // Stat courte pour l'affichage : "+20 to maximum Life" → "+20 Life"
+        public static string Short(string s)
+        {
+            s = (s ?? "").Replace(" (local)", "").Replace("base_", "").Replace("_damage_resistance_%", " Resistance").Replace("_", " ").Trim();
+            s = Regex.Replace(s, @"^Allies in your Presence (deal|have) ", "Allies ");
+            s = Regex.Replace(s, @"^Adds (#|[\d.]+) to (#|[\d.]+) (\w+) [Dd]amage to Attacks", "+$3 to Attacks");
+            s = Regex.Replace(s, @"^Adds (#|[\d.]+) to (#|[\d.]+) (\w+) [Dd]amage", "+$3 Damage");
+            s = Regex.Replace(s, @"(#|[\d.]+) to (#|[\d.]+) added Attack (\w+) Damage", "+$3 to Attacks");
+            if (s.StartsWith("#")) s = Regex.Replace(s, @"^#%?\s*(to\s+)?", "");
+            else s = Regex.Replace(s, @"^([+\d.]+%?) to ", "$1 ");
+            s = s.Replace("maximum ", "").Replace(" Resistances", " Res").Replace(" Resistance", " Res").Replace("increased ", "")
+                 .Replace("Level of all ", "lvl ").Replace(" Rating", "").Replace(" Damage", " Dmg").Replace("#% ", "").Replace("# ", "");
+            return s.Trim();
+        }
+
+        static readonly string[] AscNames = { "Smith of Kitava", "Warbringer", "Titan", "Deadeye", "Pathfinder", "Infernalist", "Blood Mage", "Lich",
+            "Stormweaver", "Chronomancer", "Disciple of Varashta", "Tactician", "Witchhunter", "Gemling Legionnaire", "Invoker", "Acolyte of Chayula",
+            "Amazon", "Ritualist", "Spirit Walker", "Oracle", "Shaman" };
+        // Ascendancy : d'après le nom du build, sinon d'après l'identifiant du fichier (Druid2…)
+        public static string Ascendancy(BuildFile b)
+        {
+            if (b == null) return null;
+            string n = (b.name ?? "") + " " + (b.description ?? "");
+            foreach (string a in AscNames) if (Regex.IsMatch(n, @"\b" + Regex.Escape(a) + @"\b", RegexOptions.IgnoreCase)) return a;
+            switch (b.ascendancy ?? "")
+            {
+                case "Druid1": return "Oracle";
+                case "Druid2": return "Shaman";
+                case "Witch3": return "Lich";
+                case "Ranger1": return "Deadeye";
+                case "Huntress2": return "Spirit Walker";
+            }
+            return null;
+        }
+
+        // Plage d'actes du nom de fichier : "Act 2 - …" → 2-2, "Act 1-3 - …" → 1-3, "Act 4+ - …" → 4-99 ; null sinon
+        public static int[] ActRange(string name)
+        {
+            Match m = Regex.Match(name ?? "", @"^\s*Act\s*(\d+)\s*(?:-\s*(\d+)\b|(\+))?", RegexOptions.IgnoreCase);
+            if (!m.Success) return null;
+            int a = int.Parse(m.Groups[1].Value);
+            int b = m.Groups[2].Success ? int.Parse(m.Groups[2].Value) : m.Groups[3].Success ? 99 : a;
+            return new int[] { a, Math.Max(a, b) };
+        }
+        // Nom sans le préfixe d'acte / d'étape, pour reconnaître les fichiers d'une même série
+        public static string SeriesKey(string name)
+        {
+            string s = Regex.Replace(name ?? "", @"^\s*Act\s*\d+\s*(-\s*\d+\b|\+)?\s*-\s*(Inter\s*-\s*)?", "", RegexOptions.IgnoreCase);
+            s = Regex.Replace(s.ToLowerInvariant(), "[^a-z0-9]+", "");
+            return s.Length > 14 ? s.Substring(0, 14) : s;
+        }
+    }
+
+    // Profil du build à un level donné, déduit des gems actives (tags Path of Building) et des passifs
+    public class BuildProfile
+    {
+        public bool attack, spell, minion, melee, projectile, crit;
+        public bool es, evasion, armour;
+        public HashSet<string> elems = new HashSet<string>(); // physical, fire, cold, lightning, chaos
+        public override string ToString()
+        {
+            List<string> t = new List<string>();
+            if (attack) t.Add("attack"); if (spell) t.Add("spell"); if (minion) t.Add("minion");
+            if (melee) t.Add("melee"); if (projectile) t.Add("projectile"); if (crit) t.Add("crit");
+            if (es) t.Add("ES"); if (evasion) t.Add("evasion"); if (armour) t.Add("armour");
+            return string.Join(", ", t.ToArray()) + " | " + string.Join("/", new List<string>(elems).ToArray());
+        }
+
+        // skills : tags des gems actives à ce level ; passives : préfixes d'id des passifs pris à ce level
+        public static BuildProfile From(List<string[]> skills, List<string> passives)
+        {
+            BuildProfile p = new BuildProfile();
+            int a = 0, s = 0, m = 0;
+            foreach (string[] t in skills)
+            {
+                HashSet<string> h = new HashSet<string>(t);
+                bool dmg = false;
+                if (h.Contains("minion") || h.Contains("companion")) { m++; dmg = true; }
+                else if (h.Contains("attack")) { a++; dmg = true; if (h.Contains("melee")) p.melee = true; }
+                else if (h.Contains("spell") && !h.Contains("buff") && !h.Contains("persistent")) { s++; dmg = true; }
+                if (!dmg) continue;
+                if (h.Contains("projectile")) p.projectile = true;
+                foreach (string e in new string[] { "physical", "fire", "cold", "lightning", "chaos" }) if (h.Contains(e)) p.elems.Add(e);
+            }
+            Dictionary<string, int> pc = new Dictionary<string, int>();
+            foreach (string id in passives) { int n; pc.TryGetValue(id, out n); pc[id] = n + 1; }
+            Func<string, int> count = delegate(string key) { int n = 0; foreach (KeyValuePair<string, int> kv in pc) if (kv.Key.Contains(key)) n += kv.Value; return n; };
+            if (count("companion") + count("minion") >= 10) m += 2;
+            p.minion = m > 0 && m >= a && m >= s;
+            p.attack = a > 0 && a >= s && !p.minion;
+            p.spell = s > 0 && s > a && !p.minion;
+            if (p.attack) p.elems.Add("physical");
+            p.crit = count("critical") >= 3;
+            p.es = count("energy_shield") >= 2;
+            p.evasion = count("evasion") >= 2;
+            p.armour = count("armour") >= 2;
+            return p;
+        }
+    }
+
+    // Regex vendor générée à partir des stats du build
+    public static class BuildRx
+    {
+        static string ElemOf(string x)
+        {
+            return x.Contains("physical") ? "physical" : x.Contains("fire") ? "fire" : x.Contains("cold") ? "cold" : x.Contains("lightning") ? "lightning" : x.Contains("chaos") ? "chaos" : null;
+        }
+
+        // La stat sert-elle au build ? (les objets d'exemple des guides contiennent des mods sans rapport)
+        public static bool Keep(string stat, BuildProfile p)
+        {
+            if (p == null) return true;
+            string s = (stat ?? "").ToLowerInvariant().Replace("(local)", "").Replace("base_", "").Replace("_", " ");
+            if (Regex.IsMatch(s, @"rarity|charm|flask|light radius|stun threshold|freeze duration|recovery|charges|duration|socketed")) return false;
+            if (s.Contains("minion") || s.Contains("allies in your presence") || s.Contains("companion")) return p.minion;
+            if (s.Contains("resist") || s.Contains("maximum life") || s.Contains("life regeneration") || s.Contains("movement speed") || s.Contains("spirit")) return true;
+            if (Regex.IsMatch(s, @"energy shield|armour|evasion|deflection|block")) return true;
+            if (Regex.IsMatch(s, @"strength|dexterity|intelligence|attributes")) return true;
+            Match lv = Regex.Match(s, @"level of all ([\w ]+?) skills");
+            if (lv.Success)
+            {
+                string w = lv.Groups[1].Value, e = ElemOf(w);
+                if (w.Contains("spell")) return p.spell && (e == null || p.elems.Contains(e));
+                if (w.Contains("melee")) return p.attack && p.melee;
+                if (w.Contains("projectile")) return p.projectile && (p.attack || p.spell);
+                if (w.Contains("attack")) return p.attack;
+                return e == null || p.elems.Contains(e);
+            }
+            if (s.Contains("spell") || s.Contains("cast speed") || s.Contains("mana")) return p.spell;
+            // Dégâts flat : bons à prendre pour un build d'attaque, quel que soit le type
+            if (s.StartsWith("adds") || s.Contains("to attacks") || s.Contains("attack speed") || s.Contains("accuracy") || s.Contains("leech") || s.Contains("bow skills")) return p.attack;
+            if (s.Contains("projectile speed")) return p.projectile;
+            if (s.Contains("critical")) return p.crit;
+            if (Regex.IsMatch(s, @"increased (physical|fire|cold|lightning|chaos|elemental) damage|as extra"))
+            {
+                string e = ElemOf(s);
+                if (s.Contains("elemental")) return p.elems.Contains("fire") || p.elems.Contains("cold") || p.elems.Contains("lightning");
+                return e != null && p.elems.Contains(e) && (p.attack || p.spell || p.minion);
+            }
+            return false;
+        }
+
+        // Stats essentielles du profil, mises en tête de la regex (même si le fichier n'en parle pas)
+        public static List<string> Core(BuildProfile p, bool weapon)
+        {
+            List<string> f = new List<string>();
+            if (p == null) return f;
+            if (weapon)
+            {
+                if (p.attack)
+                {
+                    if (p.melee) f.Add("melee sk");
+                    if (p.projectile) f.Add("ectile sk");
+                    f.Add("LOC:ph"); f.Add("LOC:fi"); f.Add("LOC:co"); f.Add("LOC:li");
+                    f.Add("d phys"); f.Add("ck sp");
+                }
+                if (p.spell)
+                {
+                    f.Add("spell sk"); f.Add("spell da");
+                    foreach (string e in new string[] { "fire", "cold", "lightning", "chaos" }) if (p.elems.Contains(e)) f.Add("INC:" + e.Substring(0, 2));
+                    f.Add("cast sp");
+                }
+                if (p.minion) { f.Add("minion sk"); f.Add("allies"); }
+                return f;
+            }
+            f.Add("um life"); f.Add("RES:re"); f.Add("RES:ld"); f.Add("RES:ng"); f.Add("mov");
+            if (p.es) f.Add("energy sh");
+            if (p.evasion) f.Add("evasion");
+            if (p.armour) f.Add("armour");
+            if (p.attack) { f.Add("ATT:ph"); f.Add("ATT:fi"); f.Add("ATT:co"); f.Add("ATT:li"); f.Add("ck sp"); if (p.melee) f.Add("melee sk"); if (p.projectile) f.Add("ectile sk"); }
+            if (p.spell) { f.Add("spell sk"); f.Add("cast sp"); }
+            if (p.minion) { f.Add("minion sk"); f.Add("allies"); }
+            return f;
+        }
+
+        // Morceau de regex pour une stat. Les résistances / dégâts ajoutés sont regroupés (préfixes RES: ATT: LOC: INC:)
+        public static string Frag(string stat)
+        {
+            string s = (stat ?? "").ToLowerInvariant().Replace("(local)", "").Replace("base_", "").Replace("_", " ").Trim();
+            if (s.Length == 0) return null;
+            Func<string, string> elem = delegate(string x)
+            {
+                return x.Contains("physical") ? "ph" : x.Contains("fire") ? "fi" : x.Contains("cold") ? "co" : x.Contains("lightning") ? "li" : x.Contains("chaos") ? "ch" : x.Contains("elemental") ? "el" : null;
+            };
+            if (s.Contains("resist"))
+            {
+                if (s.Contains("all elemental")) return "RES:al";
+                if (s.Contains("chaos")) return "RES:os";
+                if (s.Contains("fire")) return "RES:re";
+                if (s.Contains("cold")) return "RES:ld";
+                if (s.Contains("lightning")) return "RES:ng";
+                return "RES:re";
+            }
+            if (s.Contains("allies in your presence")) return "allies";
+            if (s.StartsWith("minions")) return "minions";
+            if (s.StartsWith("adds") && s.Contains("to attacks")) { string e = elem(s); return e != null ? "ATT:" + e : null; }
+            if (s.StartsWith("adds")) { string e = elem(s); return e != null ? "LOC:" + e : null; }
+            Match lv = Regex.Match(s, @"level of all (?:\w+ )?(\w+) skills");
+            if (lv.Success) { string w = lv.Groups[1].Value; return (w.Length > 6 ? w.Substring(w.Length - 6) : w) + " sk"; }
+            if (s.Contains("as extra")) return "s extra";
+            if (s.Contains("spell damage")) return "spell da";
+            if (s.Contains("increased physical damage")) return "d phys";
+            if (Regex.IsMatch(s, @"increased (fire|cold|lightning|chaos|elemental) damage")) return "INC:" + elem(s);
+            if (s.Contains("maximum life")) return "um life";
+            if (s.Contains("maximum mana")) return "um mana";
+            if (s.Contains("energy shield recharge")) return "ld rech";
+            if (s.Contains("energy shield")) return "energy sh";
+            if (s.Contains("movement speed")) return "mov";
+            if (s.Contains("attack speed")) return "ck sp";
+            if (s.Contains("cast speed")) return "cast sp";
+            if (s.Contains("spirit")) return "spirit";
+            if (s.Contains("evasion")) return "evasion";
+            if (s.Contains("armour")) return "armour";
+            if (s.Contains("strength")) return "to str";
+            if (s.Contains("dexterity")) return "to dex";
+            if (s.Contains("intelligence")) return "to int";
+            if (s.Contains("rarity")) return "rarity";
+            if (s.Contains("critical")) return "crit";
+            if (s.Contains("mana regeneration")) return "mana reg";
+            if (s.Contains("life regeneration")) return "life reg";
+            if (s.Contains("stun threshold")) return "stun thr";
+            if (s.Contains("block")) return "block";
+            if (s.Contains("projectile speed")) return "ile sp";
+            if (s.Contains("accuracy")) return "accur";
+            if (s.Contains("allies in your presence")) return "allies";
+            if (s.StartsWith("minions")) return "minions";
+            if (s.Contains("light radius")) return null;
+            // Autre : les 2 premiers mots significatifs
+            List<string> words = new List<string>();
+            foreach (string w in Regex.Split(Regex.Replace(s, @"[^a-z ]", " "), @"\s+"))
+                if (w.Length > 2 && w != "to" && w != "increased" && w != "reduced" && w != "adds" && w != "the" && w != "of" && w != "with") words.Add(w);
+            if (words.Count == 0) return null;
+            string f = words.Count > 1 ? words[0] + " " + words[1] : words[0];
+            return f.Length > 12 ? f.Substring(0, 12) : f;
+        }
+
+        // Assemble les morceaux (déjà triés par importance) en une alternative "a|b|…" de longueur max maxLen
+        public static string Join(List<string> frags, int maxLen)
+        {
+            List<string> order = new List<string>(); // clés dans l'ordre d'apparition (groupes compris)
+            Dictionary<string, List<string>> groups = new Dictionary<string, List<string>>();
+            List<string> result = null;
+            string best = "";
+            foreach (string f in frags)
+            {
+                if (f == null) continue;
+                string key = f, val = null;
+                int c = f.IndexOf(':');
+                if (c == 3) { key = f.Substring(0, 3); val = f.Substring(4); }
+                if (!groups.ContainsKey(key)) { groups[key] = new List<string>(); order.Add(key); }
+                if (val != null && !groups[key].Contains(val)) groups[key].Add(val);
+                result = new List<string>();
+                foreach (string k in order) result.Add(Render(k, groups[k]));
+                string s = string.Join("|", result.ToArray());
+                if (s.Length > maxLen) break;
+                best = s;
+            }
+            return best;
+        }
+        static string Render(string key, List<string> vals)
+        {
+            string alt = vals.Count == 1 ? vals[0] : "(" + string.Join("|", vals.ToArray()) + ")";
+            switch (key)
+            {
+                case "RES": return alt + " res";
+                case "ATT": return alt + @"\w+ d\w+ to at";
+                case "LOC": return @"\d " + alt + @"\w+ da";
+                case "INC": return "d " + alt + @"\w* da";
+            }
+            return key;
+        }
+
+        // Classe d'objet ("Item Class: Staves" → "stav") d'après le dernier mot de la base
+        public static string WeaponClass(string baseName)
+        {
+            string[] w = (baseName ?? "").ToLowerInvariant().Split(' ');
+            switch (w[w.Length - 1])
+            {
+                case "bow": return "bow";
+                case "crossbow": return "cr";
+                case "quiver": return "qui";
+                case "staff": return "stav";
+                case "quarterstaff": return "qua";
+                case "wand": return "wa";
+                case "sceptre": return "sc";
+                case "focus": return "foc";
+                case "talisman": return "tali";
+                case "spear": return "spe";
+                case "shield": case "targe": return "shi";
+                case "buckler": return "buc";
+                case "mace": case "hammer": case "maul": case "club": return "(one|two) hand mac";
+                case "sword": case "blade": case "sabre": return "(one|two) hand sw";
+                case "axe": case "hatchet": case "cleaver": return "(one|two) hand ax";
+                case "claw": return "cla";
+                case "dagger": case "knife": return "dag";
+                case "flail": return "fla";
+            }
+            return null;
+        }
+        public static string ArmourClass(string slot)
+        {
+            switch (slot)
+            {
+                case "Helm": return "he";
+                case "BodyArmour": return "bod";
+                case "Gloves": return "gl";
+                case "Boots": return "boo";
+                case "Belt": return "be";
+                case "Amulet": return "am";
+                case "Ring": return "ri";
+            }
+            return null;
+        }
+        // Base à chercher chez le vendor : sans les préfixes Runeforged / Runemastered
+        public static string BaseForSearch(string b)
+        {
+            return Regex.Replace(b ?? "", @"^(Runeforged|Runemastered)\s+", "", RegexOptions.IgnoreCase).Trim().ToLowerInvariant();
+        }
     }
 
     public class MainForm : Form
@@ -852,6 +1258,9 @@ namespace PoE2Guide
 
             TrackZone(code);
             GemsOnZone();
+            EquipOnZone();
+            // Nouvelle zone : retour sur l'onglet CAMPAGNE (ce qui a été vu dans l'onglet BUILD est marqué comme vu)
+            if (tabBuild) { state.gemAck = GemLevel(); state.equipAck = BuildLvl(); state.gemDeltaZones = 0; state.equipDeltaZones = 0; tabBuild = false; }
 
             Step cur = guide.acts[state.act].steps[state.step];
             if (!CodeMatches(cur, code)) FollowZone(code);
@@ -944,7 +1353,7 @@ namespace PoE2Guide
         float k = 1f; // facteur DPI
         int S(float px) { return (int)Math.Round(px * k); }
 
-        Label lblZoneTime, hdrGems, btnGems, btnCopy, btnCopyA, btnMap;
+        Label lblZoneTime, hdrGems, btnGems, btnCopy, btnCopyA, btnCopyB, btnCopyR, btnMap, hdrEquip;
         void CopyVendorRow(string prefix)
         {
             for (int i = 0; i < lblVendor.Rows.Count; i++)
@@ -954,7 +1363,9 @@ namespace PoE2Guide
                     return;
                 }
         }
-        RichView lblGems;
+        RichView lblGems, lblEquip, lblBuildInfo;
+        Label lblNotif;
+        bool tabBuild; // onglet affiché : false = CAMPAGNE, true = BUILD
         Label lblAct, lblTimer, lblZone, lblTitle, lblNext, lblBonus, lblActTime, lblLevel, lblWeapon, lblXp, lblXpWhy;
         Label hdrXp, hdrRoute, hdrObj, hdrLayout;
         RichView lblText, lblRoute;
@@ -964,6 +1375,7 @@ namespace PoE2Guide
         static readonly Color VendorBg = Color.FromArgb(18, 38, 40);
         static readonly Color RouteBg = Color.FromArgb(22, 36, 58), XpBg = Color.FromArgb(24, 36, 28), ObjBg = Color.FromArgb(26, 24, 22);
         static readonly Color Zone = Color.FromArgb(130, 190, 255), Orange = Color.FromArgb(240, 140, 80);
+        static readonly Color Hot = Color.FromArgb(255, 165, 40), EquipCol = Color.FromArgb(200, 185, 140);
         Label lblLock, btnPrev, btnNext, btnTimer, btnMenu, btnFold;
         bool collapsed; int expandedH;
 
@@ -1290,6 +1702,7 @@ namespace PoE2Guide
                 r.Rules.Add(new KeyValuePair<Regex, Color>(nav, Green));
                 r.Rules.Add(new KeyValuePair<Regex, Color>(reward, Gold));
                 r.Rules.Add(new KeyValuePair<Regex, Color>(danger, Orange));
+                r.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^♦ Build ?:"), Color.FromArgb(150, 200, 230)));
                 r.Invalidate2();
             }
         }
@@ -1343,7 +1756,7 @@ namespace PoE2Guide
             btnFold.Width = S(22);
             btnFold.Font = new Font("Segoe UI Symbol", 8f);
             // Raccourcis souris de la barre (le corps de l'overlay verrouillé laisse passer les clics vers le jeu)
-            btnGems = MkIcon("💎", L("Gems du build : affiche / masque la liste complète à ton level\n(les nouvelles gems s'affichent toutes seules quand tu montes de level)", "Build gems: show / hide the full list at your level\n(new gems show up by themselves when you level up)"), DockStyle.Right, delegate { gemsAll = !gemsAll; RefreshView(); });
+            btnGems = MkIcon("BUILD", L("Onglets : CAMPAGNE (où aller, objectifs) / BUILD (équipement, regex vendor, gems)\n« BUILD ! » en orange = du nouveau à voir dans l'onglet BUILD\nL'overlay revient sur la campagne au prochain changement de zone", "Tabs: CAMPAIGN (where to go, objectives) / BUILD (gear, vendor regexes, gems)\nOrange « BUILD ! » = something new in the BUILD tab\nThe overlay goes back to the campaign on the next zone change"), DockStyle.Right, delegate { SetTab(!tabBuild); });
             btnMap = MkIcon("🗺", L("Agrandir le layout de la zone", "Enlarge the zone layout"), DockStyle.Right, delegate
             {
                 if (lblLayout.Images.Count == 0) return;
@@ -1352,11 +1765,17 @@ namespace PoE2Guide
             });
             btnCopy = MkIcon("⚔", L("Copier la regex ARMES (puis Ctrl+V dans la recherche du vendor)", "Copy the WEAPONS regex (then Ctrl+V in the vendor search)"), DockStyle.Right, delegate { CopyVendorRow(L("Armes", "Weapons")); });
             btnCopyA = MkIcon("🛡", L("Copier la regex ARMURE (puis Ctrl+V dans la recherche du vendor)\nType de défense : menu ☰ → Défense", "Copy the ARMOUR regex (then Ctrl+V in the vendor search)\nDefence type: menu ☰ → Defence"), DockStyle.Right, delegate { CopyVendorRow(L("Armure", "Armour")); });
-            foreach (Label b in new Label[] { btnGems, btnCopy, btnCopyA, btnMap }) { b.Width = S(24); b.Font = new Font("Segoe UI Emoji", 9f); b.Visible = false; }
+            btnCopyB = MkIcon("★", L("Copier la regex BASES DU BUILD : les bases exactes du guide à ton level\n(puis Ctrl+V dans la recherche du vendor)", "Copy the BUILD BASES regex: the guide's exact bases at your level\n(then Ctrl+V in the vendor search)"), DockStyle.Right, delegate { CopyVendorRow("Bases"); });
+            btnCopyR = MkIcon("🎯", L("Copier la regex BUILD : armes du build + armure / bijoux, stats utiles au build\n(puis Ctrl+V dans la recherche du vendor)", "Copy the BUILD regex: the build's weapons + armour / jewellery, stats that help the build\n(then Ctrl+V in the vendor search)"), DockStyle.Right, delegate { CopyVendorRow("Build"); });
+            foreach (Label b in new Label[] { btnGems, btnCopy, btnCopyA, btnCopyB, btnCopyR, btnMap }) { b.Width = S(24); b.Font = new Font("Segoe UI Emoji", 9f); b.Visible = false; }
+            btnCopyB.ForeColor = Hot;
+            btnGems.Width = S(62); btnGems.Font = new Font("Segoe UI", 8.5f, FontStyle.Bold);
             // Fill d'abord ; ensuite les derniers ajoutés sont placés le plus à l'extérieur
             top.Controls.Add(lblAct);
             top.Controls.Add(lblLock);
             top.Controls.Add(btnGems);
+            top.Controls.Add(btnCopyB);
+            top.Controls.Add(btnCopyR);
             top.Controls.Add(btnCopyA);
             top.Controls.Add(btnCopy);
             top.Controls.Add(btnTimer);
@@ -1418,9 +1837,9 @@ namespace PoE2Guide
 
             // Bloc VENDOR (en ville) : regex de recherche du vendor, clic = copie dans le presse-papiers
             hdrVendor = MkHeader(L("VENDOR  ·  clic = copier la regex", "VENDOR  ·  click = copy the regex"), VendorBg, Color.FromArgb(120, 200, 190));
-            hdrVendor.Dock = DockStyle.Bottom;
+            hdrVendor.Dock = DockStyle.Top;
             lblVendor = new VendorRows();
-            lblVendor.Dock = DockStyle.Bottom;
+            lblVendor.Dock = DockStyle.Top;
             lblVendor.BackColor = VendorBg;
             lblVendor.LabelFont = new Font("Segoe UI", settings.fontSize - 1f, FontStyle.Bold);
             lblVendor.RegexFont = new Font("Consolas", settings.fontSize - 0.5f, FontStyle.Regular);
@@ -1429,6 +1848,7 @@ namespace PoE2Guide
             lblVendor.CopiedColor = Green;
             lblVendor.CopiedText = L("✔ Copié : Ctrl+V dans la recherche du vendor", "✔ Copied: Ctrl+V in the vendor search");
             lblVendor.PadX = S(10); lblVendor.PadY = S(2); lblVendor.Gap = S(5); lblVendor.BtnW = S(26);
+            lblVendor.ShowRegex = false;
             lblVendor.RowClicked += delegate(string rx)
             {
                 if (edgeResized) { edgeResized = false; return; }
@@ -1437,16 +1857,48 @@ namespace PoE2Guide
 
             // Bloc GEMS : skills + supports du fichier .build suivi, selon le level actuel
             hdrGems = MkHeader("GEMS", ObjBg, Color.FromArgb(150, 200, 230));
-            hdrGems.Dock = DockStyle.Bottom;
+            hdrGems.Dock = DockStyle.Top;
             lblGems = MkRich(0f, FontStyle.Bold, Fg, ObjBg);
-            lblGems.Dock = DockStyle.Bottom;
+            lblGems.Dock = DockStyle.Top;
             lblGems.Pad = new Padding(S(10), S(2), S(10), S(6));
             lblGems.ParaGap = S(2);
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^[^:]+:?"), Color.FromArgb(150, 200, 230)));
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"(?<=[:,] )[^,]+"), Color.FromArgb(200, 198, 190)));
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"✦[^,:]+"), Gold));
             lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^(Prochain|Next).*"), Dim));
+            lblGems.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^\s*✎.*"), Dim));
             hdrGems.Visible = lblGems.Visible = false;
+
+            // Bloc ÉQUIPEMENT : objets du fichier .build ; bases mises en avant par le guide = grosses upgrades (orange)
+            hdrEquip = MkHeader("GEAR TO AIM AT", ObjBg, EquipCol);
+            hdrEquip.Dock = DockStyle.Top;
+            lblEquip = MkRich(0f, FontStyle.Bold, Fg, ObjBg);
+            lblEquip.Dock = DockStyle.Top;
+            lblEquip.Pad = new Padding(S(10), S(2), S(10), S(6));
+            lblEquip.ParaGap = S(2);
+            lblEquip.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^[^:(]+:"), EquipCol));
+            lblEquip.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^★[^(✎]*"), Hot));
+            lblEquip.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"\([^)]*\)"), Color.FromArgb(185, 182, 172)));
+            lblEquip.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"✎.*$"), Color.FromArgb(130, 190, 180)));
+            lblEquip.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^(Prochain|Next).*"), Dim));
+            lblEquip.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^↻.*"), Blue));
+            hdrEquip.Visible = lblEquip.Visible = false;
+
+            // Onglet BUILD : nom du build, ascendancy, prochain passif
+            lblBuildInfo = MkRich(-0.5f, FontStyle.Bold, Fg, ObjBg);
+            lblBuildInfo.Pad = new Padding(S(10), S(6), S(10), S(4));
+            lblBuildInfo.ParaGap = S(2);
+            lblBuildInfo.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"Ascendancy ?:.*$"), Gold));
+            lblBuildInfo.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^🌳.*"), Color.FromArgb(150, 200, 150)));
+            lblBuildInfo.Rules.Add(new KeyValuePair<Regex, Color>(new Regex(@"^↻.*"), Blue));
+            lblBuildInfo.Visible = false;
+
+            // Onglet CAMPAGNE : notification « du nouveau dans l'onglet BUILD » (clic = ouvrir l'onglet)
+            lblNotif = MkLabel(-1, FontStyle.Bold, Hot, DockStyle.Top);
+            lblNotif.TextAlign = ContentAlignment.MiddleLeft;
+            lblNotif.Cursor = Cursors.Hand;
+            lblNotif.MouseClick += delegate(object s, MouseEventArgs e) { if (e.Button == MouseButtons.Left) SetTab(true); };
+            lblNotif.Visible = false;
 
             // Bloc 3 : OBJECTIFS (titre + instructions + optionnels dans la zone)
             hdrObj = MkHeader(L("OBJECTIFS", "OBJECTIVES"), ObjBg, Color.FromArgb(200, 170, 110));
@@ -1477,7 +1929,9 @@ namespace PoE2Guide
             // Ordre d'ajout : Fill d'abord, puis Bottom/Top de l'intérieur vers l'extérieur
             // De haut en bas : barre, Zone, [EXP], [SORTIE], [OBJECTIFS]
             pnlTop = top;
-            dockOrder = new Control[] { lblText, lblTitle, hdrObj, lblRoute, hdrRoute, lblLevel, lblXpWhy, lblXp, hdrXp, lblZone, lblActTime, top, hdrVendor, lblVendor, lblNext, hdrGems, lblGems, lblWeapon, lblBonus, hdrLayout, lblLayout };
+            // Haut (Top) : index le plus grand = le plus haut. Les blocs BUILD (onglet BUILD) sont entre la barre et la zone :
+            // ils ne sont jamais visibles en même temps que les blocs de la campagne.
+            dockOrder = new Control[] { lblText, lblTitle, hdrObj, lblRoute, hdrRoute, lblLevel, lblXpWhy, lblXp, hdrXp, lblNotif, lblZone, lblActTime, lblGems, hdrGems, lblVendor, hdrVendor, lblEquip, hdrEquip, lblBuildInfo, top, lblNext, lblWeapon, lblBonus, hdrLayout, lblLayout };
             Controls.AddRange(dockOrder);
 
             // Clic droit = menu ; overlay déverrouillé : glisser = déplacer, coin bas-droit = redimensionner
@@ -1622,11 +2076,14 @@ namespace PoE2Guide
             lblRoute.Height = lblRoute.MeasureHeight(DisplayRectangle.Width);
             lblVendor.Height = lblVendor.MeasureHeight(DisplayRectangle.Width);
             lblGems.Height = lblGems.MeasureHeight(DisplayRectangle.Width);
+            lblEquip.Height = lblEquip.MeasureHeight(DisplayRectangle.Width);
+            lblBuildInfo.Height = lblBuildInfo.MeasureHeight(DisplayRectangle.Width);
+            if (lblNotif.Text.Length > 0) FitHeight(lblNotif, S(4)); else lblNotif.Height = 0;
             // L'image prend toute la place qui reste une fois le guide affiché (objectifs compris)
             int used = 0;
             foreach (Control c in dockOrder)
                 if (c != lblText && c != lblLayout && IsShown(c)) used += c.Height;
-            int textH = lblText.MeasureHeight(DisplayRectangle.Width);
+            int textH = lblText.Visible ? lblText.MeasureHeight(DisplayRectangle.Width) : 0;
             if (!fitting && IsHandleCreated && WindowState == FormWindowState.Normal)
             {
                 if (baseH <= 0) baseH = Height;
@@ -1848,7 +2305,7 @@ namespace PoE2Guide
 
             // ── BUILD ──
             m.Items.Add(PoeMenuRenderer.Header(L("Personnage", "Character")));
-            ToolStripMenuItem wItem = new ToolStripMenuItem("Weapon : " + (string.IsNullOrEmpty(settings.weapon) ? L("(aucune)", "(none)") : settings.weapon));
+            ToolStripMenuItem wItem = new ToolStripMenuItem("Weapon : " + (string.IsNullOrEmpty(settings.weapon) ? L("(aucune)", "(none)") : settings.weapon) + (Profile() != null ? L("  (regex : celle du build)", "  (regex: the build's)") : ""));
             FillWeaponItems(wItem.DropDownItems);
             m.Items.Add(wItem);
             m.Items.Add(DefenseMenu());
@@ -2077,7 +2534,7 @@ namespace PoE2Guide
         ToolStripMenuItem DefenseMenu()
         {
             string cur = DefenseLabel(settings.defense);
-            ToolStripMenuItem di = new ToolStripMenuItem(L("Défense (regex 🛡) : ", "Defence (🛡 regex): ") + (cur == "" ? L("pas de préférence", "no preference") : cur));
+            ToolStripMenuItem di = new ToolStripMenuItem(L("Défense (regex 🛡) : ", "Defence (🛡 regex): ") + (cur == "" ? L("pas de préférence", "no preference") : cur) + (Profile() != null ? L("  (inutilisé : regex du build)", "  (unused: build regex)") : ""));
             foreach (string n in DefenseNames)
             {
                 string name = n;
@@ -2115,13 +2572,18 @@ namespace PoE2Guide
         void UpdateVendor(Step st)
         {
             List<KeyValuePair<string, string>> rows = new List<KeyValuePair<string, string>>();
-            bool town = IsTown(st) || (logPath != null && IsTownCode(areaCode));
+            bool inTown = IsTown(st) || (logPath != null && IsTownCode(areaCode));
+            bool town = inTown || tabBuild; // onglet BUILD : regex toujours affichées
             if (town)
             {
+                // 0) Build : bases exactes du guide + une seule regex tirée du build (armes + armure / bijoux).
+                //    Quand il y a un build, elle remplace les regex génériques Weapon / Défense ci-dessous.
+                bool bB = BuildVendorRows(rows);
+                bool bW = bB, bA = bB;
                 string[] w = WeaponRx(settings.weapon);
                 bool caster = w != null && (settings.weapon.Contains("caster") || settings.weapon.Contains("minions"));
                 // 1) ARMES : la classe de ton arme + ses mods utiles
-                if (w != null)
+                if (w != null && !bW)
                 {
                     string wr = "\"" + w[0] + "\" \"" + w[1] + "\"";
                     rows.Add(new KeyValuePair<string, string>(L("Armes : ", "Weapons: ") + settings.weapon + "  (" + wr.Length + "/250)", wr));
@@ -2144,15 +2606,17 @@ namespace PoE2Guide
                 ar.Append(" \"").Append(both).Append("|").Append(RxRes).Append("\"");
                 if (pool != null) ar.Append(" \"").Append(both).Append("|").Append(pool).Append("\"");
                 string arx = ar.ToString();
-                rows.Add(new KeyValuePair<string, string>(L("Armure : ", "Armour: ") + DefenseDesc(key) + " · Boots MS · Belts  (" + arx.Length + "/250)", arx));
+                if (!bA) rows.Add(new KeyValuePair<string, string>(L("Armure : ", "Armour: ") + DefenseDesc(key) + " · Boots MS · Belts  (" + arx.Length + "/250)", arx));
             }
             lblVendor.SetRows(rows);
-            hdrVendor.Visible = rows.Count > 0;
-            lblVendor.Visible = rows.Count > 0;
-            bool hasW = false, hasA = false;
-            foreach (KeyValuePair<string, string> r in rows) { if (r.Key.StartsWith(L("Armes", "Weapons"))) hasW = true; if (r.Key.StartsWith(L("Armure", "Armour"))) hasA = true; }
-            btnCopy.Visible = hasW;
-            btnCopyA.Visible = hasA;
+            hdrVendor.Visible = tabBuild && rows.Count > 0; // en campagne : seulement les boutons ★ ⚔ 🛡 de la barre
+            lblVendor.Visible = tabBuild && rows.Count > 0;
+            bool hasW = false, hasA = false, hasB = false, hasR = false;
+            foreach (KeyValuePair<string, string> r in rows) { if (r.Key.StartsWith(L("Armes", "Weapons"))) hasW = true; if (r.Key.StartsWith(L("Armure", "Armour"))) hasA = true; if (r.Key.StartsWith("Bases")) hasB = true; if (r.Key.StartsWith("Build")) hasR = true; }
+            btnCopy.Visible = tabBuild && hasW; // boutons de copie : onglet BUILD uniquement
+            btnCopyA.Visible = tabBuild && hasA;
+            btnCopyB.Visible = tabBuild && hasB;
+            btnCopyR.Visible = tabBuild && hasR;
         }
 
         string layoutKey = null; int layoutShownIdx = -1;
@@ -2261,7 +2725,7 @@ namespace PoE2Guide
             state.lastTownLevel = 0; ClearFar();
             // On oublie la zone où l'on était : layout, regex vendor… suivent l'étape 1 jusqu'au prochain changement de zone
             areaCode = ""; areaName = ""; areaLevel = 0;
-            state.gemAck = 0; state.gemDeltaZones = 0; gemsAll = false;
+            state.gemAck = 0; state.gemDeltaZones = 0; state.equipAck = 0; state.equipDeltaZones = 0;
             settings.characterName = ""; // le prochain perso qui monte de niveau devient le perso suivi
             RefreshView(); SaveAll();
         }
@@ -2340,10 +2804,14 @@ namespace PoE2Guide
                 foreach (ZoneRec z in r.zones)
                 {
                     long b;
-                    if (z.spent > 0 && (!bestSpent.TryGetValue(z.code, out b) || z.spent < b)) bestSpent[z.code] = z.spent;
+                    if (CountsForBest(z, z.spent) && (!bestSpent.TryGetValue(z.code, out b) || z.spent < b)) bestSpent[z.code] = z.spent;
                 }
             }
         }
+
+        // Moins de 20 s dans une zone (hors ville) = simple passage, pas un vrai temps : jamais un meilleur temps
+        const long MinBestMs = 20000;
+        static bool CountsForBest(ZoneRec z, long spent) { return spent > 0 && (spent >= MinBestMs || IsTownCode(z.code) || (z.code ?? "").StartsWith("Hideout", StringComparison.OrdinalIgnoreCase)); }
 
         string CsvPath() { return Path.Combine(baseDir, "historique.csv"); }
 
@@ -2405,7 +2873,7 @@ namespace PoE2Guide
                         ZoneRec z = FindZone(r, code);
                         if (z == null) continue;
                         long v = block == 0 ? z.spent : z.arrive;
-                        if (v > 0 && (best < 0 || v < best)) best = v;
+                        if ((block == 0 ? CountsForBest(z, v) : v > 0) && (best < 0 || v < best)) best = v;
                     }
                     sb.Append(zi.act).Append(";").Append((string.IsNullOrEmpty(zi.name) ? code : zi.name).Replace(";", ","))
                       .Append(";").Append(FmtCsv(best));
@@ -2482,34 +2950,508 @@ namespace PoE2Guide
             return string.Join("\n", keep.ToArray());
         }
 
-        // ---------- Build (.build du Build Planner) → bloc GEMS ----------
+        // ---------- Build (.build du Build Planner) → GEMS, ÉQUIPEMENT, regex vendor, passifs, conseils ----------
         static string BuildDir()
         {
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), @"My Games\Path of Exile 2\BuildPlanner");
         }
 
         BuildFile build; string buildLoaded; DateTime buildStamp;
+        List<GearItem> gear = new List<GearItem>();
+        int seriesAct = -1;      // acte pour lequel la série de fichiers a été vérifiée
+        string seriesNote;       // "passé au fichier X" (affiché dans la zone du changement)
+
+        static BuildFile ReadBuild(string path)
+        {
+            try
+            {
+                JavaScriptSerializer js = new JavaScriptSerializer(); js.MaxJsonLength = 32 * 1024 * 1024;
+                return js.Deserialize<BuildFile>(File.ReadAllText(path, Encoding.UTF8));
+            }
+            catch { return null; }
+        }
 
         void LoadBuild()
         {
-            build = null; buildLoaded = settings.buildFile;
+            build = null; buildLoaded = settings.buildFile; gear = new List<GearItem>();
             if (string.IsNullOrEmpty(settings.buildFile) || !File.Exists(settings.buildFile)) return;
+            try { buildStamp = File.GetLastWriteTimeUtc(settings.buildFile); } catch { }
+            build = ReadBuild(settings.buildFile);
+            if (build != null && build.inventory_slots != null)
+                foreach (BuildItem it in build.inventory_slots)
+                {
+                    GearItem g = BuildText.Parse(it);
+                    if (!string.IsNullOrEmpty(g.baseName)) gear.Add(g);
+                }
+        }
+
+        // Recharge le build si le fichier choisi ou son contenu a changé
+        void EnsureBuild()
+        {
+            if (buildLoaded != settings.buildFile) LoadBuild();
+            else if (build != null)
+            {
+                try { if (File.GetLastWriteTimeUtc(settings.buildFile) != buildStamp) LoadBuild(); } catch { }
+            }
+        }
+
+        // Level utilisé pour le build : level réel (Client.txt), sinon level conseillé de l'étape
+        int BuildLvl() { return playerLevel > 0 ? playerLevel : Math.Max(1, (int)Math.Floor(EffLevel(state.act, state.step))); }
+
+        static bool IsGearSlot(string slot) { return slot != "Flask" && slot != "Charm"; }
+
+        string SlotName(string slot)
+        {
+            switch (slot)
+            {
+                case "Helm": return "Helmet";
+                case "BodyArmour": return "Body Armour";
+                case "Offhand": return "Off-hand";
+            }
+            return slot;
+        }
+
+        // ----- Série de fichiers par acte ("Act 1 - X", "Act 2 - X", "Act 4+ - X"…) -----
+        int ActNumber(int a)
+        {
+            Match m = Regex.Match(guide.acts[a].name ?? "", @"\d+");
+            return m.Success ? int.Parse(m.Value) : a + 1;
+        }
+
+        readonly Dictionary<string, KeyValuePair<DateTime, BuildFile>> buildPeek = new Dictionary<string, KeyValuePair<DateTime, BuildFile>>();
+        BuildFile PeekBuild(string f)
+        {
+            DateTime t; try { t = File.GetLastWriteTimeUtc(f); } catch { return null; }
+            KeyValuePair<DateTime, BuildFile> c;
+            if (buildPeek.TryGetValue(f, out c) && c.Key == t) return c.Value;
+            BuildFile b = ReadBuild(f);
+            buildPeek[f] = new KeyValuePair<DateTime, BuildFile>(t, b);
+            return b;
+        }
+
+        // Même série : même lien de guide, sinon même nom une fois le préfixe d'acte retiré
+        static bool SameSeries(string fa, BuildFile a, string fb, BuildFile b)
+        {
+            if (a != null && b != null && !string.IsNullOrEmpty(a.link) && a.link == b.link) return true;
+            string ka = BuildText.SeriesKey(Path.GetFileNameWithoutExtension(fa)), kb = BuildText.SeriesKey(Path.GetFileNameWithoutExtension(fb));
+            return ka.Length >= 8 && ka == kb;
+        }
+
+        // En changeant d'acte, passe au fichier de la même série prévu pour cet acte
+        void AutoSeries()
+        {
+            if (seriesAct == state.act) return;
+            seriesAct = state.act;
+            if (!settings.buildAutoSeries || build == null || string.IsNullOrEmpty(settings.buildFile)) return;
+            int n = ActNumber(state.act);
+            int[] cur = BuildText.ActRange(Path.GetFileNameWithoutExtension(settings.buildFile));
+            if (cur == null || (n >= cur[0] && n <= cur[1])) return;
+            string best = null; int bestW = int.MaxValue;
             try
             {
-                buildStamp = File.GetLastWriteTimeUtc(settings.buildFile);
-                JavaScriptSerializer js = new JavaScriptSerializer(); js.MaxJsonLength = 32 * 1024 * 1024;
-                build = js.Deserialize<BuildFile>(File.ReadAllText(settings.buildFile, Encoding.UTF8));
+                foreach (string f in Directory.GetFiles(Path.GetDirectoryName(settings.buildFile), "*.build"))
+                {
+                    if (string.Equals(f, settings.buildFile, StringComparison.OrdinalIgnoreCase)) continue;
+                    int[] r = BuildText.ActRange(Path.GetFileNameWithoutExtension(f));
+                    if (r == null || n < r[0] || n > r[1]) continue;
+                    if (!SameSeries(settings.buildFile, build, f, PeekBuild(f))) continue;
+                    if (r[1] - r[0] < bestW) { bestW = r[1] - r[0]; best = f; }
+                }
             }
-            catch { build = null; }
+            catch { }
+            if (best == null) return;
+            settings.buildFile = best;
+            LoadBuild();
+            seriesNote = L("Build : passé à « ", "Build: switched to « ") + Path.GetFileNameWithoutExtension(best) + " »";
+            SaveAll();
+        }
+
+        // ----- Bloc ÉQUIPEMENT -----
+        bool HasNewGear()
+        {
+            int lvl = BuildLvl();
+            foreach (GearItem g in gear)
+                if (IsGearSlot(g.slot) && g.min <= lvl && g.max >= lvl && g.min > state.equipAck) return true;
+            return false;
+        }
+
+        // Appelé à chaque changement de zone : les nouveaux objets restent affichés dans la zone actuelle + 2 suivantes
+        void EquipOnZone()
+        {
+            seriesNote = null;
+            if (HasNewGear())
+            {
+                state.equipDeltaZones++;
+                if (state.equipDeltaZones >= 3) { state.equipAck = BuildLvl(); state.equipDeltaZones = 0; }
+            }
+            else state.equipDeltaZones = 0;
+        }
+
+        string GearLine(GearItem g, int maxStats)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append(SlotName(g.slot)).Append(" : ").Append(g.unique ? "◆ " : "").Append(g.baseName);
+            if (g.stats.Count > 0)
+            {
+                List<string> st = new List<string>();
+                BuildProfile prof = Profile();
+                foreach (string s in g.stats) { if (!BuildRx.Keep(s, prof)) continue; string x = BuildText.Short(s); if (x.Length > 0 && !st.Contains(x)) st.Add(x); }
+                bool more = st.Count > maxStats;
+                if (more) st.RemoveRange(maxStats, st.Count - maxStats);
+                sb.Append("  (").Append(string.Join(", ", st.ToArray())).Append(more ? "…" : "").Append(")");
+            }
+            if (g.notes.Count > 0) sb.Append("  ✎ ").Append(string.Join(" ", g.notes.ToArray()));
+            return sb.ToString();
+        }
+
+        void UpdateEquip(Step st)
+        {
+            // Onglet BUILD uniquement : l'équipement du palier actuel (grosses upgrades en orange d'abord)
+            bool has = gear.Count > 0;
+            if (!tabBuild || !has) { hdrEquip.Visible = lblEquip.Visible = false; lblEquip.Text = ""; return; }
+            int lvl = BuildLvl();
+            StringBuilder sb = new StringBuilder();
+            int hot = 0, shown = 0;
+            foreach (GearItem g in gear)
+            {
+                if (g.min > lvl || g.max < lvl || !g.highlight) continue;
+                sb.Append("★ ").Append(GearLine(g, 2)).Append('\n');
+                hot++;
+            }
+            foreach (GearItem g in gear)
+            {
+                if (g.min > lvl || g.max < lvl || g.highlight || !IsGearSlot(g.slot)) continue;
+                sb.Append(g.min > state.equipAck ? "✦" : "").Append(GearLine(g, 2)).Append('\n');
+                shown++;
+            }
+            bool show = hot > 0 || shown > 0;
+            // Prochain palier d'équipement
+            int next = int.MaxValue;
+            foreach (GearItem g in gear) if (IsGearSlot(g.slot) && g.min > lvl) next = Math.Min(next, g.min);
+            if (show && next <= 100)
+            {
+                List<string> up = new List<string>();
+                foreach (bool hl in new bool[] { true, false })
+                    foreach (GearItem g in gear) if (IsGearSlot(g.slot) && g.min == next && g.highlight == hl) { string x = (hl ? "★" : "") + g.baseName; if (!up.Contains(x)) up.Add(x); }
+                if (up.Count > 4) { int more = up.Count - 4; up.RemoveRange(4, more); up.Add("+" + more); }
+                sb.Append(L("Prochain palier au level ", "Next gear at level ")).Append(next).Append(" : ").Append(string.Join(", ", up.ToArray()));
+            }
+            hdrEquip.Visible = lblEquip.Visible = show;
+            if (!show) { lblEquip.Text = ""; return; }
+            string txt = sb.ToString().TrimEnd('\n');
+            if (lblEquip.Text != txt) lblEquip.Text = txt;
+            hdrEquip.Text = "GEAR TO AIM AT  ·  level " + lvl + (hot > 0 ? L("  ·  ★ = mis en avant par le guide", "  ·  ★ = highlighted by the guide") : "");
+            hdrEquip.ForeColor = hot > 0 ? Hot : EquipCol;
+        }
+
+        // Grosses upgrades du palier actuel pas encore vues dans l'onglet BUILD
+        // Notification de l'onglet campagne : seulement les nouvelles armes du build à ton level (★ = mise en avant par le guide)
+        List<string> HotBases()
+        {
+            List<string> r = new List<string>();
+            int lvl = BuildLvl();
+            foreach (bool hl in new bool[] { true, false })
+                foreach (GearItem g in gear)
+                {
+                    if (g.slot != "Weapon" || g.highlight != hl || g.min > lvl || g.max < lvl || g.min <= state.hotAck) continue;
+                    string n = (hl ? "★ " : "") + g.baseName;
+                    if (!r.Contains(n)) r.Add(n);
+                }
+            return r;
+        }
+
+        // Onglet BUILD : nom du build, ascendancy, prochain passif, changement de fichier
+        void UpdateBuildInfo()
+        {
+            if (!tabBuild) { lblBuildInfo.Visible = false; return; }
+            StringBuilder sb = new StringBuilder();
+            if (build == null) sb.Append(L("Aucun build choisi : ☰ → Personnage → Build (fichier .build du Build Planner du jeu).", "No build selected: ☰ → Character → Build (in-game Build Planner .build file)."));
+            else
+            {
+                sb.Append(build.name ?? Path.GetFileNameWithoutExtension(settings.buildFile));
+                string asc = BuildText.Ascendancy(build);
+                if (asc != null) sb.Append("  ·  Ascendancy : ").Append(asc);
+                string pas = NextPassiveText();
+                if (pas != null) sb.Append('\n').Append(pas);
+                if (seriesNote != null) sb.Append("\n↻ ").Append(seriesNote);
+            }
+            lblBuildInfo.Text = sb.ToString();
+            lblBuildInfo.Visible = true;
+        }
+
+        // Onglet CAMPAGNE : une ligne qui signale ce qu'il y a de nouveau dans l'onglet BUILD
+        void UpdateNotif()
+        {
+            List<string> parts = new List<string>();
+            if (build != null || gear.Count > 0)
+            {
+                List<string> hot = HotBases();
+                if (hot.Count > 0) parts.Add(L("⚔ Upgrade d'arme : ", "⚔ Weapon upgrade: ") + string.Join(", ", hot.Count > 2 ? hot.GetRange(0, 2).ToArray() : hot.ToArray()) + (hot.Count > 2 ? " +" + (hot.Count - 2) : ""));
+                if (build != null && build.skills != null && HasNewGems()) parts.Add(L("✦ nouvelles gems", "✦ new gems"));
+                if (seriesNote != null) parts.Add("↻ " + seriesNote);
+            }
+            bool on = parts.Count > 0;
+            lblNotif.Text = on ? string.Join("  ·  ", parts.ToArray()) + L("  → onglet BUILD", "  → BUILD tab") : "";
+            lblNotif.Visible = on && !tabBuild;
+            btnGems.Visible = true;
+            btnGems.Text = tabBuild ? L("GUIDE", "GUIDE") : (on ? "BUILD !" : "BUILD");
+            btnGems.ForeColor = tabBuild ? Gold : on ? Hot : Fg;
+        }
+
+        // Bascule Campagne / Build. Quitter l'onglet BUILD marque gems et objets comme vus.
+        void SetTab(bool b)
+        {
+            if (b == tabBuild) return;
+            if (b) state.hotAck = BuildLvl();
+            else { state.gemAck = GemLevel(); state.equipAck = BuildLvl(); state.gemDeltaZones = 0; state.equipDeltaZones = 0; seriesNote = null; }
+            tabBuild = b;
+            RefreshView(); SaveAll();
+        }
+
+        // Visibilité des blocs selon l'onglet
+        void ApplyTab()
+        {
+            bool c = !tabBuild;
+            foreach (Control x in new Control[] { lblZone, hdrXp, lblXp, lblXpWhy, lblLevel, hdrRoute, lblRoute, hdrObj, lblTitle, lblText, lblWeapon }) x.Visible = c;
+            lblActTime.Visible = c && settings.showActTime;
+            lblNext.Visible = c && settings.showNext;
+            if (!c) lblBonus.Visible = false;
+            if (tabBuild) lblAct.Text = "BUILD";
+            btnPrev.Visible = btnNext.Visible = c; // onglet BUILD : place pour le titre
+        }
+
+        // ----- Regex vendor générées à partir du build -----
+        // Morceaux de regex : stats essentielles du profil d'abord, puis les stats des objets du guide qui servent au build
+        // (stat n°1 de chaque objet, puis n°2…)
+        static List<string> RoundRobin(List<GearItem> items, BuildProfile p, List<string> core)
+        {
+            List<string> f = new List<string>(core);
+            int max = 0;
+            foreach (GearItem g in items) max = Math.Max(max, g.stats.Count);
+            for (int i = 0; i < max; i++)
+                foreach (GearItem g in items)
+                    if (i < g.stats.Count && BuildRx.Keep(g.stats[i], p)) { string x = BuildRx.Frag(g.stats[i]); if (x != null) f.Add(x); }
+            return f;
+        }
+
+        // Armes du build pour ce level : celles du palier actuel, sinon celles du palier le plus proche
+        // (le fichier, puis les autres fichiers de la même série). Un Talisman au level 36 l'est aussi au level 12.
+        List<GearItem> BuildWeapons(int lvl)
+        {
+            List<GearItem> res = NearestWeapons(gear, lvl);
+            if (res.Count > 0 || string.IsNullOrEmpty(settings.buildFile)) return res;
+            List<GearItem> all = new List<GearItem>();
+            try
+            {
+                foreach (string f in Directory.GetFiles(Path.GetDirectoryName(settings.buildFile), "*.build"))
+                {
+                    if (string.Equals(f, settings.buildFile, StringComparison.OrdinalIgnoreCase)) continue;
+                    BuildFile b = PeekBuild(f);
+                    if (b == null || b.inventory_slots == null || !SameSeries(settings.buildFile, build, f, b)) continue;
+                    foreach (BuildItem it in b.inventory_slots) { GearItem g = BuildText.Parse(it); if (!string.IsNullOrEmpty(g.baseName)) all.Add(g); }
+                }
+            }
+            catch { }
+            return NearestWeapons(all, lvl);
+        }
+
+        static List<GearItem> NearestWeapons(List<GearItem> items, int lvl)
+        {
+            List<GearItem> res = new List<GearItem>();
+            int best = int.MaxValue;
+            foreach (GearItem g in items)
+            {
+                if (g.unique || (g.slot != "Weapon" && g.slot != "Offhand") || BuildRx.WeaponClass(g.baseName) == null) continue;
+                int d = lvl < g.min ? g.min - lvl : lvl > g.max ? lvl - g.max : 0;
+                if (d < best) { best = d; res.Clear(); }
+                if (d == best) res.Add(g);
+            }
+            return res;
+        }
+
+        // Ajoute les lignes ★ Bases et 🎯 Build (une seule regex : armes du build + armure / bijoux, stats du profil).
+        // Renvoie true si la regex Build est faite (elle remplace alors les regex génériques Weapon / Défense).
+        bool BuildVendorRows(List<KeyValuePair<string, string>> rows)
+        {
+            BuildProfile prof = Profile();
+            if (gear.Count == 0 && prof == null) return false;
+            int lvl = BuildLvl();
+            List<GearItem> act = new List<GearItem>();
+            foreach (GearItem g in gear) if (IsGearSlot(g.slot) && g.min <= lvl && g.max >= lvl) act.Add(g);
+
+            // ★ Bases exactes du guide (mises en avant d'abord)
+            List<string> bases = new List<string>();
+            foreach (bool hl in new bool[] { true, false })
+                foreach (GearItem g in act)
+                    if (!g.unique && g.highlight == hl) { string b = BuildRx.BaseForSearch(g.baseName); if (b.Length > 2 && !bases.Contains(b)) bases.Add(b); }
+            if (bases.Count > 0)
+            {
+                string bx = "";
+                foreach (string b in bases) { string t = bx.Length == 0 ? b : bx + "|" + b; if (t.Length + 2 > 250) break; bx = t; }
+                bx = "\"" + bx + "\"";
+                rows.Add(new KeyValuePair<string, string>(L("Bases du build : ", "Bases (build): ") + bases.Count + L(" bases à ton level  (", " bases at your level  (") + bx.Length + "/250)", bx));
+            }
+
+            // 🎯 Build : classes d'arme du build + armure / bijoux, stats essentielles du profil puis stats utiles des objets du guide
+            List<GearItem> wItems = BuildWeapons(lvl);
+            List<string> cls = new List<string>(), wNames = new List<string>();
+            foreach (GearItem g in wItems)
+            {
+                string c = BuildRx.WeaponClass(g.baseName);
+                if (!cls.Contains(c)) cls.Add(c);
+                string kind = g.baseName.Substring(g.baseName.LastIndexOf(' ') + 1);
+                if (!wNames.Contains(kind)) wNames.Add(kind);
+            }
+            List<GearItem> aItems = new List<GearItem>();
+            foreach (GearItem g in act) if (BuildRx.ArmourClass(g.slot) != null && !g.unique && g.stats.Count > 0) aItems.Add(g);
+            if (prof == null && (wItems.Count == 0 || aItems.Count < 2)) return false;
+            foreach (string c in new string[] { "he", "bod", "gl", "boo", "be", "am", "ri" }) cls.Add(c);
+            List<string> core = BuildRx.Core(prof, false);
+            core.AddRange(BuildRx.Core(prof, true));
+            List<GearItem> items = new List<GearItem>(wItems);
+            items.AddRange(aItems);
+            string pre = "\"s: (" + string.Join("|", cls.ToArray()) + ")\" \"";
+            string mods = BuildRx.Join(RoundRobin(items, prof, core), 250 - pre.Length - 1);
+            if (mods.Length == 0) return false;
+            string rx = pre + mods + "\"";
+            string what = (wNames.Count > 0 ? string.Join("/", wNames.ToArray()) + L(" + armure", " + armour") : L("Armure", "Armour"))
+                + (prof != null ? " · " + ProfileLabel(prof) : "");
+            rows.Add(new KeyValuePair<string, string>("Build : " + what + "  (" + rx.Length + "/250)", rx));
+            return true;
+        }
+
+        string ProfileLabel(BuildProfile p)
+        {
+            List<string> t = new List<string>();
+            if (p.attack) t.Add(p.melee ? L("attaque mêlée", "melee attack") : p.projectile ? L("attaque à distance", "ranged attack") : L("attaque", "attack"));
+            if (p.spell) t.Add(L("sorts", "spells"));
+            if (p.minion) t.Add("minions");
+            if (p.es) t.Add("ES"); if (p.evasion) t.Add("Evasion"); if (p.armour) t.Add("Armour");
+            return string.Join(" · ", t.ToArray());
+        }
+
+        // ----- Passifs (fichiers maxroll : "Allocation Step #N" / "Next node: X") -----
+        int QuestPassivePoints()
+        {
+            int n = 0;
+            for (int a = 0; a <= state.act && a < guide.acts.Count; a++)
+                for (int s = 0; s < guide.acts[a].steps.Count && (a < state.act || s < state.step); s++)
+                {
+                    Match m = Regex.Match(guide.acts[a].steps[s].bonus ?? "", @"\+(\d+) Passive");
+                    if (m.Success) n += int.Parse(m.Groups[1].Value);
+                }
+            return n;
+        }
+
+        string NextPassiveText()
+        {
+            if (build == null || build.passives == null) return null;
+            int lvl = BuildLvl();
+            Dictionary<int, string> steps = new Dictionary<int, string>();
+            foreach (BuildPassive p in build.passives)
+            {
+                if (string.IsNullOrEmpty(p.additional_text)) continue;
+                if (p.level_interval != null && p.level_interval.Count > 1 && (lvl < p.level_interval[0] || lvl > p.level_interval[1])) continue;
+                string t = BuildText.Strip(p.additional_text);
+                Match a = Regex.Match(t, @"Allocation Step #(\d+)"), nx = Regex.Match(t, @"Next node:\s*([^\r\n]+)");
+                if (a.Success && nx.Success) steps[int.Parse(a.Groups[1].Value)] = nx.Groups[1].Value.Trim();
+            }
+            int pts = lvl - 1 + QuestPassivePoints();
+            string next;
+            if (pts < 1 || !steps.TryGetValue(pts, out next)) return null;
+            return L("🌳 Prochain passif (point n°", "🌳 Next passive (point #") + (pts + 1) + ") : " + next;
+        }
+
+        // ----- Description / notes -----
+        List<string> DescLines()
+        {
+            List<string> r = new List<string>();
+            if (build == null || string.IsNullOrEmpty(build.description)) return r;
+            foreach (string l in BuildText.Strip(build.description).Replace("\r", "").Split('\n'))
+            {
+                string t = l.Trim().TrimStart('-', '•', '*').Trim();
+                if (t.Length > 0) r.Add(t);
+            }
+            return r;
+        }
+
+        // Conseils de la description qui citent la zone (« Tame … at the Jungle Ruins in Act 3 »)
+        List<string> TipsForZone(string zone)
+        {
+            List<string> r = new List<string>();
+            if (string.IsNullOrEmpty(zone)) return r;
+            string z = zone.StartsWith("The ") ? zone.Substring(4) : zone;
+            if (z.Length < 5) return r;
+            foreach (string l in DescLines())
+                if (Regex.IsMatch(l, @"\b" + Regex.Escape(z) + @"\b", RegexOptions.IgnoreCase)) r.Add(l);
+            return r;
+        }
+
+        static string NoteText(string raw)
+        {
+            List<string> r = new List<string>();
+            foreach (string l in BuildText.Strip(raw).Replace("\r", "").Split('\n'))
+            {
+                string t = l.Trim();
+                if (t.Length == 0 || t == "Notes" || t.StartsWith("---")) continue;
+                r.Add(t);
+            }
+            return string.Join(" ", r.ToArray());
+        }
+
+        static bool IsWebLink(string s) { return !string.IsNullOrEmpty(s) && (s.StartsWith("https://") || s.StartsWith("http://")); }
+
+        string BuildNotesText()
+        {
+            if (build == null) return L("(aucun build choisi)", "(no build selected)");
+            StringBuilder sb = new StringBuilder();
+            sb.Append(build.name ?? Path.GetFileNameWithoutExtension(settings.buildFile)).Append('\n');
+            if (!string.IsNullOrEmpty(build.author)) sb.Append(L("Auteur : ", "Author: ")).Append(build.author).Append('\n');
+            string asc = BuildText.Ascendancy(build);
+            if (asc != null) sb.Append("Ascendancy : ").Append(asc).Append('\n');
+            if (IsWebLink(build.link)) sb.Append(L("Guide : ", "Guide: ")).Append(build.link).Append('\n');
+            List<string> desc = DescLines();
+            if (desc.Count > 0)
+            {
+                sb.Append(L("\nCONSEILS DU GUIDE\n", "\nGUIDE TIPS\n"));
+                foreach (string l in desc) sb.Append("• ").Append(l).Append('\n');
+            }
+            if (gear.Count > 0)
+            {
+                sb.Append(L("\nÉQUIPEMENT (★ = base mise en avant par le guide)\n", "\nGEAR (★ = base highlighted by the guide)\n"));
+                List<GearItem> sorted = new List<GearItem>(gear);
+                sorted.Sort(delegate(GearItem x, GearItem y) { return x.min != y.min ? x.min.CompareTo(y.min) : 0; });
+                int lastMin = -1;
+                foreach (GearItem g in sorted)
+                {
+                    if (g.min != lastMin) { sb.Append(L("Level ", "Level ")).Append(g.min).Append(g.max < 100 ? "-" + g.max : "+").Append(" :\n"); lastMin = g.min; }
+                    sb.Append("  ").Append(g.highlight ? "★ " : "").Append(GearLine(g, 8)).Append('\n');
+                }
+            }
+            if (build.skills != null)
+            {
+                bool any = false;
+                foreach (BuildSkill sk in build.skills)
+                {
+                    if (string.IsNullOrEmpty(sk.additional_text)) continue;
+                    string n = NoteText(sk.additional_text);
+                    if (n.Length == 0 || sb.ToString().Contains(GemName(sk.id) + " : " + n)) continue;
+                    if (!any) { sb.Append(L("\nNOTES DES GEMS\n", "\nGEM NOTES\n")); any = true; }
+                    sb.Append("• ").Append(GemName(sk.id)).Append(" : ").Append(n).Append('\n');
+                }
+            }
+            string pas = NextPassiveText();
+            if (pas != null) sb.Append('\n').Append(pas).Append(L("\n(compte : level - 1 + Passive Points de quête déjà récupérés)", "\n(count: level - 1 + quest Passive Points already collected)")).Append('\n');
+            return sb.ToString();
         }
 
         ToolStripMenuItem BuildMenu()
         {
             string cur = string.IsNullOrEmpty(settings.buildFile) ? L("(aucun)", "(none)") : Path.GetFileNameWithoutExtension(settings.buildFile);
-            ToolStripMenuItem bi = new ToolStripMenuItem("Build (gems) : " + cur);
-            ToolStripMenuItem none = new ToolStripMenuItem(L("Aucun (masque le bloc GEMS)", "None (hides the GEMS block)"));
+            ToolStripMenuItem bi = new ToolStripMenuItem("Build : " + cur);
+            ToolStripMenuItem none = new ToolStripMenuItem(L("Aucun (masque les blocs GEMS / ÉQUIPEMENT)", "None (hides the GEMS / GEAR blocks)"));
             none.Checked = string.IsNullOrEmpty(settings.buildFile);
-            none.Click += delegate { settings.buildFile = ""; state.gemAck = 0; state.gemDeltaZones = 0; LoadBuild(); RefreshView(); SaveAll(); };
+            none.Click += delegate { settings.buildFile = ""; state.gemAck = 0; state.gemDeltaZones = 0; state.equipAck = 0; state.equipDeltaZones = 0; LoadBuild(); RefreshView(); SaveAll(); };
             bi.DropDownItems.Add(none);
             string dir = BuildDir();
             string[] files = Directory.Exists(dir) ? Directory.GetFiles(dir, "*.build") : new string[0];
@@ -2519,11 +3461,31 @@ namespace PoE2Guide
                 string path = f;
                 ToolStripMenuItem it = new ToolStripMenuItem(Path.GetFileNameWithoutExtension(f));
                 it.Checked = string.Equals(f, settings.buildFile, StringComparison.OrdinalIgnoreCase);
-                it.Click += delegate { settings.buildFile = path; state.gemAck = 0; state.gemDeltaZones = 0; gemsAll = false; LoadBuild(); RefreshView(); SaveAll(); };
+                it.Click += delegate
+                {
+                    // Même série (autre acte du même guide) : on garde les gems / objets déjà vus
+                    bool same = build != null && SameSeries(settings.buildFile, build, path, PeekBuild(path));
+                    settings.buildFile = path;
+                    if (!same) { state.gemAck = 0; state.gemDeltaZones = 0; state.equipAck = 0; state.equipDeltaZones = 0; }
+                    seriesAct = state.act; // choix manuel : pas de changement automatique avant le prochain acte
+                    LoadBuild(); RefreshView(); SaveAll();
+                };
                 bi.DropDownItems.Add(it);
             }
             if (files.Length == 0) bi.DropDownItems.Add(new ToolStripMenuItem(L("(aucun fichier .build trouvé)", "(no .build file found)")) { Enabled = false });
             bi.DropDownItems.Add(new ToolStripSeparator());
+            bi.DropDownItems.Add(Check(L("Changer de fichier tout seul à chaque acte (« Act 1 - … » → « Act 2 - … »)", "Switch file by itself each act (« Act 1 - … » → « Act 2 - … »)"), settings.buildAutoSeries, delegate
+            {
+                settings.buildAutoSeries = !settings.buildAutoSeries; seriesAct = -1; RefreshView(); SaveAll();
+            }));
+            ToolStripMenuItem notes = new ToolStripMenuItem(L("Notes du build (conseils, équipement, gems)…", "Build notes (tips, gear, gems)…"), null, delegate { ShowHelp(L("Notes du build", "Build notes"), BuildNotesText()); });
+            notes.Enabled = build != null;
+            bi.DropDownItems.Add(notes);
+            if (build != null && IsWebLink(build.link))
+            {
+                string link = build.link;
+                bi.DropDownItems.Add(L("Ouvrir le guide du build (navigateur)", "Open the build guide (browser)"), null, delegate { try { Process.Start(link); } catch { } });
+            }
             bi.DropDownItems.Add(L("Ouvrir le dossier BuildPlanner", "Open the BuildPlanner folder"), null, delegate
             {
                 try { Process.Start(Directory.Exists(dir) ? dir : Path.GetDirectoryName(dir)); } catch { }
@@ -2537,6 +3499,7 @@ namespace PoE2Guide
         void LoadGemTable()
         {
             gemTable = new Dictionary<string, KeyValuePair<string, int>>(StringComparer.OrdinalIgnoreCase);
+            gemTags = new Dictionary<string, string[]>();
             try
             {
                 foreach (string line in File.ReadAllLines(Path.Combine(baseDir, "gems.tsv"), Encoding.UTF8))
@@ -2546,6 +3509,9 @@ namespace PoE2Guide
                     if (p.Length < 3) continue;
                     int tier; int.TryParse(p[2], out tier);
                     gemTable[p[0]] = new KeyValuePair<string, int>(p[1], tier);
+                    // 5e colonne : tags de la gem (spell, attack, melee, minion, cold…), tirés de Path of Building
+                    string[] tg = p.Length > 4 && p[4].Length > 0 ? p[4].Split(',') : new string[0];
+                    gemTags[p[0].ToLowerInvariant().Replace("/items/gem/", "/items/gems/")] = tg;
                     // les fichiers .build écrivent parfois "Items/Gem/" au lieu de "Items/Gems/"
                     gemTable[p[0].Replace("/Items/Gems/", "/Items/Gem/")] = gemTable[p[0]];
                     gemTable[p[0].Replace("/Items/Gem/", "/Items/Gems/")] = gemTable[p[0]];
@@ -2581,6 +3547,34 @@ namespace PoE2Guide
 
         string GemName(string id) { return GemInfo(id).Key; }
 
+        Dictionary<string, string[]> gemTags;
+        string[] GemTags(string id)
+        {
+            if (gemTable == null) LoadGemTable();
+            string[] t;
+            return id != null && gemTags.TryGetValue(id.ToLowerInvariant().Replace("/items/gem/", "/items/gems/"), out t) ? t : new string[0];
+        }
+
+        // Profil du build au level donné (gems actives + passifs) ; null sans build
+        BuildFile profileFor; int profileLvl = -1; BuildProfile profileCache;
+        BuildProfile Profile()
+        {
+            if (build == null || build.skills == null || build.skills.Count == 0) return null;
+            int lvl = BuildLvl();
+            if (profileFor == build && profileLvl == lvl) return profileCache;
+            List<string[]> sk = new List<string[]>();
+            foreach (BuildSkill s in build.skills) if (MinLvl(s) <= lvl && MaxLvl(s) >= lvl) sk.Add(GemTags(s.id));
+            List<string> pas = new List<string>();
+            if (build.passives != null)
+                foreach (BuildPassive p in build.passives)
+                {
+                    if (p.level_interval != null && p.level_interval.Count > 1 && (lvl < p.level_interval[0] || lvl > p.level_interval[1])) continue;
+                    pas.Add(Regex.Replace(p.id ?? "", @"\d+_*$", ""));
+                }
+            profileFor = build; profileLvl = lvl; profileCache = BuildProfile.From(sk, pas);
+            return profileCache;
+        }
+
         static int MinLvl(BuildSkill s) { return s.level_interval != null && s.level_interval.Count > 0 ? s.level_interval[0] : 0; }
         static int MaxLvl(BuildSkill s) { return s.level_interval != null && s.level_interval.Count > 1 ? s.level_interval[1] : 100; }
 
@@ -2593,9 +3587,8 @@ namespace PoE2Guide
         }
         int AvailSup(BuildSkill skill, BuildSkill sup) { return Math.Max(Avail(skill), Avail(sup)); }
 
-        bool gemsAll; // liste complète demandée (bouton 💎), reste ouverte jusqu'au prochain clic
 
-        int GemLevel() { return Math.Max(1, playerLevel); }
+        int GemLevel() { return BuildLvl(); }
 
         // Nouvelles gems débloquées depuis le dernier level "vu"
         bool HasNewGems()
@@ -2620,7 +3613,6 @@ namespace PoE2Guide
         // Appelé à chaque changement de zone : les nouvelles gems restent affichées dans la zone actuelle + 2 suivantes
         void GemsOnZone()
         {
-            // gemsAll n'est plus remis à false ici : la liste complète reste ouverte tant qu'on ne reclique pas sur 💎
             if (HasNewGems())
             {
                 state.gemDeltaZones++;
@@ -2631,16 +3623,10 @@ namespace PoE2Guide
 
         void UpdateGems()
         {
-            if (buildLoaded != settings.buildFile) LoadBuild();
-            else if (build != null)
-            {
-                try { if (File.GetLastWriteTimeUtc(settings.buildFile) != buildStamp) LoadBuild(); } catch { }
-            }
+            // Onglet BUILD uniquement : toutes les gems du build à ton level (✦ = nouvelles)
+            bool gemsAll = true;
             bool has = build != null && build.skills != null && build.skills.Count > 0;
-            btnGems.Visible = has;
-            if (has) btnGems.ForeColor = gemsAll ? Gold : Fg;
-            bool fresh = has && HasNewGems();
-            bool show = has && (fresh || gemsAll);
+            bool show = tabBuild && has;
             hdrGems.Visible = lblGems.Visible = show;
             if (!show) { lblGems.Text = ""; return; }
 
@@ -2667,6 +3653,12 @@ namespace PoE2Guide
                 sb.Append(newSkill ? "✦" : "").Append(GemName(sk.id));
                 if (sup.Count > 0) sb.Append(newSkill || gemsAll ? " : " : " : + ").Append(string.Join(", ", sup.ToArray()));
                 sb.Append("\n");
+                // Note du guide sur la gem (liste complète, ou gem nouvelle)
+                if ((gemsAll || newSkill) && !string.IsNullOrEmpty(sk.additional_text))
+                {
+                    string note = NoteText(sk.additional_text);
+                    if (note.Length > 0) sb.Append("   ✎ ").Append(note).Append("\n");
+                }
             }
             // Prochain palier
             int next = int.MaxValue;
@@ -2691,7 +3683,7 @@ namespace PoE2Guide
             }
             string txt = sb.ToString().TrimEnd('\n');
             if (lblGems.Text != txt) lblGems.Text = txt;
-            hdrGems.Text = gemsAll ? L("GEMS  ·  tout le build au level ", "GEMS  ·  whole build at level ") + lvl : L("GEMS  ·  à équiper (level ", "GEMS  ·  to equip (level ") + lvl + ")";
+            hdrGems.Text = L("GEMS  ·  level ", "GEMS  ·  level ") + lvl + L("  ·  ✦ = nouvelle", "  ·  ✦ = new");
         }
 
         // ---------- Chrono ----------
@@ -3036,6 +4028,8 @@ namespace PoE2Guide
             lblTitle.Text = TypeTag(st.type) + (st.title ?? "");
             lblTitle.ForeColor = st.type == "bonus" ? Gold : st.type == "optional" ? Dim : st.type == "town" ? Green : Fg;
             BuildRules();
+            EnsureBuild();
+            AutoSeries();
             // Optionnels : une zone annexe va dans SORTIE, le reste (dans la zone) dans OBJECTIFS
             StringBuilder routeSb = new StringBuilder("➜ " + RouteText(state.act, state.step));
             StringBuilder objSb = new StringBuilder(WeaponText(st.text).Replace("\\n", "\n").Trim());
@@ -3048,6 +4042,18 @@ namespace PoE2Guide
                     if (zoneDetour) routeSb.Append(L("\n★ Zone optionnelle : ", "\n★ Optional zone: ") + sd);
                     else { if (objSb.Length > 0) objSb.Append('\n'); objSb.Append(L("★ Optionnel : ", "★ Optional: ") + sd); }
                 }
+            // Build : conseils du guide qui citent cette zone, ascendancy à prendre au Trial
+            if (build != null)
+            {
+                List<string> tips = TipsForZone(st.zone);
+                if (logPath != null && !string.IsNullOrEmpty(areaName) && areaName != st.zone)
+                    foreach (string t in TipsForZone(areaName)) if (!tips.Contains(t)) tips.Add(t);
+                foreach (string t in tips) { if (objSb.Length > 0) objSb.Append('\n'); objSb.Append(L("♦ Build : ", "♦ Build: ")).Append(t); }
+                string asc = BuildText.Ascendancy(build);
+                string all = (st.text ?? "") + " " + (st.side != null ? string.Join(" ", st.side.ToArray()) : "");
+                if (asc != null && all.Contains("Ascendancy"))
+                { if (objSb.Length > 0) objSb.Append('\n'); objSb.Append(L("♦ Build : Ascendancy → ", "♦ Build: Ascendancy → ")).Append(asc); }
+            }
             if (!anyObj)
             {
                 string r = RouteText(state.act, state.step);
@@ -3078,6 +4084,9 @@ namespace PoE2Guide
                 hdrLayout.Text = "LAYOUT" + (ZoneSlug(lzone) != ZoneSlug(st.zone) ? "  ·  " + lzone : "") + L("  ·  clic = agrandir", "  ·  click = enlarge");
             UpdateVendor(st);
             UpdateGems();
+            UpdateEquip(st);
+            UpdateBuildInfo();
+            UpdateNotif();
 
             StringBuilder nx = new StringBuilder(L("Ensuite :\n", "Up next:\n"));
             int a = state.act, s = state.step;
@@ -3108,6 +4117,7 @@ namespace PoE2Guide
             lblLock.ForeColor = unlocked ? Gold : Dim;
             Cursor = unlocked ? Cursors.SizeAll : Cursors.Default;
             UpdateLevelAndWeapon(st);
+            ApplyTab();
             FitWeapon();
             UpdateTimer();
         }

@@ -1,968 +1,968 @@
-# gameId	nom en jeu	tier	support  (source : Path of Building PoE2, src/Data/Gems.lua)
-Metadata/Items/Gems/SkillGemIceNova	Ice Nova	1	0
-Metadata/Items/Gems/SkillGemLeapSlam	Leap Slam	7	0
-Metadata/Items/Gems/SkillGemMoltenCrash	Molten Crash	0	0
-Metadata/Items/Gems/SkillGemShieldCharge	Shield Charge	3	0
-Metadata/Items/Gems/SkillGemDetonateDead	Detonate Dead	7	0
-Metadata/Items/Gems/SkillGemVolatileDead	Volatile Dead	0	0
-Metadata/Items/Gems/SupportGemFireInfusion	Fire Attunement	1	1
-Metadata/Items/Gems/SupportGemMartialTempo	Rapid Attacks I	1	1
-Metadata/Items/Gems/SupportGemMartialTempoTwo	Rapid Attacks II	4	1
-Metadata/Items/Gems/SupportGemMartialTempoThree	Rapid Attacks III	5	1
-Metadata/Items/Gems/SupportGemScattershot	Multishot I	1	1
-Metadata/Items/Gems/SupportGemScattershotTwo	Multishot II	2	1
-Metadata/Items/Gems/SupportGemNovaProjectiles	Nova Projectiles I	2	1
-Metadata/Items/Gems/SupportGemAcceleration	Projectile Acceleration I	1	1
-Metadata/Items/Gems/SupportGemAccelerationTwo	Projectile Acceleration II	4	1
-Metadata/Items/Gems/SupportGemAccelerationThree	Projectile Acceleration III	5	1
-Metadata/Items/Gems/SupportGemColdInfusion	Cold Attunement	1	1
-Metadata/Items/Gems/SupportGemBullseye	Heightened Accuracy I	1	1
-Metadata/Items/Gems/SupportGemBullseyeTwo	Heightened Accuracy II	3	1
-Metadata/Items/Gems/SupportGemMagnifiedEffect	Magnified Area I	1	1
-Metadata/Items/Gems/SupportGemMagnifiedEffectTwo	Magnified Area II	3	1
-Metadata/Items/Gems/SupportGemLightningInfusion	Lightning Attunement	1	1
-Metadata/Items/Gems/SkillGemRaiseZombie	Raise Zombie	5	0
-Metadata/Items/Gems/SupportGemInspiration	Efficiency I	1	1
-Metadata/Items/Gems/SupportGemInspirationTwo	Efficiency II	4	1
-Metadata/Items/Gems/SupportGemSupercritical	Supercritical	3	1
-Metadata/Items/Gems/SupportGemBludgeon	Knockback	3	1
-Metadata/Items/Gems/SupportGemLifeThief	Life Leech I	2	1
-Metadata/Items/Gems/SupportGemLifeThiefTwo	Life Leech II	3	1
-Metadata/Items/Gems/SupportGemLifeThiefThree	Life Leech III	5	1
-Metadata/Items/Gems/SupportGemSoulThief	Mana Leech	2	1
-Metadata/Items/Gems/SupportGemOisinsOath	Oisin's Oath	0	1
-Metadata/Items/Gems/SupportGemChaosInfusion	Chaos Attunement	3	1
-Metadata/Items/Gems/SkillGemFlickerStrike	Flicker Strike	13	0
-Metadata/Items/Gems/SkillGemSpark	Spark	1	0
-Metadata/Items/Gems/SupportGemPierce	Pierce I	1	1
-Metadata/Items/Gems/SupportGemPierceTwo	Pierce II	3	1
-Metadata/Items/Gems/SupportGemPierceThree	Pierce III	5	1
-Metadata/Items/Gems/SkillGemSummonSpectre	Spectre: {0}	0	0
-Metadata/Items/Gems/SkillGemFrostWall	Frost Wall	9	0
-Metadata/Items/Gems/SkillGemEnervatingNova	Enervating Nova	0	0
-Metadata/Items/Gems/SupportGemHeavySwing	Heavy Swing	4	1
-Metadata/Items/Gems/SupportGemArcaneTempo	Rapid Casting I	1	1
-Metadata/Items/Gems/SupportGemArcaneTempoTwo	Rapid Casting II	4	1
-Metadata/Items/Gems/SupportGemArcaneTempoThree	Rapid Casting III	5	1
-Metadata/Items/Gems/SkillGemTemporalChains	Temporal Chains	7	0
-Metadata/Items/Gems/SkillGemEnfeeble	Enfeeble	3	0
-Metadata/Items/Gems/SkillGemSnipersMark	Sniper's Mark	7	0
-Metadata/Items/Gems/SkillGemDespair	Despair	9	0
-Metadata/Items/Gems/SkillGemLightningWarp	Lightning Warp	9	0
-Metadata/Items/Gems/SkillGemVileDisruption	His Vile Intrusion	0	0
-Metadata/Items/Gems/SkillGemArmourBreaker	Armour Breaker	3	0
-Metadata/Items/Gems/SkillGemRainOfArrows	Rain of Arrows	9	0
-Metadata/Items/Gems/SupportGemConcentratedEffect	Concentrated Area	1	1
-Metadata/Items/Gems/SupportGemBloodlust	Bloodlust	0	1
-Metadata/Items/Gems/SkillGemFirestorm	Firestorm	11	0
-Metadata/Items/Gems/SkillGemFallingThunder	Falling Thunder	1	0
-Metadata/Items/Gems/SkillGemPowerSiphon	Power Siphon	0	0
-Metadata/Items/Gems/SkillGemLightningArrow	Lightning Arrow	1	0
-Metadata/Items/Gems/SkillGemDiscipline	Discipline	0	0
-Metadata/Items/Gems/SkillGemShockwaveTotem	Shockwave Totem	3	0
-Metadata/Items/Gems/SupportGemBlind	Blind I	2	1
-Metadata/Items/Gems/SupportGemBlindTwo	Blind II	5	1
-Metadata/Items/Gems/SkillGemValakosCharge	Valako's Charge	0	0
-Metadata/Items/Gems/SkillGemArc	Arc	5	0
-Metadata/Items/Gems/SkillGemArcticArmour	Arctic Armour	4	0
-Metadata/Items/Gems/SupportGemFirePenetration	Fire Penetration I	2	1
-Metadata/Items/Gems/SupportGemFirePenetrationTwo	Fire Penetration II	5	1
-Metadata/Items/Gems/SupportGemColdPenetration	Cold Penetration	2	1
-Metadata/Items/Gems/SupportGemLightningPenetration	Lightning Penetration	2	1
-Metadata/Items/Gems/SupportGemChain	Chain I	1	1
-Metadata/Items/Gems/SupportGemChainTwo	Chain II	2	1
-Metadata/Items/Gems/SupportGemChainThree	Chain III	5	1
-Metadata/Items/Gems/SupportGemFork	Fork	3	1
-Metadata/Items/Gem/SkillGemElementalWeakness	Elemental Weakness	7	0
-Metadata/Items/Gems/SkillGemIncinerate	Incinerate	9	0
-Metadata/Items/Gems/SupportGemSpellEcho	Spell Echo	2	1
-Metadata/Items/Gems/SupportGemElementalArmy	Elemental Army	1	1
-Metadata/Items/Gems/SupportGemDeceleration	Projectile Deceleration I	1	1
-Metadata/Items/Gems/SupportGemDecelerationTwo	Projectile Deceleration II	3	1
-Metadata/Items/Gems/SupportGemVilentasPropulsion	Vilenta's Propulsion	0	1
-Metadata/Items/Gems/SkillGemPurityOfFire	Purity of Fire	0	0
-Metadata/Items/Gems/SkillGemPurityOfIce	Purity of Ice	0	0
-Metadata/Items/Gems/SkillGemPurityOfLightning	Purity of Lightning	0	0
-Metadata/Items/Gems/SkillGemImpurity	Impurity	0	0
-Metadata/Items/Gems/SkillGemFlameblast	Flameblast	13	0
-Metadata/Items/Gems/SkillGemBarrage	Barrage	5	0
-Metadata/Items/Gems/SkillGemBallLightning	Ball Lightning	11	0
-Metadata/Items/Gems/SkillGemBoneOffering	Bone Offering	11	0
-Metadata/Items/Gems/SkillGemHeraldOfAsh	Herald of Ash	4	0
-Metadata/Items/Gems/SkillGemHeraldOfIce	Herald of Ice	4	0
-Metadata/Items/Gems/SkillGemHeraldOfThunder	Herald of Thunder	4	0
-Metadata/Items/Gems/SkillGemBlasphemy	Blasphemy	8	0
-Metadata/Items/Gems/SkillGemInfernalCry	Infernal Cry	3	0
-Metadata/Items/Gems/SupportGemIceBite	Ice Bite I	1	1
-Metadata/Items/Gems/SupportGemIceBiteTwo	Ice Bite II	3	1
-Metadata/Items/Gems/SupportGemBhatairsVengeance	Bhatair's Vengeance	0	1
-Metadata/Items/Gems/SupportGemGlaciation	Freeze	2	1
-Metadata/Items/Gems/SupportGemConduction	Shock	1	1
-Metadata/Items/Gems/SkillGemShatteringSpite	Shattering Spite	0	0
-Metadata/Items/Gems/SkillGemRighteousDescent	Righteous Descent	0	0
-Metadata/Items/Gems/SkillGemRollingMagma	Rolling Magma	3	0
-Metadata/Items/Gems/SkillGemFrostBomb	Frost Bomb	1	0
-Metadata/Items/Gems/SkillGemOrbOfStorms	Orb of Storms	3	0
-Metadata/Items/Gems/SkillGemEarthquake	Earthquake	1	0
-Metadata/Items/Gems/SkillGemContagion	Contagion	1	0
-Metadata/Items/Gems/SkillGemWither	Wither	0	0
-Metadata/Items/Gems/SkillGemEssenceDrain	Essence Drain	3	0
-Metadata/Items/Gems/SupportGemControlledDestruction	Controlled Destruction	1	1
-Metadata/Items/Gems/SkillGemSunder	Sunder	9	0
-Metadata/Items/Gems/SkillGemFrostbolt	Frostbolt	5	0
-Metadata/Items/Gems/SupportGemElementalFocus	Elemental Focus	3	1
-Metadata/Items/Gems/SkillGemSkeletalWarrior	Skeletal Sniper	0	0
-Metadata/Items/Gems/SkillGemSkeletalReaver	Skeletal Reaver	9	0
-Metadata/Items/Gems/SkillGemSkeletalBrute	Skeletal Brute	13	0
-Metadata/Items/Gems/SkillGemSkeletalSniper	Skeletal Sniper	1	0
-Metadata/Items/Gems/SkillGemSkeletalFrostMage	Skeletal Frost Mage	5	0
-Metadata/Items/Gems/SkillGemSkeletalStormMage	Skeletal Storm Mage	11	0
-Metadata/Items/Gems/SkillGemSkeletalArsonist	Skeletal Arsonist	3	0
-Metadata/Items/Gems/SkillGemSkeletalCleric	Skeletal Cleric	13	0
-Metadata/Items/Gems/SkillGemAzmerianWolf	Azmerian Wolf	0	0
-Metadata/Items/Gems/SkillGemMistRaven	Mist Raven	0	0
-Metadata/Items/Gems/SkillGemSpiralingConspiracy	Spiraling Conspiracy	0	0
-Metadata/Items/Gems/SupportGemWildfire	Wildfire	2	1
-Metadata/Items/Gems/SupportGemLacerate	Bleed I	1	1
-Metadata/Items/Gems/SupportGemLacerateTwo	Bleed II	3	1
-Metadata/Items/Gems/SupportGemLacerateThree	Bleed III	5	1
-Metadata/Items/Gems/SupportGemLacerateFour	Bleed IV	5	1
-Metadata/Items/Gems/SupportGemEnvenom	Poison I	1	1
-Metadata/Items/Gems/SupportGemEnvenomTwo	Poison II	3	1
-Metadata/Items/Gems/SupportGemEnvenomThree	Poison III	5	1
-Metadata/Items/Gems/SupportGemMaim	Maim	2	1
-Metadata/Items/Gems/SupportGemImmolate	Immolate	3	1
-Metadata/Items/Gems/SupportGemLastingShock	Lasting Shock	2	1
-Metadata/Items/Gems/SupportGemBrutality	Brutality I	1	1
-Metadata/Items/Gems/SupportGemBrutalityTwo	Brutality II	2	1
-Metadata/Items/Gems/SupportGemBrutalityThree	Brutality III	5	1
-Metadata/Items/Gems/SupportGemMomentum	Momentum	2	1
-Metadata/Items/Gems/SupportGemArcaneSurge	Arcane Surge	1	1
-Metadata/Items/Gems/SkillGemVulnerability	Vulnerability	7	0
-Metadata/Items/Gems/SupportGemWitheringTouch	Withering Touch	1	1
-Metadata/Items/Gems/SkillGemSoulrend	Soulrend	0	0
-Metadata/Items/Gems/SupportGemExpand	Expand	5	1
-Metadata/Items/Gems/SupportGemUnleash	Unleash	1	1
-Metadata/Items/Gems/SupportGemZarokhsRevolt	Zarokh's Revolt	0	1
-Metadata/Items/Gems/SupportGemCloseCombat	Close Combat I	3	1
-Metadata/Items/Gems/SupportGemCloseCombatTwo	Close Combat II	5	1
-Metadata/Items/Gems/SupportGemRage	Rage I	1	1
-Metadata/Items/Gems/SupportGemRageTwo	Rage II	4	1
-Metadata/Items/Gems/SupportGemRageThree	Rage III	5	1
-Metadata/Items/Gems/SkillGemPlagueBearer	Plague Bearer	4	0
-Metadata/Items/Gems/SupportGemFeedingFrenzy	Feeding Frenzy I	3	1
-Metadata/Items/Gems/SupportGemFeedingFrenzyTwo	Feeding Frenzy II	4	1
-Metadata/Items/Gems/SupportGemMeatShield	Meat Shield I	1	1
-Metadata/Items/Gems/SupportGemMeatShieldTwo	Meat Shield II	3	1
-Metadata/Items/Gems/SupportGemBrutusBrain	Brutus' Brain	0	1
-Metadata/Items/Gems/SupportGemInfernalLegion	Infernal Legion I	2	1
-Metadata/Items/Gems/SupportGemInfernalLegionTwo	Infernal Legion II	5	1
-Metadata/Items/Gems/SupportGemInfernalLegionThree	Infernal Legion III	0	1
-Metadata/Items/Gems/SkillGemArtilleryBallista	Siege Ballista	9	0
-Metadata/Items/Gems/SupportGemSecondWind	Second Wind I	2	1
-Metadata/Items/Gems/SupportGemSecondWindTwo	Second Wind II	4	1
-Metadata/Items/Gems/SupportGemSecondWindThree	Second Wind III	5	1
-Metadata/Items/Gems/SkillGemSeismicCry	Seismic Cry	11	0
-Metadata/Items/Gems/SkillGemEarthshatter	Earthshatter	7	0
-Metadata/Items/Gems/SkillGemSigilOfPower	Sigil of Power	0	0
-Metadata/Items/Gems/SkillGemSigilOfLife	Rite of Restoration	0	0
-Metadata/Items/Gems/SkillGemFlameWall	Flame Wall	1	0
-Metadata/Items/Gems/SupportGemImpendingDoom	Impending Doom	1	1
-Metadata/Items/Gems/SkillGemHexblast	Hexblast	11	0
-Metadata/Items/Gems/SkillGemExsanguinate	Exsanguinate	0	0
-Metadata/Items/Gems/SkillGemReap	Reap	0	0
-Metadata/Items/Gems/SupportGemLifetap	Lifetap	2	1
-Metadata/Items/Gems/SupportGemAtaluiBloodletting	Atalui's Bloodletting	0	1
-Metadata/Items/Gems/SupportGemBehead	Behead I	2	1
-Metadata/Items/Gems/SupportGemBeheadTwo	Behead II	3	1
-Metadata/Items/Gems/SupportGemEinharsBeastrite	Einhar's Beastrite	0	1
-Metadata/Items/Gems/SupportGemExecute	Execute I	1	1
-Metadata/Items/Gems/SupportGemExecuteTwo	Execute II	4	1
-Metadata/Items/Gems/SupportGemExecuteThree	Execute III	5	1
-Metadata/Items/Gems/SkillGemBoneshatter	Boneshatter	1	0
-Metadata/Items/Gems/SkillGemEyeOfWinter	Eye of Winter	13	0
-Metadata/Items/Gems/SkillGemTornado	Tornado	11	0
-Metadata/Items/Gems/SupportGemOvercharge	Overcharge	4	1
-Metadata/Items/Gems/SkillGemLightningConduit	Lightning Conduit	13	0
-Metadata/Items/Gems/SkillGemGalvanicField	Galvanic Field	0	0
-Metadata/Items/Gems/SkillGemVolcanicFissure	Volcanic Fissure	7	0
-Metadata/Items/Gems/SkillGemRapidAssault	Rapid Assault	5	0
-Metadata/Items/Gems/SkillGemDisengage	Disengage	1	0
-Metadata/Items/Gems/SkillGemBloodHunt	Blood Hunt	7	0
-Metadata/Items/Gems/SkillGemWhirlingSlash	Whirling Slash	1	0
-Metadata/Items/Gems/SkillGemSpearfield	Spearfield	5	0
-Metadata/Items/Gems/SkillGemLightningSpear	Lightning Spear	3	0
-Metadata/Items/Gems/SkillGemGlacialLance	Glacial Lance	7	0
-Metadata/Items/Gems/SkillGemWhirlingAssault	Whirling Assault	11	0
-Metadata/Items/Gems/SkillGemRollingSlam	Rolling Slam	1	0
-Metadata/Items/Gems/SkillGemEscapeShot	Escape Shot	1	0
-Metadata/Items/Gems/SkillGemSuperchargedSlam	Supercharged Slam	11	0
-Metadata/Items/Gems/SkillGemWindBlast	Wind Blast	3	0
-Metadata/Items/Gems/SkillGemWaveOfFrost	Wave of Frost	7	0
-Metadata/Items/Gems/SkillGemIceStrike	Ice Strike	5	0
-Metadata/Items/Gems/SupportGemJaggedGround	Jagged Ground I	2	1
-Metadata/Items/Gems/SupportGemJaggedGroundTwo	Jagged Ground II	5	1
-Metadata/Items/Gems/SupportGemInevitableCritical	Inexorable Critical I	3	1
-Metadata/Items/Gems/SupportGemInevitableCriticalTwo	Inexorable Critical II	4	1
-Metadata/Items/Gems/SupportGemRuthless	Ruthless	0	1
-Metadata/Items/Gems/SupportGemFastForward	Compressed Duration I	1	1
-Metadata/Items/Gems/SupportGemFastForwardTwo	Compressed Duration II	3	1
-Metadata/Items/Gems/SupportGemFistOfWar	Fist of War I	1	1
-Metadata/Items/Gems/SupportGemFistOfWarTwo	Fist of War II	3	1
-Metadata/Items/Gems/SupportGemFistOfWarThree	Fist of War III	5	1
-Metadata/Items/Gems/SupportGemPersistence	Prolonged Duration I	1	1
-Metadata/Items/Gems/SupportGemPersistenceTwo	Prolonged Duration II	3	1
-Metadata/Items/Gems/SupportGemImpactShockwave	Impact Shockwave	1	1
-Metadata/Items/Gems/SupportGemHexBloom	Hex Bloom	3	1
-Metadata/Items/Gems/SkillGemGlacialCascade	Glacial Cascade	1	0
-Metadata/Items/Gems/SkillGemComet	Comet	11	0
-Metadata/items/Gems/SkillGemStaffConsecrate	Consecrate	0	0
-Metadata/Items/Gems/SkillGemRipwireBallista	Artillery Ballista	7	0
-Metadata/Items/Gems/SkillGemManaTempest	Mana Tempest	7	0
-Metadata/Items/Gems/SkillGemKillingPalm	Killing Palm	1	0
-Metadata/Items/Gems/SkillGemCrushingFear	Crushing Fear	0	0
-Metadata/Items/Gems/SkillGemShatteringPalm	Shattering Palm	11	0
-Metadata/Items/Gems/SkillGemVolcano	Volcano	1	0
-Metadata/Items/Gems/SkillGemWolfPack	Wolf Pack	8	0
-Metadata/Items/Gems/SkillGemHyenaCackle	Cackling Companions	0	0
-Metadata/Items/Gems/SupportGemFrostNexus	Frost Nexus	2	1
-Metadata/Items/Gems/SkillGemSpiralVolley	Spiral Volley	13	0
-Metadata/Items/Gems/SkillGemBearMaul	Maul	0	0
-Metadata/Items/Gems/SkillGemRend	Rend	0	0
-Metadata/Items/Gems/SkillGemWolfPounce	Pounce	3	0
-Metadata/Items/Gems/SkillGemLightningBolt	Lightning Bolt	0	0
-Metadata/Items/Gems/SkillGemBearRampage	Rampage	11	0
-Metadata/Items/Gems/SupportGemShockSiphon	Shock Siphon	0	1
-Metadata/items/Gems/SkillGemStaffUnleash	Unleash	0	0
-Metadata/Items/Gems/SupportGemCoursingCurrent	Shock Conduction	2	1
-Metadata/Items/Gems/SupportGemCoursingCurrentTwo	Shock Conduction II	0	1
-Metadata/Items/Gems/SupportGemDeepFreeze	Deep Freeze	1	1
-Metadata/Items/Gems/SkillGemThunderstorm	Thunderstorm	5	0
-Metadata/Items/Gems/SupportGemIgnition	Ignite I	1	1
-Metadata/Items/Gems/SupportGemIgnitionTwo	Ignite II	3	1
-Metadata/Items/Gems/SupportGemIgnitionThree	Ignite III	5	1
-Metadata/Items/Gems/SupportGemSearingFlame	Searing Flame I	3	1
-Metadata/Items/Gems/SupportGemSearingFlameTwo	Searing Flame II	4	1
-Metadata/Items/Gems/SupportGemEternalFlame	Eternal Flame I	1	1
-Metadata/Items/Gems/SupportGemEternalFlameTwo	Eternal Flame II	3	1
-Metadata/Items/Gems/SupportGemEternalFlameThree	Eternal Flame III	4	1
-Metadata/Items/Gems/SupportGemEssenceHarvest	Essence Harvest	3	1
-Metadata/Items/Gems/SkillGemFuriousSlam	Furious Slam	1	0
-Metadata/Items/Gems/SkillGemFerociousRoar	Ferocious Roar	7	0
-Metadata/Items/Gems/SkillGemCastOnElementalAilment	Cast on Elemental Ailment	14	0
-Metadata/Items/Gems/SkillGemCastOnMeleeKill	Cast on Melee Kill	0	0
-Metadata/Items/Gems/SkillGemCastOnCritical	Cast on Critical	14	0
-Metadata/Items/Gems/SupportGemExploitWeakness	Exploit Weakness	2	1
-Metadata/Items/Gems/SkillGemBarrierInvocation	Barrier Invocation	8	0
-Metadata/Items/Gems/SkillGemCastOnDodge	Cast on Dodge	14	0
-Metadata/Items/Gems/SkillGemCastOnMeleeStun	Cast on Melee Stun	0	0
-Metadata/Items/Gems/SupportGemEnragedWarcry	Enraged Warcry I	4	1
-Metadata/Items/Gems/SupportGemEnragedWarcryTwo	Enraged Warcry II	5	1
-Metadata/Items/Gems/SkillGemLingeringIllusion	Lingering Illusion	8	0
-Metadata/Items/Gems/SkillGemGhostDance	Ghost Dance	4	0
-Metadata/Items/Gems/SkillGemAncestralWarriorTotem	Ancestral Warrior Totem	13	0
-Metadata/Items/Gems/SkillGemSpellTotem	Spell Totem	7	0
-Metadata/Items/Gem/SkillGemExplosiveGrenade	Explosive Grenade	1	0
-Metadata/Items/Gem/SkillGemFlashGrenade	Flash Grenade	3	0
-Metadata/Items/Gem/SkillGemOilGrenade	Oil Grenade	9	0
-Metadata/Items/Gem/SkillGemGasGrenade	Gas Grenade	5	0
-Metadata/Items/Gems/SkillGemVoltaicGrenade	Voltaic Grenade	7	0
-Metadata/Items/Gems/SkillGemPainOffering	Pain Offering	5	0
-Metadata/Items/Gems/SkillGemTempestFlurry	Tempest Flurry	5	0
-Metadata/Items/Gems/SkillGemStaggeringPalm	Staggering Palm	3	0
-Metadata/Items/Gems/SkillGemChargedStaff	Charged Staff	9	0
-Metadata/Items/Gem/SkillGemSiphoningStrike	Siphoning Strike	7	0
-Metadata/Items/Gem/SkillGemTempestBell	Tempest Bell	3	0
-Metadata/Items/Gems/SkillGemChaosbolt	Chaos Bolt	0	0
-Metadata/Items/Gems/SkillGemCoilingBolts	Coiling Bolts	0	0
-Metadata/Items/Gem/SkillGemFrozenLocus	Frozen Locus	1	0
-Metadata/Items/Gem/SkillGemBonestorm	Bonestorm	5	0
-Metadata/Items/Gem/SkillGemBoneCage	Bone Cage	3	0
-Metadata/Items/Gems/SupportGemNeuralOverload	Neural Overload	3	1
-Metadata/Items/Gems/SupportGemPinpointCritical	Pinpoint Critical	2	1
-Metadata/Items/Gems/SupportGemPerpetualCharge	Perpetual Charge	1	1
-Metadata/Items/Gems/SupportGemCorrosion	Corrosion	1	1
-Metadata/Items/Gem/SkillGemUnearth	Unearth	1	0
-Metadata/Items/Gem/SkillGemDetonatingArrow	Detonating Arrow	9	0
-Metadata/Items/Gem/SkillGemPoisonBurstArrow	Poisonburst Arrow	1	0
-Metadata/Items/Gems/SkillGemFirebolt	Firebolt	0	0
-Metadata/Items/Gem/SkillGemToxicGrowth	Toxic Growth	5	0
-Metadata/Items/Gem/SkillGemStormcallerArrow	Stormcaller Arrow	3	0
-Metadata/Items/Gem/SkillGemPhantasmalArrow	Phantasmal Arrow	0	0
-Metadata/Items/Gem/SkillGemLightningRod	Lightning Rod	1	0
-Metadata/Items/Gem/SkillGemSnipe	Snipe	3	0
-Metadata/Items/Gem/SkillGemGasArrow	Gas Arrow	7	0
-Metadata/Items/Gem/SkillGemSolarOrb	Solar Orb	0	0
-Metadata/Items/Gem/SkillGemFireball	Fireball	3	0
-Metadata/Items/Gem/SkillGemElectrocutingArrow	Electrocuting Arrow	5	0
-Metadata/Items/Gem/SkillGemColdSnap	Snap	5	0
-Metadata/Items/Gem/SkillGemPerfectStrike	Perfect Strike	5	0
-Metadata/Items/Gem/SkillGemShieldBlock	Raise Shield	0	0
-Metadata/Items/Gem/SkillGemResonatingShield	Resonating Shield	5	0
-Metadata/Items/Gem/SkillGemManaRemnants	Mana Remnants	4	0
-Metadata/Items/Gem/SkillGemSanguineRevelry	Sanguine Revelry	0	0
-Metadata/Items/Gem/SkillGemMagmaBarrier	Magma Barrier	4	0
-Metadata/Items/Gems/SkillGemFreezingShards	Freezing Shards	0	0
-Metadata/Items/Gem/SkillGemVineArrow	Vine Arrow	3	0
-Metadata/Items/Gems/SkillGemRhoaMount	Rhoa Mount	14	0
-Metadata/Items/Gems/SupportGemBurstingPlague	Bursting Plague	2	1
-Metadata/Items/Gems/SkillGemCorpseCloud	Decompose	0	0
-Metadata/Items/Gems/SupportGemFortress	Fortress I	1	1
-Metadata/Items/Gems/SupportGemFortressTwo	Fortress II	3	1
-Metadata/Items/Gems/SupportGemAhnsCitadel	Ahn's Citadel	0	1
-Metadata/Items/Gems/SupportGemFrostfire	Frostfire	3	1
-Metadata/Items/Gems/SupportGemStormfire	Stormfire	3	1
-Metadata/Items/Gems/SupportGemOverabundance	Overabundance I	1	1
-Metadata/Items/Gems/SupportGemOverabundanceTwo	Overabundance II	4	1
-Metadata/Items/Gems/SupportGemElectrocute	Electrocute	2	1
-Metadata/Items/Gems/SupportGemEonyrsThunder	Eonyr's Thunder	0	1
-Metadata/Items/Gem/SkillGemRagingSpirits	Raging Spirits	4	0
-Metadata/Items/Gems/SupportGemWindWave	Wind Wave	0	1
-Metadata/Items/Gems/SupportGemBitingFrost	Biting Frost I	3	1
-Metadata/Items/Gems/SupportGemBitingFrostTwo	Biting Frost II	5	1
-Metadata/Items/Gems/SupportGemElementalDischarge	Elemental Discharge	3	1
-Metadata/Items/Gems/SupportGemHourglass	Hourglass	1	1
-Metadata/Items/Gems/SupportGemFieryDeath	Fiery Death	2	1
-Metadata/Items/Gem/SkillGemTwister	Twister	1	0
-Metadata/Items/Gem/SkillGemDetonateMinion	Detonate Minion	0	0
-Metadata/Items/Gem/SkillGemExplosiveSpear	Explosive Spear	1	0
-Metadata/Items/Gem/SkillGemThunderousLeap	Thunderous Leap	9	0
-Metadata/Items/Gem/SkillGemWindDancer	Wind Dancer	4	0
-Metadata/Items/Gems/SupportGemDeadlyHeralds	Deadly Herald	3	1
-Metadata/Items/Gems/SupportGemManaFlare	Mana Flare	2	1
-Metadata/Items/Gems/SupportGemLockdown	Lockdown	0	1
-Metadata/Items/Gems/SupportGemOverpower	Stun I	2	1
-Metadata/Items/Gems/SupportGemOverpowerTwo	Stun II	4	1
-Metadata/Items/Gems/SupportGemOverpowerThree	Stun III	5	1
-Metadata/Items/Gems/SupportGemMobility	Mobility	3	1
-Metadata/Items/Gems/SupportGemPin	Pin I	1	1
-Metadata/Items/Gems/SupportGemPinTwo	Pin II	2	1
-Metadata/Items/Gems/SupportGemPinThree	Pin III	5	1
-Metadata/Items/Gems/SupportGemAmbush	Ambush	1	1
-Metadata/Items/Gem/SkillGemProfaneRitual	Profane Ritual	7	0
-Metadata/Items/Gem/SkillGemSoulOffering	Soul Offering	13	0
-Metadata/Items/Gem/SkillGemDarkEffigy	Dark Effigy	9	0
-Metadata/Items/Gems/SupportGemBounty	Bounty I	2	1
-Metadata/Items/Gems/SupportGemBountyTwo	Bounty II	4	1
-Metadata/Items/Gems/SupportGemManaBounty	Mana Bounty	0	1
-Metadata/Items/Gems/SupportGemLifeBounty	Life Bounty	0	1
-Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill	Skeletal Warrior	0	0
-Metadata/Items/Gem/SupportGemMinionInstability	Minion Instability	2	1
-Metadata/Items/Gems/SupportGemHeightenedCurse	Heightened Curse	1	1
-Metadata/Items/Gem/SupportGemCorpseConservation	Corpse Conservation	3	1
-Metadata/Items/Gem/SupportGemDecayingHex	Decaying Hex	3	1
-Metadata/Items/Gem/SupportGemFocusedCurse	Focused Curse	2	1
-Metadata/Items/Gem/SupportGemRitualisticCurse	Ritualistic Curse	3	1
-Metadata/Items/Gem/SupportGemMinionPact	Minion Pact I	1	1
-Metadata/Items/Gem/SupportGemMinionPactTwo	Minion Pact II	4	1
-Metadata/Items/Gem/SupportGemLastGasp	Last Gasp	1	1
-Metadata/Items/Gem/SupportGemTecrodsRevenge	Tecrod's Revenge	0	1
-Metadata/Items/Gems/SupportGemLifeDrain	Life Drain	1	1
-Metadata/Items/Gems/SupportGemSoulDrain	Soul Drain	3	1
-Metadata/Items/Gem/SkillGemGrimFeast	Grim Feast	4	0
-Metadata/Items/Gem/SupportGemInnervate	Innervate	1	1
-Metadata/Items/Gems/SkillGemCastOnMinionDeath	Cast on Minion Death	8	0
-Metadata/Items/Gems/SupportGemComorbidity	Escalating Poison	1	1
-Metadata/Items/Gems/SupportGemProfusion	Charge Profusion I	1	1
-Metadata/Items/Gems/SupportGemProfusionTwo	Charge Profusion II	5	1
-Metadata/Items/Gems/SupportGemMurderousIntent	Murderous Intent	0	1
-Metadata/Items/Gem/SkillGemScavengedPlating	Scavenged Plating	4	0
-Metadata/Items/Gem/SkillGemManaDrain	Mana Drain	0	0
-Metadata/Items/Gem/SkillGemBoneBlast	Bone Blast	0	0
-Metadata/Items/Gem/SkillGemBlink	Blink	8	0
-Metadata/Items/Gem/SkillGemBlackPowderBlitz	Black Powder Blitz	0	0
-Metadata/Items/Gem/SkillGemMoltenBlast	Molten Blast	5	0
-Metadata/Items/Gem/SkillGemMalice	Malice	0	0
-Metadata/Items/Gem/SkillGemHammerOfTheGods	Hammer of the Gods	13	0
-Metadata/Items/Gem/SkillGemLivingBombPlayer	Living Bomb	3	0
-Metadata/Items/Gem/SkillGemStampede	Stampede	11	0
-Metadata/Items/Gem/SkillGemShieldWall	Shield Wall	7	0
-Metadata/Items/Gem/SkillGemFortifyingCry	Fortifying Cry	9	0
-Metadata/Items/Gems/SkillGemEmberFusillade	Ember Fusillade	5	0
-Metadata/Items/Gems/SkillGemScatteringCalamity	His Scattering Calamity	0	0
-Metadata/Items/Gem/SkillGemHighVelocityRounds	High Velocity Rounds	3	0
-Metadata/Items/Gem/SkillGemFragmentationRounds	Fragmentation Rounds	1	0
-Metadata/Items/Gem/SkillGemSiegeCascade	Siege Cascade	13	0
-Metadata/Items/Gem/SkillGemArmourPiercingRounds	Armour Piercing Rounds	1	0
-Metadata/Items/Gem/SkillGemExplosiveShot	Explosive Shot	7	0
-Metadata/Items/Gem/SkillGemIncendiaryShot	Incendiary Shot	3	0
-Metadata/Items/Gem/SkillGemRapidShot	Rapid Shot	5	0
-Metadata/Items/Gem/SkillGemGlacialBolt	Glacial Bolt	7	0
-Metadata/Items/Gem/SkillGemPermafrostBolts	Permafrost Bolts	1	0
-Metadata/Items/Gem/SkillGemHailstormRounds	Hailstorm Rounds	11	0
-Metadata/Items/Gem/SkillGemIceShards	Ice Shards	5	0
-Metadata/Items/Gem/SkillGemPlasmaBlast	Plasma Blast	13	0
-Metadata/Items/Gem/SkillGemGalvanicShards	Galvanic Shards	5	0
-Metadata/Items/Gem/SkillGemStormblastBolts	Stormblast Bolts	9	0
-Metadata/Items/Gem/SkillGemShockburstRounds	Shockburst Rounds	11	0
-Metadata/Items/Gem/SupportGemRagingCry	Raging Cry	2	1
-Metadata/Items/Gems/SupportGemDemolisher	Armour Demolisher I	1	1
-Metadata/Items/Gems/SupportGemDemolisherTwo	Armour Demolisher II	3	1
-Metadata/Items/Gems/SupportGemUruksSmelting	Uruk's Smelting	0	1
-Metadata/Items/Gem/SupportGemRageforged	Rageforged I	4	1
-Metadata/Items/Gem/SupportGemRageforgedTwo	Rageforged II	5	1
-Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff	Quarterstaff Strike	0	0
-Metadata/Items/Gem/SkillGemPlayerDefault1HMace	Mace Strike	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace	Mace Strike	0	0
-Metadata/Items/Gem/SkillGemPlayerDefault2HMace	Mace Strike	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultSpear	Spear Stab	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand	Spear Stab	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow	Spear Throw	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultBow	Bow Shot	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow	Crossbow Shot	0	0
-Metadata/Items/Gem/SkillGemPlayerDefaultGrenadeLauncher	Grenade	0	0
-Metadata/Items/Gem/SkillGemAscendancyLifeRemnants	Life Remnants	0	0
-Metadata/Items/Gem/SkillGemAscendancyExplosiveConcoction	Explosive Concoction	0	0
-Metadata/Items/Gem/SkillGemAscendancyFulminatingConcoction	Fulminating Concoction	0	0
-Metadata/Items/Gem/SkillGemAscendancyShatteringConcoction	Shattering Concoction	0	0
-Metadata/Items/Gem/SkillGemAscendancyPoisonousConcoction	Acidic Concoction	0	0
-Metadata/Items/Gem/SkillGemAscendancyBleedingConcoction	Bleeding Concoction	0	0
-Metadata/Items/Gem/SkillGemAscendancyMeditate	Meditate	0	0
-Metadata/Items/Gem/SkillGemAscendancyElementalStorm	Elemental Storm	0	0
-Metadata/Items/Gem/SkillGemAscendancyUnboundAvatar	Unbound Avatar	0	0
-Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound	Summon Infernal Hound	0	0
-Metadata/Items/Gem/SkillGemAscendancySummonWaterDjinn	Navira, the Last Mirage	0	0
-Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn	Ruzhan, the Blazing Sword	0	0
-Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn	Kelari, the Tainted Sands	0	0
-Metadata/Items/Gem/SkillGemAscendancyCorpseBeetles	Kelari's Malediction	0	0
-Metadata/Items/Gem/SkillGemAscendancyAlignFate	Align Fate	0	0
-Metadata/Items/Gem/SkillGemAscendancyMomentOfVulnerability	Moment of Vulnerability	0	0
-Metadata/Items/Gem/SkillGemAscendancyTemporalRift	Temporal Rift	0	0
-Metadata/Items/Gem/SkillGemAscendancyTimeFreeze	Time Freeze	0	0
-Metadata/Items/Gem/SkillGemAscendancyTimeSnap	Time Snap	0	0
-Metadata/Items/Gem/SkillGemAscendancyEncasedInJade	Encase in Jade	0	0
-Metadata/Items/Gem/SkillGemAscendancyDemonForm	Demon Form	0	0
-Metadata/Items/Gem/SkillGemAscendancySorceryWard	Sorcery Ward	0	0
-Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach	Into the Breach	0	0
-Metadata/Items/Gem/SkillGemAscendancyAncestralSpirits	Ancestral Spirits	0	0
-Metadata/Items/Gem/SkillGemAscendancyRitualSacrifice	Ritual Sacrifice	0	0
-Metadata/Items/Gem/SkillGemAscendancyBloodBoil	Blood Boil	0	0
-Metadata/Items/Gem/SkillGemAscendancyVividStampede	Vivid Stampede	0	0
-Metadata/Items/Gem/SkillGemWildProtector	Wild Protector	0	0
-Metadata/Items/Gem/SkillGemAscendancyHollowForm	Hollow Form	0	0
-Metadata/Items/Gem/SkillGemAscendancyHollowFocus	Hollow Focus	0	0
-Metadata/Items/Gem/SkillGemAscendancyHollowResonance	Hollow Resonance	0	0
-Metadata/Items/Gem/SkillGemAscendancyMirageDeadeye	Mirage Deadeye	0	0
-Metadata/Items/Gem/SkillGemAscendancyInevitableAgony	Inevitable Agony	0	0
-Metadata/Items/Gem/SkillGemAscendanyMetaDeadeyeMarks	Called Shots	0	0
-Metadata/Items/Gem/SkillGemAscendancyFireSpellOnHit	Fire Spell on Hit	0	0
-Metadata/Items/Gem/SkillGemAscendancyManifestWeapon	Manifest Weapon	0	0
-Metadata/Items/Gem/SkillGemAscendancyTemperWeapon	Temper Weapon	0	0
-Metadata/Items/Gems/SkillGemAscendancySupportingFire	Supporting Fire	0	0
-Metadata/Items/Gem/SkillGemAscendancyVoidIllusion	Void Illusion	0	0
-Metadata/Items/Gem/SupportGemArmourExplosion	Armour Explosion	1	1
-Metadata/Items/Gem/SupportGemStompingGround	Stomping Ground	1	1
-Metadata/Items/Gems/SupportGemCrescendo	Crescendo I	1	1
-Metadata/Items/Gems/SupportGemCrescendoTwo	Crescendo II	4	1
-Metadata/Items/Gems/SupportGemCrescendoThree	Crescendo III	5	1
-Metadata/Items/Gems/SupportGemFireExposure	Fire Exposure	4	1
-Metadata/Items/Gems/SupportGemLightningExposure	Lightning Exposure	4	1
-Metadata/Items/Gems/SupportGemColdExposure	Cold Exposure	4	1
-Metadata/Items/Gems/SupportGemDeadlyPoison	Deadly Poison I	2	1
-Metadata/Items/Gems/SupportGemDeadlyPoisonTwo	Deadly Poison II	4	1
-Metadata/Items/Gems/SupportGemDeepCuts	Deep Cuts I	3	1
-Metadata/Items/Gems/SupportGemDeepCutsTwo	Deep Cuts II	5	1
-Metadata/Items/Gems/SupportGemCorruptingCry	Corrupting Cry I	3	1
-Metadata/Items/Gems/SupportGemCorruptingCryTwo	Corrupting Cry II	5	1
-Metadata/Items/Gems/SupportGemCorruptingCryThree	Paquate's Pact	0	1
-Metadata/Items/Gems/SupportGemWindowOfOpportunity	Window of Opportunity I	1	1
-Metadata/Items/Gems/SupportGemWindowOfOpportunityTwo	Window of Opportunity II	5	1
-Metadata/Items/Gems/SupportGemFireMastery	Fire Mastery	5	1
-Metadata/Items/Gems/SupportGemColdMastery	Cold Mastery	5	1
-Metadata/Items/Gems/SupportGemLightningMastery	Lightning Mastery	5	1
-Metadata/Items/Gems/SupportGemChaosMastery	Chaos Mastery	5	1
-Metadata/Items/Gems/SupportGemPhysicalMastery	Physical Mastery	5	1
-Metadata/Items/Gems/SupportGemMinionMastery	Minion Mastery	5	1
-Metadata/Items/Gem/SkillGemShockchainArrow	Shockchain Arrow	11	0
-Metadata/Items/Gem/SkillGemVaultingImpact	Vaulting Impact	5	0
-Metadata/Items/Gem/SkillGemStormWave	Storm Wave	7	0
-Metadata/Items/Gem/SkillGemMantraOfDestruction	Mantra of Destruction	9	0
-Metadata/Items/Gem/SupportGemSwiftAffliction	Swift Affliction I	1	1
-Metadata/Items/Gem/SupportGemSwiftAfflictionTwo	Swift Affliction II	3	1
-Metadata/Items/Gem/SupportGemSwiftAfflictionThree	Swift Affliction III	5	1
-Metadata/Items/Gem/SupportGemIntenseAgony	Intense Agony	2	1
-Metadata/Items/Gems/SupportGemDrainAilments	Drain Ailments	3	1
-Metadata/Items/Gem/SupportGemChaoticFreeze	Chaotic Freeze	3	1
-Metadata/Items/Gems/SupportGemComboFinisher	Combo Finisher I	1	1
-Metadata/Items/Gems/SupportGemComboFinisherTwo	Combo Finisher II	3	1
-Metadata/Items/Gems/SupportGemAilithLineage	Ailith's Chimes	0	1
-Metadata/Items/Gems/SupportGemEncumbrance	Slow Potency	1	1
-Metadata/Items/Gems/SupportGemPrecision	Precision I	1	1
-Metadata/Items/Gems/SupportGemPrecisionTwo	Precision II	4	1
-Metadata/Items/Gems/SupportGemClarity	Clarity I	1	1
-Metadata/Items/Gems/SupportGemClarityTwo	Clarity II	4	1
-Metadata/Items/Gems/SupportGemVitality	Vitality I	1	1
-Metadata/Items/Gems/SupportGemVitalityTwo	Vitality II	4	1
-Metadata/Items/Gems/SupportGemHerbalism	Herbalism I	2	1
-Metadata/Items/Gems/SupportGemHerbalismTwo	Herbalism II	4	1
-Metadata/Items/Gems/SupportGemCannibalism	Cannibalism I	3	1
-Metadata/Items/Gems/SupportGemCannibalismTwo	Cannibalism II	4	1
-Metadata/Items/Gem/SupportGemRupture	Rupture	3	1
-Metadata/Items/Gem/SupportGemCullingStrike	Culling Strike I	4	1
-Metadata/Items/Gem/SupportGemCullingStrikeTwo	Culling Strike II	5	1
-Metadata/Items/Gem/SupportGemSpellCascade	Spell Cascade	1	1
-Metadata/Items/Gems/SupportGemSplinter	Armour Break I	2	1
-Metadata/Items/Gems/SupportGemSplinterTwo	Armour Break II	3	1
-Metadata/Items/Gems/SupportGemSplinterThree	Armour Break III	4	1
-Metadata/Items/Gems/SupportGemLongshot	Longshot I	2	1
-Metadata/Items/Gems/SupportGemLongshotTwo	Longshot II	3	1
-Metadata/Items/Gems/SupportGemDiscombobulate	Daze	0	1
-Metadata/Items/Gem/SupportGemCursedGround	Cursed Ground	3	1
-Metadata/Items/Gem/SupportGemDoedresUndoing	Doedre's Undoing	0	1
-Metadata/Items/Gem/SupportGemHayoxisFulmination	Hayoxi's Fulmination	0	1
-Metadata/Items/Gem/SupportGemZerphisLegacy	Zerphi's Infamy	0	1
-Metadata/Items/Gem/SupportGemHelbrymsHide	Helbrym's Hide	0	1
-Metadata/Items/Gems/SupportGemPrimalArmament	Elemental Armament I	1	1
-Metadata/Items/Gems/SupportGemPrimalArmamentTwo	Elemental Armament II	2	1
-Metadata/Items/Gems/SupportGemPrimalArmamentThree	Elemental Armament III	5	1
-Metadata/Items/Gems/SupportGemIngenuity	Cooldown Recovery I	3	1
-Metadata/Items/Gems/SupportGemIngenuityTwo	Cooldown Recovery II	4	1
-Metadata/Items/Gem/SkillGemAscendancyElementalExpression	Elemental Expression	0	0
-Metadata/Items/Gem/SkillGemIceShot	Ice Shot	9	0
-Metadata/Items/Gem/SkillGemWarBanner	War Banner	4	0
-Metadata/Items/Gem/SkillGemDefianceBanner	Defiance Banner	8	0
-Metadata/Items/Gem/SkillGemDreadBanner	Dread Banner	14	0
-Metadata/Items/Gem/SkillGemFreezingMark	Freezing Mark	7	0
-Metadata/Items/Gem/SkillGemVoltaicMark	Voltaic Mark	7	0
-Metadata/Items/Gem/SkillGemHandOfChayula	Hand of Chayula	9	0
-Metadata/Items/Gem/SkillGemTimeOfNeed	Time of Need	8	0
-Metadata/Items/Gem/SkillGemElementalInvocation	Elemental Invocation	8	0
-Metadata/Items/Gem/SkillGemAttrition	Attrition	4	0
-Metadata/Items/Gem/SkillGemElementalConflux	Elemental Conflux	14	0
-Metadata/Items/Gem/SkillGemEmergencyReload	Emergency Reload	11	0
-Metadata/Items/Gems/SupportGemFontofBlood	Font of Blood	2	1
-Metadata/Items/Gems/SupportGemFontofMana	Font of Mana	2	1
-Metadata/Items/Gems/SupportGemAftershock	Aftershock I	2	1
-Metadata/Items/Gems/SupportGemAftershockTwo	Aftershock II	4	1
-Metadata/Items/Gems/SupportGemSlamAftershocks	Tectonic Slams	2	1
-Metadata/Items/Gem/SkillGemClusterGrenade	Cluster Grenade	13	0
-Metadata/Items/Gem/SkillGemTornadoShot	Tornado Shot	11	0
-Metadata/Items/Gem/SkillGemChargeInfusion	Charge Regulation	14	0
-Metadata/Items/Gem/SupportGemHolyDescent	Holy Descent	5	1
-Metadata/Items/Gems/SupportGemBurningInscription	Burning Inscription	4	1
-Metadata/Items/Gem/SkillGemShardScavenger	Shard Scavenger	8	0
-Metadata/Items/Gem/SupportGemDoubleBarrel	Double Barrel I	1	1
-Metadata/Items/Gem/SupportGemDoubleBarrelTwo	Double Barrel II	2	1
-Metadata/Items/Gem/SupportGemDoubleBarrelThree	Double Barrel III	5	1
-Metadata/Items/Gem/SupportGemCombatReload	Ratha's Assault	0	1
-Metadata/Items/Gem/SupportGemAutoReload	Auto Reload	0	1
-Metadata/Items/Gem/SupportGemAmmoConservation	Ammo Conservation I	2	1
-Metadata/Items/Gem/SupportGemAmmoConservationTwo	Ammo Conservation II	4	1
-Metadata/Items/Gem/SupportGemAmmoConservationThree	Ammo Conservation III	5	1
-Metadata/Items/Gem/SupportGemAmmoConservationFour	Arjun's Medal	0	1
-Metadata/Items/Gem/SupportGemNimbleReload	Nimble Reload	4	1
-Metadata/Items/Gem/SupportGemFreshClip	Fresh Clip I	2	1
-Metadata/Items/Gem/SupportGemFreshClipTwo	Fresh Clip II	4	1
-Metadata/Items/Gem/SupportGemSacrificialLamb	Sacrificial Lamb I	1	1
-Metadata/Items/Gem/SupportGemSacrificialLambTwo	Sacrificial Lamb II	3	1
-Metadata/Items/Gem/SkillGemOverwhelmingPresence	Overwhelming Presence	8	0
-Metadata/Items/Gem/SkillGemAlchemistsBoon	Alchemist's Boon	14	0
-Metadata/Items/Gem/SkillGemReapersInvocation	Reaper's Invocation	14	0
-Metadata/Items/Gem/SkillGemSacrifice	Sacrifice	14	0
-Metadata/Items/Gem/SkillGemArchmage	Archmage	14	0
-Metadata/Items/Gem/SkillGemMagneticSalvo	Magnetic Salvo	13	0
-Metadata/Items/Gem/SkillGemFreezingSalvo	Freezing Salvo	3	0
-Metadata/Items/Gem/SkillGemBerserk	Berserk	14	0
-Metadata/Items/Gem/SkillGemHeraldOfPlague	Herald of Plague	8	0
-Metadata/Items/Gem/SkillGemHeraldOfBlood	Herald of Blood	4	0
-Metadata/Items/Gem/SkillGemWitheringPresence	Withering Presence	4	0
-Metadata/Items/Gem/SkillGemRavenousSwarm	Ravenous Swarm	4	0
-Metadata/Items/Gem/SkillGemMirageArcher	Mirage Archer	8	0
-Metadata/Items/Gem/SkillGemCombatFrenzy	Combat Frenzy	8	0
-Metadata/Items/Gems/SkillGemCastOnBlock	Cast on Block	0	0
-Metadata/Items/Gems/SkillGemCastCurseOnBlock	Curse on Block	0	0
-Metadata/Items/Gem/SkillGemGatheringStorm	Gathering Storm	13	0
-Metadata/Items/Gem/SupportGemBranchingFissures	Branching Fissures I	3	1
-Metadata/Items/Gem/SupportGemBranchingFissuresTwo	Branching Fissures II	5	1
-Metadata/Items/Gem/SupportGemUpheaval	Upheaval I	1	1
-Metadata/Items/Gem/SupportGemUpheavalTwo	Upheaval II	5	1
-Metadata/Items/Gem/SupportGemKaomsMadness	Kaom's Madness	0	1
-Metadata/Items/Gems/SupportGemDespoiler	Lasting Ground	0	1
-Metadata/Items/Gem/SupportGemRicochet	Ricochet I	2	1
-Metadata/Items/Gem/SupportGemRicochetTwo	Ricochet II	4	1
-Metadata/Items/Gem/SupportGemAncestralUrgency	Urgent Totems I	2	1
-Metadata/Items/Gem/SupportGemAncestralUrgencyTwo	Urgent Totems II	3	1
-Metadata/Items/Gem/SupportGemAncestralUrgencyThree	Urgent Totems III	4	1
-Metadata/Items/Gem/SupportGemLongFuse	Long Fuse I	4	1
-Metadata/Items/Gem/SupportGemLongFuseTwo	Long Fuse II	5	1
-Metadata/Items/Gem/SupportGemPayload	Payload	4	1
-Metadata/Items/Gem/SupportGemStripAway	Potent Exposure	2	1
-Metadata/Items/Gem/SupportGemIronwood	Reinforced Totems I	3	1
-Metadata/Items/Gem/SupportGemIronwoodTwo	Reinforced Totems II	5	1
-Metadata/Items/Gem/SupportGemConsideredCasting	Considered Casting	2	1
-Metadata/Items/Gem/SupportGemWildshards	Wildshards I	3	1
-Metadata/Items/Gem/SupportGemWildshardsTwo	Wildshards II	5	1
-Metadata/Items/Gem/SupportGemWildshardsThree	Sione's Temper	0	1
-Metadata/Items/Gem/SupportGemIcicle	Icicle	2	1
-Metadata/Items/Gem/SupportGemGlacier	Glacier	2	1
-Metadata/Items/Gem/SupportGemHeft	Heft	5	1
-Metadata/Items/Gems/SupportGemRisingTempest	Rising Tempest	2	1
-Metadata/Items/Gem/SupportGemExtraction	Extraction	3	1
-Metadata/Items/Gem/SupportGemAstralProjection	Astral Projection	3	1
-Metadata/Items/Gem/SupportGemPracticedCombo	Practiced Combo	3	1
-Metadata/Items/Gem/SupportGemCulmination	Culmination I	3	1
-Metadata/Items/Gem/SupportGemCulminationTwo	Culmination II	5	1
-Metadata/Items/Gem/SupportGemExpanse	Expanse	1	1
-Metadata/Items/Gem/SupportGemExcise	Excise	2	1
-Metadata/Items/Gem/SupportGemExecrate	Execrate	3	1
-Metadata/Items/Gem/SupportGemEnergyRetention	Energy Retention	3	1
-Metadata/Items/Gem/SupportGemFerocity	Ferocity	0	1
-Metadata/Items/Gem/SupportGemAblation	Sacrificial Offering	3	1
-Metadata/Items/Gem/SupportGemGuatelitzi	Guatelitzi's Ablation	0	1
-Metadata/Items/Gem/SupportGemDanseMacabre	Danse Macabre	2	1
-Metadata/Items/Gem/SupportGemCapacitor	Energy Capacitor	3	1
-Metadata/Items/Gem/SupportGemImpetus	Boundless Energy I	2	1
-Metadata/Items/Gem/SupportGemImpetusTwo	Boundless Energy II	4	1
-Metadata/Items/Gem/SupportGemDissipate	Harmonic Remnants I	2	1
-Metadata/Items/Gem/SupportGemDissipateTwo	Harmonic Remnants II	3	1
-Metadata/Items/Gem/SupportGemFluke	Fluke	3	1
-Metadata/Items/Gem/SupportGemFlukeTwo	Ixchel's Torment	0	1
-Metadata/Items/Gem/SupportGemZenith	Zenith I	1	1
-Metadata/Items/Gem/SupportGemZenithTwo	Zenith II	3	1
-Metadata/Items/Gem/SupportGemBidding	Bidding I	2	1
-Metadata/Items/Gem/SupportGemBiddingTwo	Bidding II	4	1
-Metadata/Items/Gem/SupportGemBiddingThree	Bidding III	5	1
-Metadata/Items/Gem/SupportGemCommandment	Commandment	0	1
-Metadata/Items/Gem/SupportGemAdhere	Adhesive Grenades I	2	1
-Metadata/Items/Gem/SupportGemAdhereTwo	Adhesive Grenades II	3	1
-Metadata/Items/Gem/SupportGemRetaliate	Retaliate I	2	1
-Metadata/Items/Gem/SupportGemRetaliateTwo	Retaliate II	4	1
-Metadata/Items/Gem/SupportGemSalvo	Salvo	3	1
-Metadata/Items/Gem/SupportGemCadence	Cadence	2	1
-Metadata/Items/Gem/SupportGemVolt	Volt	2	1
-Metadata/Items/Gem/SupportGemBoneShrapnel	Bone Shrapnel	2	1
-Metadata/Items/Gem/SupportGemAlignment	Alignment I	3	1
-Metadata/Items/Gem/SupportGemAlignmentTwo	Alignment II	4	1
-Metadata/Items/Gem/SupportGemAlignmentThree	Alignment III	5	1
-Metadata/Items/Gem/SupportGemDerange	Derange	4	1
-Metadata/Items/Gem/SupportGemChargedShots	Charged Shots I	3	1
-Metadata/Items/Gem/SupportGemChargedShotsTwo	Charged Shots II	5	1
-Metadata/Items/Gem/SupportGemProfanity	Profanity I	1	1
-Metadata/Items/Gem/SupportGemProfanityTwo	Profanity II	5	1
-Metadata/Items/Gem/SupportGemBurgeon	Burgeon I	1	1
-Metadata/Items/Gem/SupportGemBurgeonTwo	Burgeon II	4	1
-Metadata/Items/Gem/SupportGemSteadfast	Steadfast I	1	1
-Metadata/Items/Gem/SupportGemSteadfastTwo	Steadfast II	3	1
-Metadata/Items/Gem/SupportGemFlamepierce	Flamepierce	0	1
-Metadata/Items/Gem/SupportGemFreezefork	Freezefork	0	1
-Metadata/Items/Gem/SupportGemStormchain	Stormchain	0	1
-Metadata/Items/Gem/SupportGemVerglas	Verglas	3	1
-Metadata/Items/Gem/SupportGemEmbitter	Embitter	2	1
-Metadata/Items/Gem/SupportGemBattershout	Battershout	1	1
-Metadata/Items/Gem/SupportGemAbidingHex	Abiding Hex	2	1
-Metadata/Items/Gem/SupportGemRustedSpikes	Rusted Spikes	0	1
-Metadata/Items/Gem/SupportGemCrazedMinions	Crazed Minions	4	1
-Metadata/Items/Gem/SupportGemSpectralVolley	Spectral Volley	4	1
-Metadata/Items/Gem/SupportGemDeathmarch	Deathmarch	2	1
-Metadata/Items/Gem/SupportGemAcrimony	Acrimony	2	1
-Metadata/Items/Gem/SupportGemConcoct	Concoct I	2	1
-Metadata/Items/Gem/SupportGemConcoctTwo	Concoct II	4	1
-Metadata/Items/Gem/SupportGemAmbrosia	Ambrosia	2	1
-Metadata/Items/Gem/SupportGemAmbrosiaTwo	Ambrosia II	3	1
-Metadata/Items/Gem/SupportGemDomain	Persistent Ground I	2	1
-Metadata/Items/Gem/SupportGemDomainTwo	Persistent Ground II	3	1
-Metadata/Items/Gem/SupportGemDomainThree	Persistent Ground III	5	1
-Metadata/Items/Gem/SupportGemFigurehead	Selfless Remnants	2	1
-Metadata/Items/Gem/SupportGemInterlude	Remnant Potency I	2	1
-Metadata/Items/Gem/SupportGemInterludeTwo	Remnant Potency II	3	1
-Metadata/Items/Gem/SupportGemInterludeThree	Remnant Potency III	4	1
-Metadata/Items/Gem/SupportGemReverberate	Reverberate	0	1
-Metadata/Items/Gem/SupportGemClash	Clash	3	1
-Metadata/Items/Gem/SupportGemMalady	Malady	0	1
-Metadata/Items/Gem/SupportGemSyzygy	Syzygy	4	1
-Metadata/Items/Gem/SupportGemOverextend	Overextend	0	1
-Metadata/Items/Gem/SupportGemRetreat	Retreat I	1	1
-Metadata/Items/Gem/SupportGemRetreatTwo	Retreat II	3	1
-Metadata/Items/Gem/SupportGemRetreatThree	Retreat III	5	1
-Metadata/Items/Gem/SupportGemPursuit	Pursuit I	1	1
-Metadata/Items/Gem/SupportGemPursuitTwo	Pursuit II	3	1
-Metadata/Items/Gem/SupportGemPursuitThree	Pursuit III	5	1
-Metadata/Items/Gem/SupportGemReach	Overreach	2	1
-Metadata/Items/Gem/SupportGemCommiserate	Commiserate	2	1
-Metadata/Items/Gem/SupportGemBlindside	Blindside	1	1
-Metadata/Items/Gem/SupportGemHitAndRun	Hit and Run	4	1
-Metadata/Items/Gem/SupportGemCracklingBarrier	Crackling Barrier	2	1
-Metadata/Items/Gem/SupportGemDefy	Defy I	2	1
-Metadata/Items/Gem/SupportGemDefyTwo	Defy II	5	1
-Metadata/Items/Gem/SupportGemVolatility	Volatility	3	1
-Metadata/Items/Gem/SupportGemMuster	Muster	3	1
-Metadata/Items/Gem/SupportGemEnormity	Hulking Minions	4	1
-Metadata/Items/Gem/SupportGemCaltrops	Caltrops	3	1
-Metadata/Items/Gem/SupportGemHaemocrystals	Haemocrystals	3	1
-Metadata/Items/Gem/SupportGemSpar	Spar	0	1
-Metadata/Items/Gem/SupportGemDauntless	Dauntless	0	1
-Metadata/Items/Gem/SupportGemMagnetism	Magnetic Remnants	0	1
-Metadata/Items/Gem/SupportGemAncestralCall	Ancestral Call I	4	1
-Metadata/Items/Gem/SupportGemAncestralCallTwo	Ancestral Call II	5	1
-Metadata/Items/Gem/SupportGemQuillBurst	Quill Burst	3	1
-Metadata/Items/Gem/SupportGemAncestralAid	Ancestral Aid	0	1
-Metadata/Items/Gem/SupportGemShockingLeap	Shocking Leap	2	1
-Metadata/Items/Gem/SupportGemBarbs	Barbs I	3	1
-Metadata/Items/Gem/SupportGemBarbsTwo	Barbs II	5	1
-Metadata/Items/Gem/SupportGemBarbsThree	Barbs III	5	1
-Metadata/Items/Gem/SupportGemArmsLength	Arms Length	0	1
-Metadata/Items/Gem/SupportGemCharmBounty	Charm Bounty	0	1
-Metadata/Items/Gem/SupportGemThornskin	Thornskin I	2	1
-Metadata/Items/Gem/SupportGemThornskinTwo	Thornskin II	4	1
-Metadata/Items/Gem/SupportGemMysticism	Mysticism I	2	1
-Metadata/Items/Gem/SupportGemMysticismTwo	Mysticism II	4	1
-Metadata/Items/Gem/SupportGemDireStrike	Direstrike I	2	1
-Metadata/Items/Gem/SupportGemDireStrikeTwo	Direstrike II	4	1
-Metadata/Items/Gem/SupportGemUpwelling	Upwelling I	2	1
-Metadata/Items/Gem/SupportGemUpwellingTwo	Upwelling II	4	1
-Metadata/Items/Gem/SupportGemWarmBlooded	Warm Blooded	3	1
-Metadata/Items/Gem/SupportGemCoolHeaded	Cool Headed	3	1
-Metadata/Items/Gem/SupportGemStrongHearted	Strong Hearted	3	1
-Metadata/Items/Gem/SupportGemUntouchable	Untouchable	0	1
-Metadata/Items/Gem/SupportGemRefraction	Refraction I	2	1
-Metadata/Items/Gem/SupportGemRefractionTwo	Refraction II	3	1
-Metadata/Items/Gem/SupportGemRefractionThree	Refraction III	5	1
-Metadata/Items/Gem/SupportGemGreatwood	Cirel's Cultivation	0	1
-Metadata/Items/Gem/SupportGemSplinteringTotem	Splinter Totem I	3	1
-Metadata/Items/Gem/SupportGemSplinteringTotemTwo	Splinter Totem II	5	1
-Metadata/Items/Gem/SupportGemPunchThrough	Punch Through	3	1
-Metadata/Items/Gem/SupportGemRip	Rip	3	1
-Metadata/Items/Gem/SupportGemTear	Tear	3	1
-Metadata/Items/Gem/SupportGemBrink	Brink I	1	1
-Metadata/Items/Gem/SupportGemBrinkTwo	Brink II	3	1
-Metadata/Items/Gem/SupportGemTireless	Tireless	1	1
-Metadata/Items/Gem/SupportGemVolcanicEruption	Volcanic Eruption	2	1
-Metadata/Items/Gem/SupportGemRetort	Frenzied Riposte	2	1
-Metadata/Items/Gem/SupportGemTwofold	Heightened Charges	2	1
-Metadata/Items/Gem/SupportGemIncision	Incision	4	1
-Metadata/Items/Gem/SupportGemCatharsis	Catharsis	2	1
-Metadata/Items/Gem/SupportGemDelayedGratification	Delayed Gratification	2	1
-Metadata/Items/Gem/SupportGemLoyalty	Loyalty	2	1
-Metadata/Items/Gem/SupportGemRomirasRequital	Romira's Requital	0	1
-Metadata/Items/Gem/SupportGemRearm	Rearm I	3	1
-Metadata/Items/Gem/SupportGemRearmTwo	Rearm II	5	1
-Metadata/Items/Gem/SupportGemDelayedReaction	Delayed Reaction	4	1
-Metadata/Items/Gem/SupportGemGambleshot	Gambleshot	3	1
-Metadata/Items/Gem/SupportGemUnerringPower	Unerring Power	0	1
-Metadata/Items/Gem/SupportGemImpale	Impale	4	1
-Metadata/Items/Gem/SupportGemPerfection	Perfection	4	1
-Metadata/Items/Gem/SupportGemDeliberation	Deliberation	3	1
-Metadata/Items/Gem/SupportGemExpedite	Short Fuse I	2	1
-Metadata/Items/Gem/SupportGemExpediteTwo	Short Fuse II	4	1
-Metadata/Items/Gem/SupportGemUndermine	Undermine	0	1
-Metadata/Items/Gem/SupportGemSingleOut	Mark for Death	2	1
-Metadata/Items/Gem/SupportGemSingleOutTwo	Mark for Death II	4	1
-Metadata/Items/Gem/SupportGemAdmixture	Admixture	2	1
-Metadata/Items/Gem/SupportGemStoicism	Stoicism I	3	1
-Metadata/Items/Gem/SupportGemStoicismTwo	Stoicism II	5	1
-Metadata/Items/Gem/SupportGemGrudge	Relentless Rage	0	1
-Metadata/Items/Gem/SupportGemBrambleslam	Brambleslam	5	1
-Metadata/Items/Gem/SupportGemInhibitor	Inhibitor	2	1
-Metadata/Items/Gem/SupportGemStaticShocks	Static Shocks	3	1
-Metadata/Items/Gem/SupportGemHardyTotems	Hardy Totems I	2	1
-Metadata/Items/Gem/SupportGemHardyTotemsTwo	Hardy Totems II	4	1
-Metadata/Items/Gem/SupportGemHardyTotemsThree	Tawhoa's Tending	0	1
-Metadata/Items/Gem/SupportGemSuffuse	Encroaching Ground	2	1
-Metadata/Items/Gem/SkillGemUniqueBreachLightningBolt	Lightning Bolt	0	0
-Metadata/Items/Gem/SkillGemWhirlwindLance	Whirlwind Lance	11	0
-Metadata/Items/Gem/SkillGemPrimalStrikes	Primal Strikes	9	0
-Metadata/Items/Gem/SkillGemCullTheWeak	Cull The Weak	3	0
-Metadata/Items/Gem/SkillGemFangsOfFrost	Fangs of Frost	3	0
-Metadata/Items/Gem/SkillGemWindSerpentsFury	Wind Serpent's Fury	13	0
-Metadata/Items/Gem/SkillGemRake	Rake	3	0
-Metadata/Items/Gem/SkillGemBloodhoundsMark	Bloodhound's Mark	9	0
-Metadata/Items/Gem/SkillGemTameBeast	Tame Beast	7	0
-Metadata/Items/Gem/SkillGemSpearOfSolaris	Spear of Solaris	13	0
-Metadata/Items/Gem/SkillGemStormLance	Storm Lance	5	0
-Metadata/Items/Gem/SkillGemParry	Parry	0	0
-Metadata/Items/Gem/SkillGemElementalSundering	Elemental Sundering	11	0
-Metadata/Items/Gems/SkillGemSummonBeast	Companion: {0}	0	0
-Metadata/Items/Gems/SkillGemCastOnCharmUse	Cast on Charm Use	0	0
-Metadata/Items/Gem/SkillGemTrinity	Trinity	14	0
-Metadata/Items/Gems/SkillGemTrailOfCaltrops	Trail of Caltrops	8	0
-Metadata/Items/Gem/SkillGemAscendancyInfuseWeapon	Elemental Surge	0	0
-Metadata/Items/Gem/SkillGemChaoticInfusion	Chaotic Surge	0	0
-Metadata/Items/Gems/SkillGemLightningSpellOnHit	Thundergod's Wrath	0	0
-Metadata/Items/Gem/SkillGemConvalescence	Convalescence	4	0
-Metadata/Items/Gem/SkillGemGeminiSurge	Gemini Surge	0	0
-Metadata/Items/Gem/SkillGemWingBlast	Wing Blast	3	0
-Metadata/Items/Gem/SkillGemExplodingPoisonToad	Bursting Fen Toad	0	0
-Metadata/Items/Gem/SkillGemOilBarrage	Oil Barrage	9	0
-Metadata/Items/Gem/SkillGemIronWard	Iron Ward	4	0
-Metadata/Items/Gem/SkillGemWyvernFlameBreath	Flame Breath	13	0
-Metadata/Items/Gem/SkillGemEntangle	Entangle	1	0
-Metadata/Items/Gem/SkillGemIceFragments	Ice Fragments	0	0
-Metadata/Items/Gem/SkillGemWolfShred	Shred	0	0
-Metadata/Items/Gem/SkillGemBearFuryOfTheMountain	Fury of the Mountain	5	0
-Metadata/Items/Gem/SkillGemWolfCrossSlash	Cross Slash	7	0
-Metadata/Items/Gem/SkillGemIcestorm	Icestorm	0	0
-Metadata/Items/Gem/SkillGemPinnacleOfPower	Pinnacle of Power	0	0
-Metadata/Items/Gem/SkillGemCrossbowRequiem	Requiem	0	0
-Metadata/Items/Gem/SkillGemLunarAssault	Lunar Assault	1	0
-Metadata/Items/Gem/SkillGemHeartOfIce	Heart of Ice	0	0
-Metadata/Items/Gem/SkillGemWyvernDevour	Devour	5	0
-Metadata/Items/Gem/SkillGemThrashingVines	Thrashing Vines	9	0
-Metadata/Items/Gem/SkillGemWolfLunarBlessing	Lunar Blessing	13	0
-Metadata/Items/Gem/SkillGemWolfArcticHowl	Arctic Howl	5	0
-Metadata/Items/Gem/SupportGemLivingLightning	Living Lightning	2	1
-Metadata/Items/Gem/SupportGemLivingLightningTwo	Living Lightning II	4	1
-Metadata/Items/Gem/SupportGemFrozenSpite	Frozen Spite	2	1
-Metadata/Items/Gem/SupportGemShockingRift	Electromagnetism	3	1
-Metadata/Items/Gem/SupportGemPietysMercy	Dominus' Grasp	0	1
-Metadata/Items/Gem/SupportGemFlamePillar	Flame Pillar	0	1
-Metadata/Items/Gem/SupportGemStreamlinedRounds	Streamlined Rounds	3	1
-Metadata/Items/Gem/SupportGemPerfectedEndurance	Perfected Endurance	4	1
-Metadata/Items/Gem/SupportGemEnduringImpact	Enduring Impact I	1	1
-Metadata/Items/Gem/SupportGemEnduringImpactTwo	Enduring Impact II	4	1
-Metadata/Items/Gem/SupportGemCrater	Crater	2	1
-Metadata/Items/Gem/SupportGemVanguard	Vanguard I	1	1
-Metadata/Items/Gem/SupportGemVanguardTwo	Vanguard II	2	1
-Metadata/Items/Gem/SupportGemCrystallineShards	Crystalline Shards	1	1
-Metadata/Items/Gem/SupportGemSkitteringStone	Skittering Stone I	2	1
-Metadata/Items/Gem/SupportGemSkitteringStoneTwo	Skittering Stone II	4	1
-Metadata/Items/Gem/SupportGemDiallasDesire	Dialla's Desire	0	1
-Metadata/Items/Gem/SupportGemKalisasCrescendo	Kalisa's Crescendo	0	1
-Metadata/Items/Gem/SupportGemDurability	Durability	2	1
-Metadata/Items/Gem/SupportGemXophsPyre	Xoph's Pyre	0	1
-Metadata/Items/Gem/SupportGemEshsRadiance	Esh's Radiance	0	1
-Metadata/Items/Gem/SupportGemTulsStillness	Tul's Stillness	0	1
-Metadata/Items/Gem/SupportGemUulNetolsEmbrace	Uul-Netol's Embrace	0	1
-Metadata/Items/Gem/SupportGemRakiatasFlow	Rakiata's Flow	0	1
-Metadata/Items/Gem/SupportGemRigwaldsFerocity	Rigwald's Ferocity	0	1
-Metadata/Items/Gem/SupportGemUhtredsExodus	Uhtred's Exodus	0	1
-Metadata/Items/Gem/SupportGemUhtredsOmen	Uhtred's Omen	0	1
-Metadata/Items/Gem/SupportGemUhtredsAugury	Uhtred's Augury	0	1
-Metadata/Items/Gem/SupportGemDaressosPassion	Daresso's Passion	0	1
-Metadata/Items/Gem/SupportGemAtzirisAllure	Atziri's Allure	0	1
-Metadata/Items/Gem/SupportGemAtzirisCommunion	Atziri's Communion	0	1
-Metadata/Items/Gem/SupportGemAtzirisImpatience	Atziri's Impatience	0	1
-Metadata/Items/Gem/SupportGemTacatisIre	Tacati's Ire	0	1
-Metadata/Items/Gem/SupportGemZarokhsRefrain	Zarokh's Refrain	0	1
-Metadata/Items/Gem/SupportGemGarukhansResolve	Garukhan's Resolve	0	1
-Metadata/Items/Gem/SupportGemKurgalsLeash	Kurgal's Leash	0	1
-Metadata/Items/Gem/SupportGemKulemaksDominion	Kulemak's Dominion	0	1
-Metadata/Items/Gem/SupportGemAmanamusTithe	Amanamu's Tithe	0	1
-Metadata/Items/Gem/SupportGemVarashtasBlessing	Varashta's Blessing	0	1
-Metadata/Items/Gem/SupportGemArbitersIgnition	Arbiter's Ignition	0	1
-Metadata/Items/Gem/SupportGemArakaalisLust	Arakaali's Lust	0	1
-Metadata/Items/Gem/SupportGemTasaliosRhythm	Tasalio's Rhythm	0	1
-Metadata/Items/Gem/SupportGemXibaquasRending	Xibaqua's Rending	0	1
-Metadata/Items/Gem/SupportGemKhatalsRejuvenation	Khatal's Rejuvenation	0	1
-Metadata/Items/Gem/SupportGemMorganasTempest	Morgana's Tempest	0	1
-Metadata/Items/Gem/SkillGemForgeHammer	Forge Hammer	9	0
-Metadata/Items/Gem/SkillGemFulmination	Fulmination	0	0
-Metadata/Items/Gem/SkillGemMortarCannon	Mortar Cannon	11	0
-Metadata/Items/Gem/SkillGemAncestralCry	Ancestral Cry	13	0
-Metadata/Items/Gem/SkillGemPrimalBounty	Primal Bounty	0	0
-Metadata/Items/Gem/SkillGemFeastOfFlesh	Feast of Flesh	0	0
-Metadata/Items/Gem/SkillGemToxicDomain	Toxic Domain	13	0
-Metadata/Items/Gem/SkillGemSpellslinger	Spellslinger	0	0
-Metadata/Items/Gem/SkillGemIceTippedArrows	Ice-Tipped Arrows	5	0
-Metadata/Items/Gems/SkillGemCracklingPalm	Crackling Palm	0	0
-Metadata/Items/Gems/SkillGemFuturePast	Future-Past	0	0
-Metadata/Items/Gems/SkillGemRunicTempering	Runic Tempering	0	0
-Metadata/Items/Gems/SkillGemHisWinnowingFlame	His Winnowing Flame	0	0
-Metadata/Items/Gems/SkillGemHisFoulEmergence	His Foul Emergence	0	0
-Metadata/Items/Gem/SkillGemSiphonElements	Siphon Elements	8	0
-Metadata/Items/Gem/SkillGemFrostDarts	Frost Darts	3	0
-Metadata/Items/Gem/SkillGemTriggeredAbyssalApparition	Abyssal Apparition	0	0
-Metadata/Items/Gems/SupportGemCreepingChill	Creeping Chill	1	1
-Metadata/Items/Gems/SkillGemBriarpatch	Briarpatch	4	0
-Metadata/Items/Gems/SkillGemEternalRage	Eternal Rage	14	0
-Metadata/Items/Gems/SkillGemSavageFury	Savage Fury	4	0
-Metadata/Items/Gems/SkillGemWalkingCalamity	Walking Calamity	13	0
-Metadata/Items/Gems/SkillGemTheStarsAnswer	The Stars Answer	0	0
-Metadata/Items/Gems/SkillGemAscendancyApocalypse	Apocalypse	0	0
-Metadata/Items/Gems/SupportGemMarkOfSiphoning	Mark of Siphoning	1	1
-Metadata/Items/Gems/SupportGemMarkOfSiphoningTwo	Mark of Siphoning II	4	1
-Metadata/Items/Gems/SupportGemThrillOfTheKill	Thrill of the Kill	1	1
-Metadata/Items/Gems/SupportGemThrillOfTheKillTwo	Thrill of the Kill II	3	1
-Metadata/Items/Gems/SupportGemExposingCry	Exposing Cry	4	1
-Metadata/Items/Gems/SupportGemOpeningMove	Opening Move	1	1
-Metadata/Items/Gems/SupportGemExplosiveGrowth	Accelerated Growth	2	1
-Metadata/Items/Gems/SupportGemExplosiveGrowthTwo	Accelerated Growth II	5	1
-Metadata/Items/Gems/SupportGemFanTheFlames	Fan The Flames	2	1
-Metadata/Items/Gems/SupportGemFanTheFlamesTwo	Fan The Flames II	4	1
-Metadata/Items/Gems/SupportGemDeadlyCurrent	Coursing Current	1	1
-Metadata/Items/Gems/SkillGemMirrorOfRefraction	Mirror of Refraction	0	0
-Metadata/Items/Gem/SkillGemBarkskin	Barkskin	8	0
-Metadata/Items/Gem/SkillGemFeralInvocation	Feral Invocation	14	0
-Metadata/Items/Gem/SupportGemPoisonSpores	Poison Spores	3	1
-Metadata/Items/Gem/SupportGemDeadlyResolve	Deadly Resolve	3	1
-Metadata/Items/Gem/SupportGemAdvancingStorm	Advancing Storm	4	1
-Metadata/Items/Gems/SupportGemEchoingCry	Echoing Cry	4	1
-Metadata/Items/Gems/SupportGemGorge	Gorge	2	1
-Metadata/Items/Gems/SupportGemEmpoweredSparks	Empowered Sparks I	2	1
-Metadata/Items/Gems/SupportGemControlledHazard	Controlled Hazard	4	1
-Metadata/Items/Gems/SupportGemBrittleArmour	Brittle Armour	3	1
-Metadata/Items/Gems/SupportGemRendingApex	Rending Apex	3	1
-Metadata/Items/Gems/SupportGemPracticalMagic	Practical Magic I	3	1
-Metadata/Items/Gems/SupportGemPracticalMagicTwo	Practical Magic II	5	1
-Metadata/Items/Gems/SupportGemBlazingCritical	Blazing Critical	4	1
-Metadata/Items/Gems/SupportGemConcussiveSpells	Concussive Spells	4	1
-Metadata/Items/Gems/SupportGemEternalMark	Eternal Mark	3	1
-Metadata/Items/Gems/SupportGemCatalysingElements	Catalysing Elements	5	1
-Metadata/Items/Gems/SupportGemNovaProjectilesTwo	Nova Projectiles II	4	1
-Metadata/Items/Gems/SupportGemChargedMark	Charged Mark	5	1
-Metadata/Items/Gems/SupportGemMinionMeleeSplash	Minion Splash I	2	1
-Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo	Minion Splash II	5	1
-Metadata/Items/Gems/SkillGemArchonOfChayula	Archon of Chayula	0	0
-Metadata/Items/Gems/SkillGemAncientGifts	Wildwood's Gifts	0	0
-Metadata/Items/Gems/SkillGemStarbornOnslaught	Starborn Onslaught	0	0
-Metadata/Items/Gems/SkillGemAzmerianSwarm	Azmerian Swarms	0	0
-Metadata/Items/Gems/SkillGemHarbingerOfMadness	Harbinger of Madness	0	0
-Metadata/Items/Gems/SkillGemGlacialClash	Soaring Midnight	0	0
-Metadata/Items/Gems/SkillGemSpiritVessel	Spirit Vessel	0	0
-Metadata/Items/Gem/SupportGemHerDeclaration	Her Declaration	0	1
-Metadata/Items/Gem/SupportGemPrototypeSeventeen	Prototype Seventeen	0	1
-Metadata/Items/Gem/SupportGemSeraphsHeart	Seraph's Heart	0	1
-Metadata/Items/Gem/SupportGemUhtredsRite	Uhtred's Rite	0	1
-Metadata/Items/Gem/SupportGemTrickstersShard	Trickster's Shard	0	1
-Metadata/Items/Gem/SupportGemArbitersReach	Arbiter's Reach	0	1
-Metadata/Items/Gem/SupportGemTangmazusThurible	Tangmazu's Thurible	0	1
-Metadata/Items/Gems/SkillGemMidnightStar	Midnight Zenith	0	0
-Metadata/Items/Gem/SupportGemEshsProwess	Esh's Prowess	0	1
-Metadata/Items/Gem/SupportGemBreachlordsRift	Breachlord's Rift	0	1
-Metadata/Items/Gem/SupportGemBreachlordsAmalgam	Breachlord's Amalgam	0	1
-Metadata/Items/Gem/SupportGemVruunsAftermath	Vruun's Aftermath	0	1
-Metadata/Items/Gem/SupportGemVruunsInevitability	Vruun's Inevitability	0	1
-Metadata/Items/Gem/SupportGemUhtredsConstellation	Uhtred's Constellation	0	1
-Metadata/Items/Gem/SupportGemMedvedsFelling	Medved's Felling	0	1
-Metadata/Items/Gem/SupportGemVoranasSiege	Vorana's Siege	0	1
-Metadata/Items/Gem/SupportGemStyrnsMountain	Styrn's Mountain	0	1
-Metadata/Items/Gem/SupportGemStyrnsFerocity	Styrn's Ferocity	0	1
-Metadata/Items/Gem/SupportGemCathasBrilliance	Catha's Brilliance	0	1
-Metadata/Items/Gem/SupportGemMorrigansInsight	Morrigan's Insight	0	1
-Metadata/Items/Gem/SupportGemTulsAvalanche	Tul's Avalanche	0	1
-Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier	Virtuous Barrier	0	0
-Metadata/Items/Gems/SupportGemConcussiveRunes	Concussive Runes	0	1
-Metadata/Items/Gems/SkillGemLeylines	Leylines	0	0
-Metadata/Items/Gems/SkillGemFrostflameNova	Frostflame Nova	0	0
-Metadata/Items/Gems/SkillGemHollowShell	Hollow Shell	0	0
-Metadata/Items/Gems/SkillGemMoltenShower	Molten Shower	0	0
-Metadata/Items/Gems/SupportGemRunicInfusion	Runic Infusion	0	1
-Metadata/Items/Gems/SupportGemRuneforgedBlades	Runeforged Blades	0	1
-Metadata/Items/Gems/SkillGemPoweredByVerisium	Powered by Verisium	0	0
-Metadata/Items/Gems/SkillGemRefutation	Refutation	0	0
-Metadata/Items/Gems/SkillGemRepulsion	Repulsion	0	0
-Metadata/Items/Gems/SkillGemTriskelionCascade	Triskelion Cascade	0	0
-Metadata/Items/Gems/SkillGemGelidPalm	Gelid Palm	0	0
-Metadata/Items/Gems/SkillGemSkyfall	Skyfall	0	0
-Metadata/Items/Gems/SkillGemDetonateLiving	Detonate Living	0	0
-Metadata/Items/Gems/SkillGemAnimusExchange	Animus Exchange	0	0
-Metadata/Items/Gems/SkillGemBitterDead	Bitter Dead	0	0
-Metadata/Items/Gems/SkillGemEternalMarch	Eternal March	0	0
-Metadata/Items/Gems/SkillGemGrimPillars	Grim Pillars	0	0
-Metadata/Items/Gems/SkillGemVerisiumManifestation	Verisium Manifestations	0	0
-Metadata/Items/Gems/SkillGemRemnantsOfKalguur	Remnants of Kalguur	0	0
-Metadata/Items/Gems/SkillGemWardboundMinions	Wardbound Minions	0	0
-Metadata/Items/Gems/SupportGemRunicExtraction	Runic Extraction	0	1
-Metadata/Items/Gems/SkillGemFragmentsOfThePast	Fragments Of The Past	0	0
-Metadata/Items/Gems/SkillGemConductiveRunes	Conductive Runes	0	0
-Metadata/Items/Gems/SkillGemUniqueAtziriHerald	Herald of the Royal Queen	0	0
-Metadata/Items/Gems/SkillGemAnimusSplinters	Animus Splinters	0	0
-Metadata/Items/Gems/SupportGemScouringFlame	Scouring Flame	0	1
-Metadata/Items/Gems/SkillGemRunicReprieve	Runic Reprieve	0	0
-Metadata/Items/Gems/SupportGemFistOfKalguur	Fist Of Kalguur	0	1
-Metadata/Items/Gems/SkillGemVoltaicBarrier	Voltaic Barrier	0	0
-Metadata/Items/Gems/SupportGemHealingRunes	Healing Runes	0	1
-Metadata/Items/Gems/SupportOlrothsConviction	Olroth's Conviction	0	1
-Metadata/Items/Gems/SkillGemExplosiveTransmutation	Explosive Transmutation	0	0
-Metadata/Items/Gems/SkillGemRainOfBlades	Rain of Blades	0	0
-Metadata/Items/Gems/SupportGemOlrothsHubris	Olroth's Hubris	0	1
-Metadata/Items/Gems/SkillGemSmashToSmithereens	Smash to Smithereens	0	0
+# gameId	nom en jeu	tier	support	tags  (source : Path of Building PoE2, src/Data/Gems.lua)
+Metadata/Items/Gems/SkillGemIceNova	Ice Nova	1	0	intelligence,grants_active_skill,spell,area,cold,duration,nova,repeatable
+Metadata/Items/Gems/SkillGemLeapSlam	Leap Slam	7	0	strength,grants_active_skill,attack,area,melee,slam,travel,payoff
+Metadata/Items/Gems/SkillGemMoltenCrash	Molten Crash	0	0	grants_active_skill,attack,shapeshift,bear,area,melee,slam,travel
+Metadata/Items/Gems/SkillGemShieldCharge	Shield Charge	3	0	strength,grants_active_skill,attack,area,melee,physical,channelling,travel
+Metadata/Items/Gems/SkillGemDetonateDead	Detonate Dead	7	0	intelligence,grants_active_skill,spell,area,physical,fire,detonator,repeatable
+Metadata/Items/Gems/SkillGemVolatileDead	Volatile Dead	0	0	intelligence,grants_active_skill,spell,area,fire,repeatable
+Metadata/Items/Gems/SupportGemFireInfusion	Fire Attunement	1	1	
+Metadata/Items/Gems/SupportGemMartialTempo	Rapid Attacks I	1	1	
+Metadata/Items/Gems/SupportGemMartialTempoTwo	Rapid Attacks II	4	1	
+Metadata/Items/Gems/SupportGemMartialTempoThree	Rapid Attacks III	5	1	
+Metadata/Items/Gems/SupportGemScattershot	Multishot I	1	1	
+Metadata/Items/Gems/SupportGemScattershotTwo	Multishot II	2	1	
+Metadata/Items/Gems/SupportGemNovaProjectiles	Nova Projectiles I	2	1	
+Metadata/Items/Gems/SupportGemAcceleration	Projectile Acceleration I	1	1	
+Metadata/Items/Gems/SupportGemAccelerationTwo	Projectile Acceleration II	4	1	
+Metadata/Items/Gems/SupportGemAccelerationThree	Projectile Acceleration III	5	1	
+Metadata/Items/Gems/SupportGemColdInfusion	Cold Attunement	1	1	
+Metadata/Items/Gems/SupportGemBullseye	Heightened Accuracy I	1	1	
+Metadata/Items/Gems/SupportGemBullseyeTwo	Heightened Accuracy II	3	1	
+Metadata/Items/Gems/SupportGemMagnifiedEffect	Magnified Area I	1	1	
+Metadata/Items/Gems/SupportGemMagnifiedEffectTwo	Magnified Area II	3	1	
+Metadata/Items/Gems/SupportGemLightningInfusion	Lightning Attunement	1	1	
+Metadata/Items/Gems/SkillGemRaiseZombie	Raise Zombie	5	0	intelligence,grants_active_skill,minion,physical,duration
+Metadata/Items/Gems/SupportGemInspiration	Efficiency I	1	1	
+Metadata/Items/Gems/SupportGemInspirationTwo	Efficiency II	4	1	
+Metadata/Items/Gems/SupportGemSupercritical	Supercritical	3	1	
+Metadata/Items/Gems/SupportGemBludgeon	Knockback	3	1	
+Metadata/Items/Gems/SupportGemLifeThief	Life Leech I	2	1	
+Metadata/Items/Gems/SupportGemLifeThiefTwo	Life Leech II	3	1	
+Metadata/Items/Gems/SupportGemLifeThiefThree	Life Leech III	5	1	
+Metadata/Items/Gems/SupportGemSoulThief	Mana Leech	2	1	
+Metadata/Items/Gems/SupportGemOisinsOath	Oisin's Oath	0	1	
+Metadata/Items/Gems/SupportGemChaosInfusion	Chaos Attunement	3	1	
+Metadata/Items/Gems/SkillGemFlickerStrike	Flicker Strike	13	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gems/SkillGemSpark	Spark	1	0	intelligence,grants_active_skill,spell,projectile,lightning,duration,repeatable
+Metadata/Items/Gems/SupportGemPierce	Pierce I	1	1	
+Metadata/Items/Gems/SupportGemPierceTwo	Pierce II	3	1	
+Metadata/Items/Gems/SupportGemPierceThree	Pierce III	5	1	
+Metadata/Items/Gems/SkillGemSummonSpectre	Spectre: {0}	0	0	intelligence,grants_active_skill,minion,persistent
+Metadata/Items/Gems/SkillGemFrostWall	Frost Wall	9	0	intelligence,grants_active_skill,spell,area,cold,duration
+Metadata/Items/Gems/SkillGemEnervatingNova	Enervating Nova	0	0	intelligence,grants_active_skill,spell,area,lightning,duration,nova,repeatable
+Metadata/Items/Gems/SupportGemHeavySwing	Heavy Swing	4	1	
+Metadata/Items/Gems/SupportGemArcaneTempo	Rapid Casting I	1	1	
+Metadata/Items/Gems/SupportGemArcaneTempoTwo	Rapid Casting II	4	1	
+Metadata/Items/Gems/SupportGemArcaneTempoThree	Rapid Casting III	5	1	
+Metadata/Items/Gems/SkillGemTemporalChains	Temporal Chains	7	0	intelligence,grants_active_skill,spell,area,duration,curse,repeatable
+Metadata/Items/Gems/SkillGemEnfeeble	Enfeeble	3	0	intelligence,grants_active_skill,spell,area,duration,curse,repeatable
+Metadata/Items/Gems/SkillGemSnipersMark	Sniper's Mark	7	0	dexterity,grants_active_skill,mark,duration
+Metadata/Items/Gems/SkillGemDespair	Despair	9	0	intelligence,grants_active_skill,spell,area,chaos,duration,curse,repeatable
+Metadata/Items/Gems/SkillGemLightningWarp	Lightning Warp	9	0	intelligence,grants_active_skill,spell,area,lightning,duration,remnant,repeatable
+Metadata/Items/Gems/SkillGemVileDisruption	His Vile Intrusion	0	0	intelligence,grants_active_skill,spell,area,physical,duration,repeatable
+Metadata/Items/Gems/SkillGemArmourBreaker	Armour Breaker	3	0	strength,grants_active_skill,attack,area,melee,strike,physical
+Metadata/Items/Gems/SkillGemRainOfArrows	Rain of Arrows	9	0	dexterity,grants_active_skill,attack,area,projectile,sustained
+Metadata/Items/Gems/SupportGemConcentratedEffect	Concentrated Area	1	1	
+Metadata/Items/Gems/SupportGemBloodlust	Bloodlust	0	1	
+Metadata/Items/Gems/SkillGemFirestorm	Firestorm	11	0	intelligence,grants_active_skill,spell,area,sustained,fire,duration,repeatable,storm
+Metadata/Items/Gems/SkillGemFallingThunder	Falling Thunder	1	0	dexterity,intelligence,grants_active_skill,attack,area,melee,slam,projectile,lightning
+Metadata/Items/Gems/SkillGemPowerSiphon	Power Siphon	0	0	intelligence,grants_active_skill,spell,physical
+Metadata/Items/Gems/SkillGemLightningArrow	Lightning Arrow	1	0	dexterity,grants_active_skill,attack,area,projectile,lightning,chaining,repeatable
+Metadata/Items/Gems/SkillGemDiscipline	Discipline	0	0	strength,intelligence,grants_active_skill,buff,persistent,aura
+Metadata/Items/Gems/SkillGemShockwaveTotem	Shockwave Totem	3	0	strength,grants_active_skill,attack,totem,area,melee,slam,duration,nova
+Metadata/Items/Gems/SupportGemBlind	Blind I	2	1	
+Metadata/Items/Gems/SupportGemBlindTwo	Blind II	5	1	
+Metadata/Items/Gems/SkillGemValakosCharge	Valako's Charge	0	0	grants_active_skill,spell,area,trigger,lightning,chaining
+Metadata/Items/Gems/SkillGemArc	Arc	5	0	intelligence,grants_active_skill,spell,projectile,lightning,chaining,repeatable
+Metadata/Items/Gems/SkillGemArcticArmour	Arctic Armour	4	0	buff,intelligence,grants_active_skill,spell,persistent,sustained,cold,stages
+Metadata/Items/Gems/SupportGemFirePenetration	Fire Penetration I	2	1	
+Metadata/Items/Gems/SupportGemFirePenetrationTwo	Fire Penetration II	5	1	
+Metadata/Items/Gems/SupportGemColdPenetration	Cold Penetration	2	1	
+Metadata/Items/Gems/SupportGemLightningPenetration	Lightning Penetration	2	1	
+Metadata/Items/Gems/SupportGemChain	Chain I	1	1	
+Metadata/Items/Gems/SupportGemChainTwo	Chain II	2	1	
+Metadata/Items/Gems/SupportGemChainThree	Chain III	5	1	
+Metadata/Items/Gems/SupportGemFork	Fork	3	1	
+Metadata/Items/Gem/SkillGemElementalWeakness	Elemental Weakness	7	0	intelligence,grants_active_skill,spell,area,lightning,cold,fire,duration,curse,repeatable
+Metadata/Items/Gems/SkillGemIncinerate	Incinerate	9	0	intelligence,grants_active_skill,spell,area,sustained,fire,duration,channelling
+Metadata/Items/Gems/SupportGemSpellEcho	Spell Echo	2	1	
+Metadata/Items/Gems/SupportGemElementalArmy	Elemental Army	1	1	
+Metadata/Items/Gems/SupportGemDeceleration	Projectile Deceleration I	1	1	
+Metadata/Items/Gems/SupportGemDecelerationTwo	Projectile Deceleration II	3	1	
+Metadata/Items/Gems/SupportGemVilentasPropulsion	Vilenta's Propulsion	0	1	
+Metadata/Items/Gems/SkillGemPurityOfFire	Purity of Fire	0	0	strength,intelligence,grants_active_skill,buff,persistent,aura,fire
+Metadata/Items/Gems/SkillGemPurityOfIce	Purity of Ice	0	0	strength,intelligence,grants_active_skill,buff,persistent,aura,cold
+Metadata/Items/Gems/SkillGemPurityOfLightning	Purity of Lightning	0	0	strength,intelligence,grants_active_skill,buff,persistent,aura,lightning
+Metadata/Items/Gems/SkillGemImpurity	Impurity	0	0	strength,intelligence,grants_active_skill,buff,persistent,aura,chaos
+Metadata/Items/Gems/SkillGemFlameblast	Flameblast	13	0	intelligence,grants_active_skill,spell,area,fire,channelling,nova,stages
+Metadata/Items/Gems/SkillGemBarrage	Barrage	5	0	dexterity,grants_active_skill,spell,buff,duration
+Metadata/Items/Gems/SkillGemBallLightning	Ball Lightning	11	0	intelligence,grants_active_skill,spell,area,projectile,sustained,lightning,duration,chaining,repeatable
+Metadata/Items/Gems/SkillGemBoneOffering	Bone Offering	11	0	intelligence,grants_active_skill,minion,buff,area,physical,duration
+Metadata/Items/Gems/SkillGemHeraldOfAsh	Herald of Ash	4	0	strength,grants_active_skill,buff,persistent,area,fire,duration,herald
+Metadata/Items/Gems/SkillGemHeraldOfIce	Herald of Ice	4	0	buff,dexterity,intelligence,grants_active_skill,attack,persistent,area,cold,herald,payoff
+Metadata/Items/Gems/SkillGemHeraldOfThunder	Herald of Thunder	4	0	buff,dexterity,grants_active_skill,attack,persistent,area,lightning,herald,payoff
+Metadata/Items/Gems/SkillGemBlasphemy	Blasphemy	8	0	intelligence,grants_active_skill,buff,persistent,area,aura,meta
+Metadata/Items/Gems/SkillGemInfernalCry	Infernal Cry	3	0	strength,grants_active_skill,warcry,area,trigger,fire,duration,nova
+Metadata/Items/Gems/SupportGemIceBite	Ice Bite I	1	1	
+Metadata/Items/Gems/SupportGemIceBiteTwo	Ice Bite II	3	1	
+Metadata/Items/Gems/SupportGemBhatairsVengeance	Bhatair's Vengeance	0	1	
+Metadata/Items/Gems/SupportGemGlaciation	Freeze	2	1	
+Metadata/Items/Gems/SupportGemConduction	Shock	1	1	
+Metadata/Items/Gems/SkillGemShatteringSpite	Shattering Spite	0	0	grants_active_skill,attack,area,physical,lightning,fire
+Metadata/Items/Gems/SkillGemRighteousDescent	Righteous Descent	0	0	grants_active_skill,attack,area,melee,slam,physical,lightning,travel
+Metadata/Items/Gems/SkillGemRollingMagma	Rolling Magma	3	0	strength,intelligence,grants_active_skill,attack,shapeshift,wyvern,area,projectile,fire,detonator
+Metadata/Items/Gems/SkillGemFrostBomb	Frost Bomb	1	0	intelligence,grants_active_skill,spell,area,cold,duration,orb,remnant
+Metadata/Items/Gems/SkillGemOrbOfStorms	Orb of Storms	3	0	intelligence,grants_active_skill,spell,area,sustained,lightning,duration,chaining,orb,remnant,repeatable
+Metadata/Items/Gems/SkillGemEarthquake	Earthquake	1	0	strength,grants_active_skill,attack,area,melee,slam,duration
+Metadata/Items/Gems/SkillGemContagion	Contagion	1	0	intelligence,grants_active_skill,spell,area,chaos,duration,repeatable
+Metadata/Items/Gems/SkillGemWither	Wither	0	0	intelligence,grants_active_skill,spell,area,chaos,duration,channelling
+Metadata/Items/Gems/SkillGemEssenceDrain	Essence Drain	3	0	intelligence,grants_active_skill,spell,projectile,chaos,duration,repeatable
+Metadata/Items/Gems/SupportGemControlledDestruction	Controlled Destruction	1	1	
+Metadata/Items/Gems/SkillGemSunder	Sunder	9	0	strength,grants_active_skill,attack,area,melee,slam,duration,payoff
+Metadata/Items/Gems/SkillGemFrostbolt	Frostbolt	5	0	intelligence,grants_active_skill,spell,area,projectile,cold,repeatable
+Metadata/Items/Gems/SupportGemElementalFocus	Elemental Focus	3	1	
+Metadata/Items/Gems/SkillGemSkeletalWarrior	Skeletal Sniper	0	0	intelligence,grants_active_skill,minion,persistent,physical
+Metadata/Items/Gems/SkillGemSkeletalReaver	Skeletal Reaver	9	0	intelligence,grants_active_skill,minion,persistent,physical
+Metadata/Items/Gems/SkillGemSkeletalBrute	Skeletal Brute	13	0	intelligence,grants_active_skill,minion,warcry,persistent,physical,payoff
+Metadata/Items/Gems/SkillGemSkeletalSniper	Skeletal Sniper	1	0	intelligence,grants_active_skill,minion,persistent,physical,fire,chaos
+Metadata/Items/Gems/SkillGemSkeletalFrostMage	Skeletal Frost Mage	5	0	intelligence,grants_active_skill,minion,persistent,cold
+Metadata/Items/Gems/SkillGemSkeletalStormMage	Skeletal Storm Mage	11	0	intelligence,grants_active_skill,minion,persistent,lightning
+Metadata/Items/Gems/SkillGemSkeletalArsonist	Skeletal Arsonist	3	0	intelligence,grants_active_skill,minion,persistent,fire,detonator
+Metadata/Items/Gems/SkillGemSkeletalCleric	Skeletal Cleric	13	0	intelligence,grants_active_skill,minion,persistent
+Metadata/Items/Gems/SkillGemAzmerianWolf	Azmerian Wolf	0	0	grants_active_skill,minion,companion,persistent,physical
+Metadata/Items/Gems/SkillGemMistRaven	Mist Raven	0	0	grants_active_skill,minion,companion,persistent,physical,chaos
+Metadata/Items/Gems/SkillGemSpiralingConspiracy	Spiraling Conspiracy	0	0	intelligence,grants_active_skill,minion,persistent,area,physical,chaos,duration
+Metadata/Items/Gems/SupportGemWildfire	Wildfire	2	1	
+Metadata/Items/Gems/SupportGemLacerate	Bleed I	1	1	
+Metadata/Items/Gems/SupportGemLacerateTwo	Bleed II	3	1	
+Metadata/Items/Gems/SupportGemLacerateThree	Bleed III	5	1	
+Metadata/Items/Gems/SupportGemLacerateFour	Bleed IV	5	1	
+Metadata/Items/Gems/SupportGemEnvenom	Poison I	1	1	
+Metadata/Items/Gems/SupportGemEnvenomTwo	Poison II	3	1	
+Metadata/Items/Gems/SupportGemEnvenomThree	Poison III	5	1	
+Metadata/Items/Gems/SupportGemMaim	Maim	2	1	
+Metadata/Items/Gems/SupportGemImmolate	Immolate	3	1	
+Metadata/Items/Gems/SupportGemLastingShock	Lasting Shock	2	1	
+Metadata/Items/Gems/SupportGemBrutality	Brutality I	1	1	
+Metadata/Items/Gems/SupportGemBrutalityTwo	Brutality II	2	1	
+Metadata/Items/Gems/SupportGemBrutalityThree	Brutality III	5	1	
+Metadata/Items/Gems/SupportGemMomentum	Momentum	2	1	
+Metadata/Items/Gems/SupportGemArcaneSurge	Arcane Surge	1	1	
+Metadata/Items/Gems/SkillGemVulnerability	Vulnerability	7	0	intelligence,grants_active_skill,spell,area,physical,duration,curse,repeatable
+Metadata/Items/Gems/SupportGemWitheringTouch	Withering Touch	1	1	
+Metadata/Items/Gems/SkillGemSoulrend	Soulrend	0	0	intelligence,grants_active_skill,spell,projectile,chaos,duration,repeatable
+Metadata/Items/Gems/SupportGemExpand	Expand	5	1	
+Metadata/Items/Gems/SupportGemUnleash	Unleash	1	1	
+Metadata/Items/Gems/SupportGemZarokhsRevolt	Zarokh's Revolt	0	1	
+Metadata/Items/Gems/SupportGemCloseCombat	Close Combat I	3	1	
+Metadata/Items/Gems/SupportGemCloseCombatTwo	Close Combat II	5	1	
+Metadata/Items/Gems/SupportGemRage	Rage I	1	1	
+Metadata/Items/Gems/SupportGemRageTwo	Rage II	4	1	
+Metadata/Items/Gems/SupportGemRageThree	Rage III	5	1	
+Metadata/Items/Gems/SkillGemPlagueBearer	Plague Bearer	4	0	dexterity,grants_active_skill,buff,persistent,area,physical,chaos,nova
+Metadata/Items/Gems/SupportGemFeedingFrenzy	Feeding Frenzy I	3	1	
+Metadata/Items/Gems/SupportGemFeedingFrenzyTwo	Feeding Frenzy II	4	1	
+Metadata/Items/Gems/SupportGemMeatShield	Meat Shield I	1	1	
+Metadata/Items/Gems/SupportGemMeatShieldTwo	Meat Shield II	3	1	
+Metadata/Items/Gems/SupportGemBrutusBrain	Brutus' Brain	0	1	
+Metadata/Items/Gems/SupportGemInfernalLegion	Infernal Legion I	2	1	
+Metadata/Items/Gems/SupportGemInfernalLegionTwo	Infernal Legion II	5	1	
+Metadata/Items/Gems/SupportGemInfernalLegionThree	Infernal Legion III	0	1	
+Metadata/Items/Gems/SkillGemArtilleryBallista	Siege Ballista	9	0	strength,dexterity,grants_active_skill,attack,totem,area,projectile,sustained,duration
+Metadata/Items/Gems/SupportGemSecondWind	Second Wind I	2	1	
+Metadata/Items/Gems/SupportGemSecondWindTwo	Second Wind II	4	1	
+Metadata/Items/Gems/SupportGemSecondWindThree	Second Wind III	5	1	
+Metadata/Items/Gems/SkillGemSeismicCry	Seismic Cry	11	0	strength,grants_active_skill,warcry,area,physical,nova
+Metadata/Items/Gems/SkillGemEarthshatter	Earthshatter	7	0	strength,grants_active_skill,attack,area,melee,slam,duration
+Metadata/Items/Gems/SkillGemSigilOfPower	Sigil of Power	0	0	intelligence,grants_active_skill,spell,area,duration,stages
+Metadata/Items/Gems/SkillGemSigilOfLife	Rite of Restoration	0	0	grants_active_skill,spell,area,duration,stages
+Metadata/Items/Gems/SkillGemFlameWall	Flame Wall	1	0	intelligence,grants_active_skill,spell,area,fire,duration,repeatable
+Metadata/Items/Gems/SupportGemImpendingDoom	Impending Doom	1	1	
+Metadata/Items/Gems/SkillGemHexblast	Hexblast	11	0	intelligence,grants_active_skill,spell,area,chaos,payoff,repeatable
+Metadata/Items/Gems/SkillGemExsanguinate	Exsanguinate	0	0	intelligence,grants_active_skill,spell,physical,duration,chaining,repeatable
+Metadata/Items/Gems/SkillGemReap	Reap	0	0	intelligence,grants_active_skill,spell,area,physical,duration
+Metadata/Items/Gems/SupportGemLifetap	Lifetap	2	1	
+Metadata/Items/Gems/SupportGemAtaluiBloodletting	Atalui's Bloodletting	0	1	
+Metadata/Items/Gems/SupportGemBehead	Behead I	2	1	
+Metadata/Items/Gems/SupportGemBeheadTwo	Behead II	3	1	
+Metadata/Items/Gems/SupportGemEinharsBeastrite	Einhar's Beastrite	0	1	
+Metadata/Items/Gems/SupportGemExecute	Execute I	1	1	
+Metadata/Items/Gems/SupportGemExecuteTwo	Execute II	4	1	
+Metadata/Items/Gems/SupportGemExecuteThree	Execute III	5	1	
+Metadata/Items/Gems/SkillGemBoneshatter	Boneshatter	1	0	strength,grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gems/SkillGemEyeOfWinter	Eye of Winter	13	0	intelligence,grants_active_skill,spell,projectile,cold
+Metadata/Items/Gems/SkillGemTornado	Tornado	11	0	strength,intelligence,grants_active_skill,spell,area,physical,duration,wind,storm
+Metadata/Items/Gems/SupportGemOvercharge	Overcharge	4	1	
+Metadata/Items/Gems/SkillGemLightningConduit	Lightning Conduit	13	0	intelligence,grants_active_skill,spell,area,lightning
+Metadata/Items/Gems/SkillGemGalvanicField	Galvanic Field	0	0	buff,intelligence,grants_active_skill,spell,area,sustained,lightning,duration,chaining,orb
+Metadata/Items/Gems/SkillGemVolcanicFissure	Volcanic Fissure	7	0	strength,grants_active_skill,attack,area,melee,slam,sustained,fire,duration
+Metadata/Items/Gems/SkillGemRapidAssault	Rapid Assault	5	0	dexterity,grants_active_skill,attack,area,melee,strike,physical,duration
+Metadata/Items/Gems/SkillGemDisengage	Disengage	1	0	dexterity,grants_active_skill,attack,area,melee,strike,travel
+Metadata/Items/Gems/SkillGemBloodHunt	Blood Hunt	7	0	dexterity,grants_active_skill,attack,area,melee,strike,physical,payoff
+Metadata/Items/Gems/SkillGemWhirlingSlash	Whirling Slash	1	0	dexterity,grants_active_skill,attack,area,melee,strike,stages,wind
+Metadata/Items/Gems/SkillGemSpearfield	Spearfield	5	0	dexterity,grants_active_skill,attack,area,melee,sustained,duration,hazard
+Metadata/Items/Gems/SkillGemLightningSpear	Lightning Spear	3	0	dexterity,grants_active_skill,attack,area,projectile,lightning,repeatable
+Metadata/Items/Gems/SkillGemGlacialLance	Glacial Lance	7	0	dexterity,grants_active_skill,attack,area,projectile,cold,duration,repeatable
+Metadata/Items/Gems/SkillGemWhirlingAssault	Whirling Assault	11	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gems/SkillGemRollingSlam	Rolling Slam	1	0	strength,grants_active_skill,attack,area,melee,slam
+Metadata/Items/Gems/SkillGemEscapeShot	Escape Shot	1	0	dexterity,grants_active_skill,attack,area,projectile,trigger,cold
+Metadata/Items/Gems/SkillGemSuperchargedSlam	Supercharged Slam	11	0	strength,grants_active_skill,attack,area,melee,slam,channelling,stages
+Metadata/Items/Gems/SkillGemWindBlast	Wind Blast	3	0	dexterity,intelligence,grants_active_skill,attack,area,melee,wind
+Metadata/Items/Gems/SkillGemWaveOfFrost	Wave of Frost	7	0	dexterity,intelligence,grants_active_skill,attack,area,melee,cold
+Metadata/Items/Gems/SkillGemIceStrike	Ice Strike	5	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,cold
+Metadata/Items/Gems/SupportGemJaggedGround	Jagged Ground I	2	1	
+Metadata/Items/Gems/SupportGemJaggedGroundTwo	Jagged Ground II	5	1	
+Metadata/Items/Gems/SupportGemInevitableCritical	Inexorable Critical I	3	1	
+Metadata/Items/Gems/SupportGemInevitableCriticalTwo	Inexorable Critical II	4	1	
+Metadata/Items/Gems/SupportGemRuthless	Ruthless	0	1	
+Metadata/Items/Gems/SupportGemFastForward	Compressed Duration I	1	1	
+Metadata/Items/Gems/SupportGemFastForwardTwo	Compressed Duration II	3	1	
+Metadata/Items/Gems/SupportGemFistOfWar	Fist of War I	1	1	
+Metadata/Items/Gems/SupportGemFistOfWarTwo	Fist of War II	3	1	
+Metadata/Items/Gems/SupportGemFistOfWarThree	Fist of War III	5	1	
+Metadata/Items/Gems/SupportGemPersistence	Prolonged Duration I	1	1	
+Metadata/Items/Gems/SupportGemPersistenceTwo	Prolonged Duration II	3	1	
+Metadata/Items/Gems/SupportGemImpactShockwave	Impact Shockwave	1	1	
+Metadata/Items/Gems/SupportGemHexBloom	Hex Bloom	3	1	
+Metadata/Items/Gems/SkillGemGlacialCascade	Glacial Cascade	1	0	dexterity,intelligence,grants_active_skill,attack,area,melee,cold,payoff
+Metadata/Items/Gems/SkillGemComet	Comet	11	0	intelligence,grants_active_skill,spell,area,cold,repeatable
+Metadata/items/Gems/SkillGemStaffConsecrate	Consecrate	0	0	strength,intelligence,grants_active_skill,spell,area,duration,nova
+Metadata/Items/Gems/SkillGemRipwireBallista	Artillery Ballista	7	0	strength,dexterity,grants_active_skill,attack,totem,area,projectile,sustained,duration
+Metadata/Items/Gems/SkillGemManaTempest	Mana Tempest	7	0	intelligence,grants_active_skill,spell,buff,lightning,storm
+Metadata/Items/Gems/SkillGemKillingPalm	Killing Palm	1	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,physical
+Metadata/Items/Gems/SkillGemCrushingFear	Crushing Fear	0	0	grants_active_skill,attack,area,melee,strike,physical,chaos
+Metadata/Items/Gems/SkillGemShatteringPalm	Shattering Palm	11	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,trigger,cold
+Metadata/Items/Gems/SkillGemVolcano	Volcano	1	0	strength,intelligence,grants_active_skill,spell,area,projectile,sustained,fire,duration,channelling
+Metadata/Items/Gems/SkillGemWolfPack	Wolf Pack	8	0	strength,intelligence,grants_active_skill,minion,companion,persistent,physical
+Metadata/Items/Gems/SkillGemHyenaCackle	Cackling Companions	0	0	grants_active_skill,minion,companion,persistent,physical
+Metadata/Items/Gems/SupportGemFrostNexus	Frost Nexus	2	1	
+Metadata/Items/Gems/SkillGemSpiralVolley	Spiral Volley	13	0	dexterity,grants_active_skill,attack,projectile,sustained
+Metadata/Items/Gems/SkillGemBearMaul	Maul	0	0	grants_active_skill,attack,shapeshift,bear,area,melee,strike
+Metadata/Items/Gems/SkillGemRend	Rend	0	0	grants_active_skill,attack,shapeshift,wyvern,area,melee,strike,duration
+Metadata/Items/Gems/SkillGemWolfPounce	Pounce	3	0	strength,intelligence,grants_active_skill,attack,minion,shapeshift,wolf,area,melee,slam,trigger,mark,duration,travel,meta
+Metadata/Items/Gems/SkillGemLightningBolt	Lightning Bolt	0	0	intelligence,grants_active_skill,spell,area,lightning,repeatable
+Metadata/Items/Gems/SkillGemBearRampage	Rampage	11	0	strength,intelligence,grants_active_skill,attack,shapeshift,bear,area,melee,slam,sustained,channelling,travel
+Metadata/Items/Gems/SupportGemShockSiphon	Shock Siphon	0	1	
+Metadata/items/Gems/SkillGemStaffUnleash	Unleash	0	0	support,spell
+Metadata/Items/Gems/SupportGemCoursingCurrent	Shock Conduction	2	1	
+Metadata/Items/Gems/SupportGemCoursingCurrentTwo	Shock Conduction II	0	1	
+Metadata/Items/Gems/SupportGemDeepFreeze	Deep Freeze	1	1	
+Metadata/Items/Gems/SkillGemThunderstorm	Thunderstorm	5	0	strength,intelligence,grants_active_skill,spell,area,sustained,lightning,duration,storm
+Metadata/Items/Gems/SupportGemIgnition	Ignite I	1	1	
+Metadata/Items/Gems/SupportGemIgnitionTwo	Ignite II	3	1	
+Metadata/Items/Gems/SupportGemIgnitionThree	Ignite III	5	1	
+Metadata/Items/Gems/SupportGemSearingFlame	Searing Flame I	3	1	
+Metadata/Items/Gems/SupportGemSearingFlameTwo	Searing Flame II	4	1	
+Metadata/Items/Gems/SupportGemEternalFlame	Eternal Flame I	1	1	
+Metadata/Items/Gems/SupportGemEternalFlameTwo	Eternal Flame II	3	1	
+Metadata/Items/Gems/SupportGemEternalFlameThree	Eternal Flame III	4	1	
+Metadata/Items/Gems/SupportGemEssenceHarvest	Essence Harvest	3	1	
+Metadata/Items/Gems/SkillGemFuriousSlam	Furious Slam	1	0	strength,intelligence,grants_active_skill,attack,shapeshift,bear,area,melee,slam
+Metadata/Items/Gems/SkillGemFerociousRoar	Ferocious Roar	7	0	strength,intelligence,grants_active_skill,warcry,shapeshift,bear,area,nova,meta
+Metadata/Items/Gems/SkillGemCastOnElementalAilment	Cast on Elemental Ailment	14	0	intelligence,grants_active_skill,buff,persistent,trigger,lightning,cold,fire,meta
+Metadata/Items/Gems/SkillGemCastOnMeleeKill	Cast on Melee Kill	0	0	strength,intelligence,grants_active_skill,buff,persistent,trigger,meta
+Metadata/Items/Gems/SkillGemCastOnCritical	Cast on Critical	14	0	intelligence,grants_active_skill,buff,persistent,trigger,meta
+Metadata/Items/Gems/SupportGemExploitWeakness	Exploit Weakness	2	1	
+Metadata/Items/Gems/SkillGemBarrierInvocation	Barrier Invocation	8	0	dexterity,intelligence,grants_active_skill,buff,persistent,trigger,invocation,meta
+Metadata/Items/Gems/SkillGemCastOnDodge	Cast on Dodge	14	0	dexterity,intelligence,grants_active_skill,buff,persistent,trigger,meta
+Metadata/Items/Gems/SkillGemCastOnMeleeStun	Cast on Melee Stun	0	0	strength,grants_active_skill,buff,persistent,trigger,meta
+Metadata/Items/Gems/SupportGemEnragedWarcry	Enraged Warcry I	4	1	
+Metadata/Items/Gems/SupportGemEnragedWarcryTwo	Enraged Warcry II	5	1	
+Metadata/Items/Gems/SkillGemLingeringIllusion	Lingering Illusion	8	0	dexterity,intelligence,grants_active_skill,buff,persistent,duration,remnant
+Metadata/Items/Gems/SkillGemGhostDance	Ghost Dance	4	0	dexterity,intelligence,grants_active_skill,buff,persistent
+Metadata/Items/Gems/SkillGemAncestralWarriorTotem	Ancestral Warrior Totem	13	0	totem,strength,grants_active_skill,attack,area,melee,duration,conditional,meta
+Metadata/Items/Gems/SkillGemSpellTotem	Spell Totem	7	0	totem,strength,intelligence,grants_active_skill,spell,duration,conditional,meta
+Metadata/Items/Gem/SkillGemExplosiveGrenade	Explosive Grenade	1	0	strength,dexterity,grants_active_skill,attack,area,projectile,grenade,fire,detonator
+Metadata/Items/Gem/SkillGemFlashGrenade	Flash Grenade	3	0	strength,dexterity,grants_active_skill,attack,area,projectile,grenade
+Metadata/Items/Gem/SkillGemOilGrenade	Oil Grenade	9	0	strength,dexterity,grants_active_skill,attack,area,projectile,grenade,fire,duration
+Metadata/Items/Gem/SkillGemGasGrenade	Gas Grenade	5	0	strength,dexterity,grants_active_skill,attack,area,projectile,grenade,fire,chaos,duration
+Metadata/Items/Gems/SkillGemVoltaicGrenade	Voltaic Grenade	7	0	strength,dexterity,grants_active_skill,attack,area,projectile,grenade,lightning,duration
+Metadata/Items/Gems/SkillGemPainOffering	Pain Offering	5	0	intelligence,grants_active_skill,minion,buff,area,duration
+Metadata/Items/Gems/SkillGemTempestFlurry	Tempest Flurry	5	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,lightning
+Metadata/Items/Gems/SkillGemStaggeringPalm	Staggering Palm	3	0	dexterity,intelligence,grants_active_skill,attack,buff,area,melee,strike,projectile,physical,duration,wind
+Metadata/Items/Gems/SkillGemChargedStaff	Charged Staff	9	0	dexterity,intelligence,grants_active_skill,spell,attack,buff,area,lightning,duration,conditional
+Metadata/Items/Gem/SkillGemSiphoningStrike	Siphoning Strike	7	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,lightning,payoff
+Metadata/Items/Gem/SkillGemTempestBell	Tempest Bell	3	0	dexterity,intelligence,grants_active_skill,attack,area,melee,sustained,duration,conditional
+Metadata/Items/Gems/SkillGemChaosbolt	Chaos Bolt	0	0	intelligence,grants_active_skill,spell,projectile,chaos,repeatable
+Metadata/Items/Gems/SkillGemCoilingBolts	Coiling Bolts	0	0	intelligence,grants_active_skill,spell,projectile,chaos,repeatable
+Metadata/Items/Gem/SkillGemFrozenLocus	Frozen Locus	1	0	dexterity,intelligence,grants_active_skill,attack,area,melee,cold,duration
+Metadata/Items/Gem/SkillGemBonestorm	Bonestorm	5	0	intelligence,grants_active_skill,spell,area,projectile,physical,channelling
+Metadata/Items/Gem/SkillGemBoneCage	Bone Cage	3	0	intelligence,grants_active_skill,spell,area,physical,duration,nova,repeatable
+Metadata/Items/Gems/SupportGemNeuralOverload	Neural Overload	3	1	
+Metadata/Items/Gems/SupportGemPinpointCritical	Pinpoint Critical	2	1	
+Metadata/Items/Gems/SupportGemPerpetualCharge	Perpetual Charge	1	1	
+Metadata/Items/Gems/SupportGemCorrosion	Corrosion	1	1	
+Metadata/Items/Gem/SkillGemUnearth	Unearth	1	0	intelligence,grants_active_skill,spell,minion,area,physical,duration,repeatable
+Metadata/Items/Gem/SkillGemDetonatingArrow	Detonating Arrow	9	0	dexterity,grants_active_skill,attack,area,projectile,fire,channelling,detonator,stages,repeatable
+Metadata/Items/Gem/SkillGemPoisonBurstArrow	Poisonburst Arrow	1	0	dexterity,grants_active_skill,attack,area,projectile,chaos,duration,repeatable
+Metadata/Items/Gems/SkillGemFirebolt	Firebolt	0	0	intelligence,grants_active_skill,spell,area,projectile,fire,repeatable
+Metadata/Items/Gem/SkillGemToxicGrowth	Toxic Growth	5	0	dexterity,grants_active_skill,attack,area,projectile,chaos,repeatable,plant
+Metadata/Items/Gem/SkillGemStormcallerArrow	Stormcaller Arrow	3	0	dexterity,grants_active_skill,attack,area,projectile,lightning,duration,repeatable
+Metadata/Items/Gem/SkillGemPhantasmalArrow	Phantasmal Arrow	0	0	grants_active_skill,attack,area,projectile,fire,duration,repeatable
+Metadata/Items/Gem/SkillGemLightningRod	Lightning Rod	1	0	dexterity,grants_active_skill,attack,area,projectile,sustained,lightning,duration,repeatable
+Metadata/Items/Gem/SkillGemSnipe	Snipe	3	0	dexterity,grants_active_skill,attack,area,projectile,cold,channelling,payoff,repeatable
+Metadata/Items/Gem/SkillGemGasArrow	Gas Arrow	7	0	dexterity,grants_active_skill,attack,area,projectile,fire,chaos,duration,repeatable
+Metadata/Items/Gem/SkillGemSolarOrb	Solar Orb	0	0	intelligence,grants_active_skill,spell,area,sustained,fire,duration,orb,repeatable
+Metadata/Items/Gem/SkillGemFireball	Fireball	3	0	intelligence,grants_active_skill,spell,area,projectile,fire,repeatable
+Metadata/Items/Gem/SkillGemElectrocutingArrow	Electrocuting Arrow	5	0	dexterity,grants_active_skill,attack,area,projectile,lightning,duration,repeatable
+Metadata/Items/Gem/SkillGemColdSnap	Snap	5	0	intelligence,grants_active_skill,spell,area,lightning,cold,fire,payoff,remnant,repeatable
+Metadata/Items/Gem/SkillGemPerfectStrike	Perfect Strike	5	0	strength,grants_active_skill,attack,area,melee,strike,fire,channelling
+Metadata/Items/Gem/SkillGemShieldBlock	Raise Shield	0	0	grants_active_skill,attack,area,melee,physical,channelling
+Metadata/Items/Gem/SkillGemResonatingShield	Resonating Shield	5	0	strength,grants_active_skill,attack,area,melee,sustained,physical,channelling
+Metadata/Items/Gem/SkillGemManaRemnants	Mana Remnants	4	0	intelligence,grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gem/SkillGemSanguineRevelry	Sanguine Revelry	0	0	grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gem/SkillGemMagmaBarrier	Magma Barrier	4	0	buff,strength,grants_active_skill,attack,persistent,area,melee,trigger,fire
+Metadata/Items/Gems/SkillGemFreezingShards	Freezing Shards	0	0	intelligence,grants_active_skill,spell,projectile,cold,repeatable
+Metadata/Items/Gem/SkillGemVineArrow	Vine Arrow	3	0	dexterity,grants_active_skill,attack,area,projectile,chaos,duration,repeatable,plant
+Metadata/Items/Gems/SkillGemRhoaMount	Rhoa Mount	14	0	dexterity,grants_active_skill,minion,buff,companion,persistent
+Metadata/Items/Gems/SupportGemBurstingPlague	Bursting Plague	2	1	
+Metadata/Items/Gems/SkillGemCorpseCloud	Decompose	0	0	intelligence,grants_active_skill,spell,area,fire,chaos,duration
+Metadata/Items/Gems/SupportGemFortress	Fortress I	1	1	
+Metadata/Items/Gems/SupportGemFortressTwo	Fortress II	3	1	
+Metadata/Items/Gems/SupportGemAhnsCitadel	Ahn's Citadel	0	1	
+Metadata/Items/Gems/SupportGemFrostfire	Frostfire	3	1	
+Metadata/Items/Gems/SupportGemStormfire	Stormfire	3	1	
+Metadata/Items/Gems/SupportGemOverabundance	Overabundance I	1	1	
+Metadata/Items/Gems/SupportGemOverabundanceTwo	Overabundance II	4	1	
+Metadata/Items/Gems/SupportGemElectrocute	Electrocute	2	1	
+Metadata/Items/Gems/SupportGemEonyrsThunder	Eonyr's Thunder	0	1	
+Metadata/Items/Gem/SkillGemRagingSpirits	Raging Spirits	4	0	buff,intelligence,grants_active_skill,minion,persistent,fire,duration
+Metadata/Items/Gems/SupportGemWindWave	Wind Wave	0	1	
+Metadata/Items/Gems/SupportGemBitingFrost	Biting Frost I	3	1	
+Metadata/Items/Gems/SupportGemBitingFrostTwo	Biting Frost II	5	1	
+Metadata/Items/Gems/SupportGemElementalDischarge	Elemental Discharge	3	1	
+Metadata/Items/Gems/SupportGemHourglass	Hourglass	1	1	
+Metadata/Items/Gems/SupportGemFieryDeath	Fiery Death	2	1	
+Metadata/Items/Gem/SkillGemTwister	Twister	1	0	dexterity,grants_active_skill,attack,area,projectile,duration,repeatable,wind
+Metadata/Items/Gem/SkillGemDetonateMinion	Detonate Minion	0	0	dexterity,grants_active_skill,attack,area,fire
+Metadata/Items/Gem/SkillGemExplosiveSpear	Explosive Spear	1	0	dexterity,grants_active_skill,attack,area,projectile,fire,duration,detonator,repeatable
+Metadata/Items/Gem/SkillGemThunderousLeap	Thunderous Leap	9	0	dexterity,grants_active_skill,attack,area,melee,slam,lightning,detonator,travel
+Metadata/Items/Gem/SkillGemWindDancer	Wind Dancer	4	0	buff,dexterity,grants_active_skill,attack,persistent,area,melee,trigger,stages
+Metadata/Items/Gems/SupportGemDeadlyHeralds	Deadly Herald	3	1	
+Metadata/Items/Gems/SupportGemManaFlare	Mana Flare	2	1	
+Metadata/Items/Gems/SupportGemLockdown	Lockdown	0	1	
+Metadata/Items/Gems/SupportGemOverpower	Stun I	2	1	
+Metadata/Items/Gems/SupportGemOverpowerTwo	Stun II	4	1	
+Metadata/Items/Gems/SupportGemOverpowerThree	Stun III	5	1	
+Metadata/Items/Gems/SupportGemMobility	Mobility	3	1	
+Metadata/Items/Gems/SupportGemPin	Pin I	1	1	
+Metadata/Items/Gems/SupportGemPinTwo	Pin II	2	1	
+Metadata/Items/Gems/SupportGemPinThree	Pin III	5	1	
+Metadata/Items/Gems/SupportGemAmbush	Ambush	1	1	
+Metadata/Items/Gem/SkillGemProfaneRitual	Profane Ritual	7	0	intelligence,grants_active_skill,spell,area,chaos,duration,repeatable
+Metadata/Items/Gem/SkillGemSoulOffering	Soul Offering	13	0	intelligence,grants_active_skill,minion,buff,duration
+Metadata/Items/Gem/SkillGemDarkEffigy	Dark Effigy	9	0	totem,intelligence,grants_active_skill,spell,area,projectile,chaos,duration
+Metadata/Items/Gems/SupportGemBounty	Bounty I	2	1	
+Metadata/Items/Gems/SupportGemBountyTwo	Bounty II	4	1	
+Metadata/Items/Gems/SupportGemManaBounty	Mana Bounty	0	1	
+Metadata/Items/Gems/SupportGemLifeBounty	Life Bounty	0	1	
+Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill	Skeletal Warrior	0	0	intelligence,grants_active_skill,minion,persistent,physical
+Metadata/Items/Gem/SupportGemMinionInstability	Minion Instability	2	1	
+Metadata/Items/Gems/SupportGemHeightenedCurse	Heightened Curse	1	1	
+Metadata/Items/Gem/SupportGemCorpseConservation	Corpse Conservation	3	1	
+Metadata/Items/Gem/SupportGemDecayingHex	Decaying Hex	3	1	
+Metadata/Items/Gem/SupportGemFocusedCurse	Focused Curse	2	1	
+Metadata/Items/Gem/SupportGemRitualisticCurse	Ritualistic Curse	3	1	
+Metadata/Items/Gem/SupportGemMinionPact	Minion Pact I	1	1	
+Metadata/Items/Gem/SupportGemMinionPactTwo	Minion Pact II	4	1	
+Metadata/Items/Gem/SupportGemLastGasp	Last Gasp	1	1	
+Metadata/Items/Gem/SupportGemTecrodsRevenge	Tecrod's Revenge	0	1	
+Metadata/Items/Gems/SupportGemLifeDrain	Life Drain	1	1	
+Metadata/Items/Gems/SupportGemSoulDrain	Soul Drain	3	1	
+Metadata/Items/Gem/SkillGemGrimFeast	Grim Feast	4	0	buff,intelligence,grants_active_skill,spell,minion,persistent,remnant
+Metadata/Items/Gem/SupportGemInnervate	Innervate	1	1	
+Metadata/Items/Gems/SkillGemCastOnMinionDeath	Cast on Minion Death	8	0	buff,intelligence,grants_active_skill,minion,persistent,trigger,meta
+Metadata/Items/Gems/SupportGemComorbidity	Escalating Poison	1	1	
+Metadata/Items/Gems/SupportGemProfusion	Charge Profusion I	1	1	
+Metadata/Items/Gems/SupportGemProfusionTwo	Charge Profusion II	5	1	
+Metadata/Items/Gems/SupportGemMurderousIntent	Murderous Intent	0	1	
+Metadata/Items/Gem/SkillGemScavengedPlating	Scavenged Plating	4	0	strength,grants_active_skill,buff,persistent,physical,duration
+Metadata/Items/Gem/SkillGemManaDrain	Mana Drain	0	0	intelligence,grants_active_skill,spell
+Metadata/Items/Gem/SkillGemBoneBlast	Bone Blast	0	0	intelligence,grants_active_skill,spell,area,physical,duration,repeatable
+Metadata/Items/Gem/SkillGemBlink	Blink	8	0	buff,intelligence,grants_active_skill,spell,persistent,travel
+Metadata/Items/Gem/SkillGemBlackPowderBlitz	Black Powder Blitz	0	0	buff,grants_active_skill,persistent,area,physical,fire,detonator,travel
+Metadata/Items/Gem/SkillGemMoltenBlast	Molten Blast	5	0	strength,grants_active_skill,attack,area,projectile,fire
+Metadata/Items/Gem/SkillGemMalice	Malice	0	0	strength,intelligence,grants_active_skill,buff,persistent,aura,duration
+Metadata/Items/Gem/SkillGemHammerOfTheGods	Hammer of the Gods	13	0	strength,grants_active_skill,attack,area,melee,slam,duration,conditional
+Metadata/Items/Gem/SkillGemLivingBombPlayer	Living Bomb	3	0	intelligence,grants_active_skill,spell,area,fire,duration,remnant
+Metadata/Items/Gem/SkillGemStampede	Stampede	11	0	strength,grants_active_skill,attack,area,melee,slam,duration,travel
+Metadata/Items/Gem/SkillGemShieldWall	Shield Wall	7	0	strength,grants_active_skill,attack,area,melee,physical,duration
+Metadata/Items/Gem/SkillGemFortifyingCry	Fortifying Cry	9	0	warcry,strength,grants_active_skill,attack,area,melee,trigger,physical,duration,nova
+Metadata/Items/Gems/SkillGemEmberFusillade	Ember Fusillade	5	0	intelligence,grants_active_skill,spell,area,projectile,fire,duration,repeatable
+Metadata/Items/Gems/SkillGemScatteringCalamity	His Scattering Calamity	0	0	intelligence,grants_active_skill,spell,area,projectile,lightning,duration,repeatable
+Metadata/Items/Gem/SkillGemHighVelocityRounds	High Velocity Rounds	3	0	strength,dexterity,grants_active_skill,attack,ammunition,projectile,physical,duration,payoff
+Metadata/Items/Gem/SkillGemFragmentationRounds	Fragmentation Rounds	1	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,payoff,merging
+Metadata/Items/Gem/SkillGemSiegeCascade	Siege Cascade	13	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,sustained
+Metadata/Items/Gem/SkillGemArmourPiercingRounds	Armour Piercing Rounds	1	0	strength,dexterity,grants_active_skill,attack,ammunition,projectile,physical
+Metadata/Items/Gem/SkillGemExplosiveShot	Explosive Shot	7	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,fire,detonator
+Metadata/Items/Gem/SkillGemIncendiaryShot	Incendiary Shot	3	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,fire,merging
+Metadata/Items/Gem/SkillGemRapidShot	Rapid Shot	5	0	strength,dexterity,grants_active_skill,attack,ammunition,projectile,fire
+Metadata/Items/Gem/SkillGemGlacialBolt	Glacial Bolt	7	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,cold,duration
+Metadata/Items/Gem/SkillGemPermafrostBolts	Permafrost Bolts	1	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,cold,merging
+Metadata/Items/Gem/SkillGemHailstormRounds	Hailstorm Rounds	11	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,sustained,cold
+Metadata/Items/Gem/SkillGemIceShards	Ice Shards	5	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,sustained,cold,hazard
+Metadata/Items/Gem/SkillGemPlasmaBlast	Plasma Blast	13	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,lightning,channelling
+Metadata/Items/Gem/SkillGemGalvanicShards	Galvanic Shards	5	0	strength,dexterity,grants_active_skill,attack,ammunition,projectile,lightning,chaining,merging
+Metadata/Items/Gem/SkillGemStormblastBolts	Stormblast Bolts	9	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,lightning,duration
+Metadata/Items/Gem/SkillGemShockburstRounds	Shockburst Rounds	11	0	strength,dexterity,grants_active_skill,attack,area,ammunition,projectile,lightning,payoff
+Metadata/Items/Gem/SupportGemRagingCry	Raging Cry	2	1	
+Metadata/Items/Gems/SupportGemDemolisher	Armour Demolisher I	1	1	
+Metadata/Items/Gems/SupportGemDemolisherTwo	Armour Demolisher II	3	1	
+Metadata/Items/Gems/SupportGemUruksSmelting	Uruk's Smelting	0	1	
+Metadata/Items/Gem/SupportGemRageforged	Rageforged I	4	1	
+Metadata/Items/Gem/SupportGemRageforgedTwo	Rageforged II	5	1	
+Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff	Quarterstaff Strike	0	0	grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemPlayerDefault1HMace	Mace Strike	0	0	grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace	Mace Strike	0	0	grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemPlayerDefault2HMace	Mace Strike	0	0	grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemPlayerDefaultSpear	Spear Stab	0	0	grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand	Spear Stab	0	0	grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow	Spear Throw	0	0	grants_active_skill,attack,area,projectile,repeatable
+Metadata/Items/Gem/SkillGemPlayerDefaultBow	Bow Shot	0	0	grants_active_skill,attack,projectile,repeatable
+Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow	Crossbow Shot	0	0	grants_active_skill,attack,ammunition,projectile
+Metadata/Items/Gem/SkillGemPlayerDefaultGrenadeLauncher	Grenade	0	0	grants_active_skill,attack,area,projectile,grenade,physical,duration
+Metadata/Items/Gem/SkillGemAscendancyLifeRemnants	Life Remnants	0	0	grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gem/SkillGemAscendancyExplosiveConcoction	Explosive Concoction	0	0	grants_active_skill,attack,area,projectile,fire
+Metadata/Items/Gem/SkillGemAscendancyFulminatingConcoction	Fulminating Concoction	0	0	grants_active_skill,attack,area,projectile,lightning
+Metadata/Items/Gem/SkillGemAscendancyShatteringConcoction	Shattering Concoction	0	0	grants_active_skill,attack,area,projectile,cold
+Metadata/Items/Gem/SkillGemAscendancyPoisonousConcoction	Acidic Concoction	0	0	grants_active_skill,attack,area,projectile,physical
+Metadata/Items/Gem/SkillGemAscendancyBleedingConcoction	Bleeding Concoction	0	0	grants_active_skill,attack,area,projectile,physical
+Metadata/Items/Gem/SkillGemAscendancyMeditate	Meditate	0	0	grants_active_skill,spell,channelling
+Metadata/Items/Gem/SkillGemAscendancyElementalStorm	Elemental Storm	0	0	grants_active_skill,spell,area,trigger,lightning,cold,fire,duration,orb
+Metadata/Items/Gem/SkillGemAscendancyUnboundAvatar	Unbound Avatar	0	0	grants_active_skill,buff,lightning,cold,fire,duration,conditional
+Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound	Summon Infernal Hound	0	0	grants_active_skill,minion,companion,persistent,fire
+Metadata/Items/Gem/SkillGemAscendancySummonWaterDjinn	Navira, the Last Mirage	0	0	grants_active_skill,minion,persistent,command,cold
+Metadata/Items/Gem/SkillGemAscendancySummonFireDjinn	Ruzhan, the Blazing Sword	0	0	grants_active_skill,minion,persistent,command,fire
+Metadata/Items/Gem/SkillGemAscendancySummonSandDjinn	Kelari, the Tainted Sands	0	0	grants_active_skill,minion,persistent,command,physical
+Metadata/Items/Gem/SkillGemAscendancyCorpseBeetles	Kelari's Malediction	0	0	grants_active_skill,minion,persistent,command,duration
+Metadata/Items/Gem/SkillGemAscendancyAlignFate	Align Fate	0	0	grants_active_skill,buff,persistent
+Metadata/Items/Gem/SkillGemAscendancyMomentOfVulnerability	Moment of Vulnerability	0	0	grants_active_skill,spell,area,nova
+Metadata/Items/Gem/SkillGemAscendancyTemporalRift	Temporal Rift	0	0	grants_active_skill,spell,buff,persistent
+Metadata/Items/Gem/SkillGemAscendancyTimeFreeze	Time Freeze	0	0	grants_active_skill,spell,area,duration
+Metadata/Items/Gem/SkillGemAscendancyTimeSnap	Time Snap	0	0	grants_active_skill,spell
+Metadata/Items/Gem/SkillGemAscendancyEncasedInJade	Encase in Jade	0	0	grants_active_skill,spell,buff,physical,duration
+Metadata/Items/Gem/SkillGemAscendancyDemonForm	Demon Form	0	0	grants_active_skill,shapeshift,buff
+Metadata/Items/Gem/SkillGemAscendancySorceryWard	Sorcery Ward	0	0	grants_active_skill,spell,buff,persistent,lightning,cold,fire
+Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach	Into the Breach	0	0	grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gem/SkillGemAscendancyAncestralSpirits	Ancestral Spirits	0	0	grants_active_skill,minion,trigger,duration
+Metadata/Items/Gem/SkillGemAscendancyRitualSacrifice	Ritual Sacrifice	0	0	grants_active_skill,buff,duration
+Metadata/Items/Gem/SkillGemAscendancyBloodBoil	Blood Boil	0	0	grants_active_skill,buff,persistent,area,physical,duration
+Metadata/Items/Gem/SkillGemAscendancyVividStampede	Vivid Stampede	0	0	grants_active_skill,attack,area,trigger,lightning,duration
+Metadata/Items/Gem/SkillGemWildProtector	Wild Protector	0	0	grants_active_skill,minion,companion,persistent,physical
+Metadata/Items/Gem/SkillGemAscendancyHollowForm	Hollow Form	0	0	grants_active_skill,attack,melee,sustained,channelling,meta
+Metadata/Items/Gem/SkillGemAscendancyHollowFocus	Hollow Focus	0	0	grants_active_skill,attack,buff,persistent,area,duration
+Metadata/Items/Gem/SkillGemAscendancyHollowResonance	Hollow Resonance	0	0	grants_active_skill,attack,area,trigger
+Metadata/Items/Gem/SkillGemAscendancyMirageDeadeye	Mirage Deadeye	0	0	buff,grants_active_skill,persistent,trigger,duration,meta
+Metadata/Items/Gem/SkillGemAscendancyInevitableAgony	Inevitable Agony	0	0	grants_active_skill,spell,area,duration,repeatable
+Metadata/Items/Gem/SkillGemAscendanyMetaDeadeyeMarks	Called Shots	0	0	grants_active_skill,buff,persistent,area,meta
+Metadata/Items/Gem/SkillGemAscendancyFireSpellOnHit	Fire Spell on Hit	0	0	grants_active_skill,buff,persistent,trigger,fire,meta
+Metadata/Items/Gem/SkillGemAscendancyManifestWeapon	Manifest Weapon	0	0	grants_active_skill,minion,companion,persistent
+Metadata/Items/Gem/SkillGemAscendancyTemperWeapon	Temper Weapon	0	0	grants_active_skill,attack,buff,area,melee,trigger,fire,channelling
+Metadata/Items/Gems/SkillGemAscendancySupportingFire	Supporting Fire	0	0	grants_active_skill,minion,persistent
+Metadata/Items/Gem/SkillGemAscendancyVoidIllusion	Void Illusion	0	0	grants_active_skill,attack,buff,persistent,area,trigger,duration
+Metadata/Items/Gem/SupportGemArmourExplosion	Armour Explosion	1	1	
+Metadata/Items/Gem/SupportGemStompingGround	Stomping Ground	1	1	
+Metadata/Items/Gems/SupportGemCrescendo	Crescendo I	1	1	
+Metadata/Items/Gems/SupportGemCrescendoTwo	Crescendo II	4	1	
+Metadata/Items/Gems/SupportGemCrescendoThree	Crescendo III	5	1	
+Metadata/Items/Gems/SupportGemFireExposure	Fire Exposure	4	1	
+Metadata/Items/Gems/SupportGemLightningExposure	Lightning Exposure	4	1	
+Metadata/Items/Gems/SupportGemColdExposure	Cold Exposure	4	1	
+Metadata/Items/Gems/SupportGemDeadlyPoison	Deadly Poison I	2	1	
+Metadata/Items/Gems/SupportGemDeadlyPoisonTwo	Deadly Poison II	4	1	
+Metadata/Items/Gems/SupportGemDeepCuts	Deep Cuts I	3	1	
+Metadata/Items/Gems/SupportGemDeepCutsTwo	Deep Cuts II	5	1	
+Metadata/Items/Gems/SupportGemCorruptingCry	Corrupting Cry I	3	1	
+Metadata/Items/Gems/SupportGemCorruptingCryTwo	Corrupting Cry II	5	1	
+Metadata/Items/Gems/SupportGemCorruptingCryThree	Paquate's Pact	0	1	
+Metadata/Items/Gems/SupportGemWindowOfOpportunity	Window of Opportunity I	1	1	
+Metadata/Items/Gems/SupportGemWindowOfOpportunityTwo	Window of Opportunity II	5	1	
+Metadata/Items/Gems/SupportGemFireMastery	Fire Mastery	5	1	
+Metadata/Items/Gems/SupportGemColdMastery	Cold Mastery	5	1	
+Metadata/Items/Gems/SupportGemLightningMastery	Lightning Mastery	5	1	
+Metadata/Items/Gems/SupportGemChaosMastery	Chaos Mastery	5	1	
+Metadata/Items/Gems/SupportGemPhysicalMastery	Physical Mastery	5	1	
+Metadata/Items/Gems/SupportGemMinionMastery	Minion Mastery	5	1	
+Metadata/Items/Gem/SkillGemShockchainArrow	Shockchain Arrow	11	0	dexterity,grants_active_skill,attack,area,projectile,lightning,chaining,payoff,repeatable
+Metadata/Items/Gem/SkillGemVaultingImpact	Vaulting Impact	5	0	dexterity,intelligence,grants_active_skill,attack,area,melee,slam,physical,duration,travel,payoff
+Metadata/Items/Gem/SkillGemStormWave	Storm Wave	7	0	dexterity,intelligence,grants_active_skill,attack,area,melee,lightning
+Metadata/Items/Gem/SkillGemMantraOfDestruction	Mantra of Destruction	9	0	dexterity,intelligence,grants_active_skill,buff,chaos,duration,conditional
+Metadata/Items/Gem/SupportGemSwiftAffliction	Swift Affliction I	1	1	
+Metadata/Items/Gem/SupportGemSwiftAfflictionTwo	Swift Affliction II	3	1	
+Metadata/Items/Gem/SupportGemSwiftAfflictionThree	Swift Affliction III	5	1	
+Metadata/Items/Gem/SupportGemIntenseAgony	Intense Agony	2	1	
+Metadata/Items/Gems/SupportGemDrainAilments	Drain Ailments	3	1	
+Metadata/Items/Gem/SupportGemChaoticFreeze	Chaotic Freeze	3	1	
+Metadata/Items/Gems/SupportGemComboFinisher	Combo Finisher I	1	1	
+Metadata/Items/Gems/SupportGemComboFinisherTwo	Combo Finisher II	3	1	
+Metadata/Items/Gems/SupportGemAilithLineage	Ailith's Chimes	0	1	
+Metadata/Items/Gems/SupportGemEncumbrance	Slow Potency	1	1	
+Metadata/Items/Gems/SupportGemPrecision	Precision I	1	1	
+Metadata/Items/Gems/SupportGemPrecisionTwo	Precision II	4	1	
+Metadata/Items/Gems/SupportGemClarity	Clarity I	1	1	
+Metadata/Items/Gems/SupportGemClarityTwo	Clarity II	4	1	
+Metadata/Items/Gems/SupportGemVitality	Vitality I	1	1	
+Metadata/Items/Gems/SupportGemVitalityTwo	Vitality II	4	1	
+Metadata/Items/Gems/SupportGemHerbalism	Herbalism I	2	1	
+Metadata/Items/Gems/SupportGemHerbalismTwo	Herbalism II	4	1	
+Metadata/Items/Gems/SupportGemCannibalism	Cannibalism I	3	1	
+Metadata/Items/Gems/SupportGemCannibalismTwo	Cannibalism II	4	1	
+Metadata/Items/Gem/SupportGemRupture	Rupture	3	1	
+Metadata/Items/Gem/SupportGemCullingStrike	Culling Strike I	4	1	
+Metadata/Items/Gem/SupportGemCullingStrikeTwo	Culling Strike II	5	1	
+Metadata/Items/Gem/SupportGemSpellCascade	Spell Cascade	1	1	
+Metadata/Items/Gems/SupportGemSplinter	Armour Break I	2	1	
+Metadata/Items/Gems/SupportGemSplinterTwo	Armour Break II	3	1	
+Metadata/Items/Gems/SupportGemSplinterThree	Armour Break III	4	1	
+Metadata/Items/Gems/SupportGemLongshot	Longshot I	2	1	
+Metadata/Items/Gems/SupportGemLongshotTwo	Longshot II	3	1	
+Metadata/Items/Gems/SupportGemDiscombobulate	Daze	0	1	
+Metadata/Items/Gem/SupportGemCursedGround	Cursed Ground	3	1	
+Metadata/Items/Gem/SupportGemDoedresUndoing	Doedre's Undoing	0	1	
+Metadata/Items/Gem/SupportGemHayoxisFulmination	Hayoxi's Fulmination	0	1	
+Metadata/Items/Gem/SupportGemZerphisLegacy	Zerphi's Infamy	0	1	
+Metadata/Items/Gem/SupportGemHelbrymsHide	Helbrym's Hide	0	1	
+Metadata/Items/Gems/SupportGemPrimalArmament	Elemental Armament I	1	1	
+Metadata/Items/Gems/SupportGemPrimalArmamentTwo	Elemental Armament II	2	1	
+Metadata/Items/Gems/SupportGemPrimalArmamentThree	Elemental Armament III	5	1	
+Metadata/Items/Gems/SupportGemIngenuity	Cooldown Recovery I	3	1	
+Metadata/Items/Gems/SupportGemIngenuityTwo	Cooldown Recovery II	4	1	
+Metadata/Items/Gem/SkillGemAscendancyElementalExpression	Elemental Expression	0	0	grants_active_skill,spell,area,projectile,trigger,lightning,cold,fire,chaining
+Metadata/Items/Gem/SkillGemIceShot	Ice Shot	9	0	dexterity,grants_active_skill,attack,projectile,cold,repeatable
+Metadata/Items/Gem/SkillGemWarBanner	War Banner	4	0	strength,dexterity,grants_active_skill,banner,buff,persistent,area,aura,duration,conditional
+Metadata/Items/Gem/SkillGemDefianceBanner	Defiance Banner	8	0	strength,dexterity,grants_active_skill,banner,buff,persistent,area,aura,duration,conditional
+Metadata/Items/Gem/SkillGemDreadBanner	Dread Banner	14	0	strength,dexterity,grants_active_skill,banner,buff,persistent,area,aura,duration,conditional
+Metadata/Items/Gem/SkillGemFreezingMark	Freezing Mark	7	0	mark,dexterity,intelligence,grants_active_skill,buff,cold,duration
+Metadata/Items/Gem/SkillGemVoltaicMark	Voltaic Mark	7	0	mark,dexterity,grants_active_skill,buff,lightning,duration
+Metadata/Items/Gem/SkillGemHandOfChayula	Hand of Chayula	9	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,chaos,meta
+Metadata/Items/Gem/SkillGemTimeOfNeed	Time of Need	8	0	strength,intelligence,grants_active_skill,buff,persistent
+Metadata/Items/Gem/SkillGemElementalInvocation	Elemental Invocation	8	0	dexterity,intelligence,grants_active_skill,buff,persistent,trigger,lightning,cold,fire,invocation,meta
+Metadata/Items/Gem/SkillGemAttrition	Attrition	4	0	strength,dexterity,grants_active_skill,buff,persistent
+Metadata/Items/Gem/SkillGemElementalConflux	Elemental Conflux	14	0	intelligence,grants_active_skill,buff,persistent,lightning,cold,fire,duration
+Metadata/Items/Gem/SkillGemEmergencyReload	Emergency Reload	11	0	strength,dexterity,grants_active_skill,buff,duration
+Metadata/Items/Gems/SupportGemFontofBlood	Font of Blood	2	1	
+Metadata/Items/Gems/SupportGemFontofMana	Font of Mana	2	1	
+Metadata/Items/Gems/SupportGemAftershock	Aftershock I	2	1	
+Metadata/Items/Gems/SupportGemAftershockTwo	Aftershock II	4	1	
+Metadata/Items/Gems/SupportGemSlamAftershocks	Tectonic Slams	2	1	
+Metadata/Items/Gem/SkillGemClusterGrenade	Cluster Grenade	13	0	strength,dexterity,grants_active_skill,attack,area,projectile,grenade,fire
+Metadata/Items/Gem/SkillGemTornadoShot	Tornado Shot	11	0	dexterity,grants_active_skill,attack,area,projectile,physical,duration,repeatable,wind
+Metadata/Items/Gem/SkillGemChargeInfusion	Charge Regulation	14	0	dexterity,intelligence,grants_active_skill,buff,persistent
+Metadata/Items/Gem/SupportGemHolyDescent	Holy Descent	5	1	
+Metadata/Items/Gems/SupportGemBurningInscription	Burning Inscription	4	1	
+Metadata/Items/Gem/SkillGemShardScavenger	Shard Scavenger	8	0	strength,dexterity,grants_active_skill,buff,persistent,physical,lightning,cold,fire,duration
+Metadata/Items/Gem/SupportGemDoubleBarrel	Double Barrel I	1	1	
+Metadata/Items/Gem/SupportGemDoubleBarrelTwo	Double Barrel II	2	1	
+Metadata/Items/Gem/SupportGemDoubleBarrelThree	Double Barrel III	5	1	
+Metadata/Items/Gem/SupportGemCombatReload	Ratha's Assault	0	1	
+Metadata/Items/Gem/SupportGemAutoReload	Auto Reload	0	1	
+Metadata/Items/Gem/SupportGemAmmoConservation	Ammo Conservation I	2	1	
+Metadata/Items/Gem/SupportGemAmmoConservationTwo	Ammo Conservation II	4	1	
+Metadata/Items/Gem/SupportGemAmmoConservationThree	Ammo Conservation III	5	1	
+Metadata/Items/Gem/SupportGemAmmoConservationFour	Arjun's Medal	0	1	
+Metadata/Items/Gem/SupportGemNimbleReload	Nimble Reload	4	1	
+Metadata/Items/Gem/SupportGemFreshClip	Fresh Clip I	2	1	
+Metadata/Items/Gem/SupportGemFreshClipTwo	Fresh Clip II	4	1	
+Metadata/Items/Gem/SupportGemSacrificialLamb	Sacrificial Lamb I	1	1	
+Metadata/Items/Gem/SupportGemSacrificialLambTwo	Sacrificial Lamb II	3	1	
+Metadata/Items/Gem/SkillGemOverwhelmingPresence	Overwhelming Presence	8	0	strength,grants_active_skill,buff,persistent,aura
+Metadata/Items/Gem/SkillGemAlchemistsBoon	Alchemist's Boon	14	0	dexterity,grants_active_skill,buff,persistent,aura
+Metadata/Items/Gem/SkillGemReapersInvocation	Reaper's Invocation	14	0	dexterity,intelligence,grants_active_skill,buff,persistent,trigger,invocation,meta
+Metadata/Items/Gem/SkillGemSacrifice	Sacrifice	14	0	buff,intelligence,grants_active_skill,minion,persistent
+Metadata/Items/Gem/SkillGemArchmage	Archmage	14	0	intelligence,grants_active_skill,buff,persistent,lightning
+Metadata/Items/Gem/SkillGemMagneticSalvo	Magnetic Salvo	13	0	dexterity,grants_active_skill,attack,area,projectile,lightning
+Metadata/Items/Gem/SkillGemFreezingSalvo	Freezing Salvo	3	0	dexterity,grants_active_skill,attack,area,projectile,cold,repeatable
+Metadata/Items/Gem/SkillGemBerserk	Berserk	14	0	strength,grants_active_skill,buff,persistent
+Metadata/Items/Gem/SkillGemHeraldOfPlague	Herald of Plague	8	0	dexterity,grants_active_skill,buff,persistent,chaos,herald
+Metadata/Items/Gem/SkillGemHeraldOfBlood	Herald of Blood	4	0	buff,strength,dexterity,grants_active_skill,attack,persistent,area,physical,herald,payoff
+Metadata/Items/Gem/SkillGemWitheringPresence	Withering Presence	4	0	intelligence,grants_active_skill,buff,persistent,aura,chaos,duration
+Metadata/Items/Gem/SkillGemRavenousSwarm	Ravenous Swarm	4	0	buff,intelligence,grants_active_skill,minion,persistent,physical,chaos,duration
+Metadata/Items/Gem/SkillGemMirageArcher	Mirage Archer	8	0	buff,dexterity,grants_active_skill,persistent,trigger,duration,meta
+Metadata/Items/Gem/SkillGemCombatFrenzy	Combat Frenzy	8	0	dexterity,grants_active_skill,buff,persistent
+Metadata/Items/Gems/SkillGemCastOnBlock	Cast on Block	0	0	buff,grants_active_skill,persistent,trigger,meta
+Metadata/Items/Gems/SkillGemCastCurseOnBlock	Curse on Block	0	0	buff,dexterity,intelligence,grants_active_skill,persistent,trigger,meta
+Metadata/Items/Gem/SkillGemGatheringStorm	Gathering Storm	13	0	dexterity,intelligence,grants_active_skill,attack,area,melee,lightning,duration,channelling,travel
+Metadata/Items/Gem/SupportGemBranchingFissures	Branching Fissures I	3	1	
+Metadata/Items/Gem/SupportGemBranchingFissuresTwo	Branching Fissures II	5	1	
+Metadata/Items/Gem/SupportGemUpheaval	Upheaval I	1	1	
+Metadata/Items/Gem/SupportGemUpheavalTwo	Upheaval II	5	1	
+Metadata/Items/Gem/SupportGemKaomsMadness	Kaom's Madness	0	1	
+Metadata/Items/Gems/SupportGemDespoiler	Lasting Ground	0	1	
+Metadata/Items/Gem/SupportGemRicochet	Ricochet I	2	1	
+Metadata/Items/Gem/SupportGemRicochetTwo	Ricochet II	4	1	
+Metadata/Items/Gem/SupportGemAncestralUrgency	Urgent Totems I	2	1	
+Metadata/Items/Gem/SupportGemAncestralUrgencyTwo	Urgent Totems II	3	1	
+Metadata/Items/Gem/SupportGemAncestralUrgencyThree	Urgent Totems III	4	1	
+Metadata/Items/Gem/SupportGemLongFuse	Long Fuse I	4	1	
+Metadata/Items/Gem/SupportGemLongFuseTwo	Long Fuse II	5	1	
+Metadata/Items/Gem/SupportGemPayload	Payload	4	1	
+Metadata/Items/Gem/SupportGemStripAway	Potent Exposure	2	1	
+Metadata/Items/Gem/SupportGemIronwood	Reinforced Totems I	3	1	
+Metadata/Items/Gem/SupportGemIronwoodTwo	Reinforced Totems II	5	1	
+Metadata/Items/Gem/SupportGemConsideredCasting	Considered Casting	2	1	
+Metadata/Items/Gem/SupportGemWildshards	Wildshards I	3	1	
+Metadata/Items/Gem/SupportGemWildshardsTwo	Wildshards II	5	1	
+Metadata/Items/Gem/SupportGemWildshardsThree	Sione's Temper	0	1	
+Metadata/Items/Gem/SupportGemIcicle	Icicle	2	1	
+Metadata/Items/Gem/SupportGemGlacier	Glacier	2	1	
+Metadata/Items/Gem/SupportGemHeft	Heft	5	1	
+Metadata/Items/Gems/SupportGemRisingTempest	Rising Tempest	2	1	
+Metadata/Items/Gem/SupportGemExtraction	Extraction	3	1	
+Metadata/Items/Gem/SupportGemAstralProjection	Astral Projection	3	1	
+Metadata/Items/Gem/SupportGemPracticedCombo	Practiced Combo	3	1	
+Metadata/Items/Gem/SupportGemCulmination	Culmination I	3	1	
+Metadata/Items/Gem/SupportGemCulminationTwo	Culmination II	5	1	
+Metadata/Items/Gem/SupportGemExpanse	Expanse	1	1	
+Metadata/Items/Gem/SupportGemExcise	Excise	2	1	
+Metadata/Items/Gem/SupportGemExecrate	Execrate	3	1	
+Metadata/Items/Gem/SupportGemEnergyRetention	Energy Retention	3	1	
+Metadata/Items/Gem/SupportGemFerocity	Ferocity	0	1	
+Metadata/Items/Gem/SupportGemAblation	Sacrificial Offering	3	1	
+Metadata/Items/Gem/SupportGemGuatelitzi	Guatelitzi's Ablation	0	1	
+Metadata/Items/Gem/SupportGemDanseMacabre	Danse Macabre	2	1	
+Metadata/Items/Gem/SupportGemCapacitor	Energy Capacitor	3	1	
+Metadata/Items/Gem/SupportGemImpetus	Boundless Energy I	2	1	
+Metadata/Items/Gem/SupportGemImpetusTwo	Boundless Energy II	4	1	
+Metadata/Items/Gem/SupportGemDissipate	Harmonic Remnants I	2	1	
+Metadata/Items/Gem/SupportGemDissipateTwo	Harmonic Remnants II	3	1	
+Metadata/Items/Gem/SupportGemFluke	Fluke	3	1	
+Metadata/Items/Gem/SupportGemFlukeTwo	Ixchel's Torment	0	1	
+Metadata/Items/Gem/SupportGemZenith	Zenith I	1	1	
+Metadata/Items/Gem/SupportGemZenithTwo	Zenith II	3	1	
+Metadata/Items/Gem/SupportGemBidding	Bidding I	2	1	
+Metadata/Items/Gem/SupportGemBiddingTwo	Bidding II	4	1	
+Metadata/Items/Gem/SupportGemBiddingThree	Bidding III	5	1	
+Metadata/Items/Gem/SupportGemCommandment	Commandment	0	1	
+Metadata/Items/Gem/SupportGemAdhere	Adhesive Grenades I	2	1	
+Metadata/Items/Gem/SupportGemAdhereTwo	Adhesive Grenades II	3	1	
+Metadata/Items/Gem/SupportGemRetaliate	Retaliate I	2	1	
+Metadata/Items/Gem/SupportGemRetaliateTwo	Retaliate II	4	1	
+Metadata/Items/Gem/SupportGemSalvo	Salvo	3	1	
+Metadata/Items/Gem/SupportGemCadence	Cadence	2	1	
+Metadata/Items/Gem/SupportGemVolt	Volt	2	1	
+Metadata/Items/Gem/SupportGemBoneShrapnel	Bone Shrapnel	2	1	
+Metadata/Items/Gem/SupportGemAlignment	Alignment I	3	1	
+Metadata/Items/Gem/SupportGemAlignmentTwo	Alignment II	4	1	
+Metadata/Items/Gem/SupportGemAlignmentThree	Alignment III	5	1	
+Metadata/Items/Gem/SupportGemDerange	Derange	4	1	
+Metadata/Items/Gem/SupportGemChargedShots	Charged Shots I	3	1	
+Metadata/Items/Gem/SupportGemChargedShotsTwo	Charged Shots II	5	1	
+Metadata/Items/Gem/SupportGemProfanity	Profanity I	1	1	
+Metadata/Items/Gem/SupportGemProfanityTwo	Profanity II	5	1	
+Metadata/Items/Gem/SupportGemBurgeon	Burgeon I	1	1	
+Metadata/Items/Gem/SupportGemBurgeonTwo	Burgeon II	4	1	
+Metadata/Items/Gem/SupportGemSteadfast	Steadfast I	1	1	
+Metadata/Items/Gem/SupportGemSteadfastTwo	Steadfast II	3	1	
+Metadata/Items/Gem/SupportGemFlamepierce	Flamepierce	0	1	
+Metadata/Items/Gem/SupportGemFreezefork	Freezefork	0	1	
+Metadata/Items/Gem/SupportGemStormchain	Stormchain	0	1	
+Metadata/Items/Gem/SupportGemVerglas	Verglas	3	1	
+Metadata/Items/Gem/SupportGemEmbitter	Embitter	2	1	
+Metadata/Items/Gem/SupportGemBattershout	Battershout	1	1	
+Metadata/Items/Gem/SupportGemAbidingHex	Abiding Hex	2	1	
+Metadata/Items/Gem/SupportGemRustedSpikes	Rusted Spikes	0	1	
+Metadata/Items/Gem/SupportGemCrazedMinions	Crazed Minions	4	1	
+Metadata/Items/Gem/SupportGemSpectralVolley	Spectral Volley	4	1	
+Metadata/Items/Gem/SupportGemDeathmarch	Deathmarch	2	1	
+Metadata/Items/Gem/SupportGemAcrimony	Acrimony	2	1	
+Metadata/Items/Gem/SupportGemConcoct	Concoct I	2	1	
+Metadata/Items/Gem/SupportGemConcoctTwo	Concoct II	4	1	
+Metadata/Items/Gem/SupportGemAmbrosia	Ambrosia	2	1	
+Metadata/Items/Gem/SupportGemAmbrosiaTwo	Ambrosia II	3	1	
+Metadata/Items/Gem/SupportGemDomain	Persistent Ground I	2	1	
+Metadata/Items/Gem/SupportGemDomainTwo	Persistent Ground II	3	1	
+Metadata/Items/Gem/SupportGemDomainThree	Persistent Ground III	5	1	
+Metadata/Items/Gem/SupportGemFigurehead	Selfless Remnants	2	1	
+Metadata/Items/Gem/SupportGemInterlude	Remnant Potency I	2	1	
+Metadata/Items/Gem/SupportGemInterludeTwo	Remnant Potency II	3	1	
+Metadata/Items/Gem/SupportGemInterludeThree	Remnant Potency III	4	1	
+Metadata/Items/Gem/SupportGemReverberate	Reverberate	0	1	
+Metadata/Items/Gem/SupportGemClash	Clash	3	1	
+Metadata/Items/Gem/SupportGemMalady	Malady	0	1	
+Metadata/Items/Gem/SupportGemSyzygy	Syzygy	4	1	
+Metadata/Items/Gem/SupportGemOverextend	Overextend	0	1	
+Metadata/Items/Gem/SupportGemRetreat	Retreat I	1	1	
+Metadata/Items/Gem/SupportGemRetreatTwo	Retreat II	3	1	
+Metadata/Items/Gem/SupportGemRetreatThree	Retreat III	5	1	
+Metadata/Items/Gem/SupportGemPursuit	Pursuit I	1	1	
+Metadata/Items/Gem/SupportGemPursuitTwo	Pursuit II	3	1	
+Metadata/Items/Gem/SupportGemPursuitThree	Pursuit III	5	1	
+Metadata/Items/Gem/SupportGemReach	Overreach	2	1	
+Metadata/Items/Gem/SupportGemCommiserate	Commiserate	2	1	
+Metadata/Items/Gem/SupportGemBlindside	Blindside	1	1	
+Metadata/Items/Gem/SupportGemHitAndRun	Hit and Run	4	1	
+Metadata/Items/Gem/SupportGemCracklingBarrier	Crackling Barrier	2	1	
+Metadata/Items/Gem/SupportGemDefy	Defy I	2	1	
+Metadata/Items/Gem/SupportGemDefyTwo	Defy II	5	1	
+Metadata/Items/Gem/SupportGemVolatility	Volatility	3	1	
+Metadata/Items/Gem/SupportGemMuster	Muster	3	1	
+Metadata/Items/Gem/SupportGemEnormity	Hulking Minions	4	1	
+Metadata/Items/Gem/SupportGemCaltrops	Caltrops	3	1	
+Metadata/Items/Gem/SupportGemHaemocrystals	Haemocrystals	3	1	
+Metadata/Items/Gem/SupportGemSpar	Spar	0	1	
+Metadata/Items/Gem/SupportGemDauntless	Dauntless	0	1	
+Metadata/Items/Gem/SupportGemMagnetism	Magnetic Remnants	0	1	
+Metadata/Items/Gem/SupportGemAncestralCall	Ancestral Call I	4	1	
+Metadata/Items/Gem/SupportGemAncestralCallTwo	Ancestral Call II	5	1	
+Metadata/Items/Gem/SupportGemQuillBurst	Quill Burst	3	1	
+Metadata/Items/Gem/SupportGemAncestralAid	Ancestral Aid	0	1	
+Metadata/Items/Gem/SupportGemShockingLeap	Shocking Leap	2	1	
+Metadata/Items/Gem/SupportGemBarbs	Barbs I	3	1	
+Metadata/Items/Gem/SupportGemBarbsTwo	Barbs II	5	1	
+Metadata/Items/Gem/SupportGemBarbsThree	Barbs III	5	1	
+Metadata/Items/Gem/SupportGemArmsLength	Arms Length	0	1	
+Metadata/Items/Gem/SupportGemCharmBounty	Charm Bounty	0	1	
+Metadata/Items/Gem/SupportGemThornskin	Thornskin I	2	1	
+Metadata/Items/Gem/SupportGemThornskinTwo	Thornskin II	4	1	
+Metadata/Items/Gem/SupportGemMysticism	Mysticism I	2	1	
+Metadata/Items/Gem/SupportGemMysticismTwo	Mysticism II	4	1	
+Metadata/Items/Gem/SupportGemDireStrike	Direstrike I	2	1	
+Metadata/Items/Gem/SupportGemDireStrikeTwo	Direstrike II	4	1	
+Metadata/Items/Gem/SupportGemUpwelling	Upwelling I	2	1	
+Metadata/Items/Gem/SupportGemUpwellingTwo	Upwelling II	4	1	
+Metadata/Items/Gem/SupportGemWarmBlooded	Warm Blooded	3	1	
+Metadata/Items/Gem/SupportGemCoolHeaded	Cool Headed	3	1	
+Metadata/Items/Gem/SupportGemStrongHearted	Strong Hearted	3	1	
+Metadata/Items/Gem/SupportGemUntouchable	Untouchable	0	1	
+Metadata/Items/Gem/SupportGemRefraction	Refraction I	2	1	
+Metadata/Items/Gem/SupportGemRefractionTwo	Refraction II	3	1	
+Metadata/Items/Gem/SupportGemRefractionThree	Refraction III	5	1	
+Metadata/Items/Gem/SupportGemGreatwood	Cirel's Cultivation	0	1	
+Metadata/Items/Gem/SupportGemSplinteringTotem	Splinter Totem I	3	1	
+Metadata/Items/Gem/SupportGemSplinteringTotemTwo	Splinter Totem II	5	1	
+Metadata/Items/Gem/SupportGemPunchThrough	Punch Through	3	1	
+Metadata/Items/Gem/SupportGemRip	Rip	3	1	
+Metadata/Items/Gem/SupportGemTear	Tear	3	1	
+Metadata/Items/Gem/SupportGemBrink	Brink I	1	1	
+Metadata/Items/Gem/SupportGemBrinkTwo	Brink II	3	1	
+Metadata/Items/Gem/SupportGemTireless	Tireless	1	1	
+Metadata/Items/Gem/SupportGemVolcanicEruption	Volcanic Eruption	2	1	
+Metadata/Items/Gem/SupportGemRetort	Frenzied Riposte	2	1	
+Metadata/Items/Gem/SupportGemTwofold	Heightened Charges	2	1	
+Metadata/Items/Gem/SupportGemIncision	Incision	4	1	
+Metadata/Items/Gem/SupportGemCatharsis	Catharsis	2	1	
+Metadata/Items/Gem/SupportGemDelayedGratification	Delayed Gratification	2	1	
+Metadata/Items/Gem/SupportGemLoyalty	Loyalty	2	1	
+Metadata/Items/Gem/SupportGemRomirasRequital	Romira's Requital	0	1	
+Metadata/Items/Gem/SupportGemRearm	Rearm I	3	1	
+Metadata/Items/Gem/SupportGemRearmTwo	Rearm II	5	1	
+Metadata/Items/Gem/SupportGemDelayedReaction	Delayed Reaction	4	1	
+Metadata/Items/Gem/SupportGemGambleshot	Gambleshot	3	1	
+Metadata/Items/Gem/SupportGemUnerringPower	Unerring Power	0	1	
+Metadata/Items/Gem/SupportGemImpale	Impale	4	1	
+Metadata/Items/Gem/SupportGemPerfection	Perfection	4	1	
+Metadata/Items/Gem/SupportGemDeliberation	Deliberation	3	1	
+Metadata/Items/Gem/SupportGemExpedite	Short Fuse I	2	1	
+Metadata/Items/Gem/SupportGemExpediteTwo	Short Fuse II	4	1	
+Metadata/Items/Gem/SupportGemUndermine	Undermine	0	1	
+Metadata/Items/Gem/SupportGemSingleOut	Mark for Death	2	1	
+Metadata/Items/Gem/SupportGemSingleOutTwo	Mark for Death II	4	1	
+Metadata/Items/Gem/SupportGemAdmixture	Admixture	2	1	
+Metadata/Items/Gem/SupportGemStoicism	Stoicism I	3	1	
+Metadata/Items/Gem/SupportGemStoicismTwo	Stoicism II	5	1	
+Metadata/Items/Gem/SupportGemGrudge	Relentless Rage	0	1	
+Metadata/Items/Gem/SupportGemBrambleslam	Brambleslam	5	1	
+Metadata/Items/Gem/SupportGemInhibitor	Inhibitor	2	1	
+Metadata/Items/Gem/SupportGemStaticShocks	Static Shocks	3	1	
+Metadata/Items/Gem/SupportGemHardyTotems	Hardy Totems I	2	1	
+Metadata/Items/Gem/SupportGemHardyTotemsTwo	Hardy Totems II	4	1	
+Metadata/Items/Gem/SupportGemHardyTotemsThree	Tawhoa's Tending	0	1	
+Metadata/Items/Gem/SupportGemSuffuse	Encroaching Ground	2	1	
+Metadata/Items/Gem/SkillGemUniqueBreachLightningBolt	Lightning Bolt	0	0	intelligence,grants_active_skill,spell,area,trigger,lightning,repeatable
+Metadata/Items/Gem/SkillGemWhirlwindLance	Whirlwind Lance	11	0	dexterity,grants_active_skill,attack,area,projectile,duration,repeatable,wind
+Metadata/Items/Gem/SkillGemPrimalStrikes	Primal Strikes	9	0	dexterity,grants_active_skill,attack,area,melee,strike,lightning,payoff
+Metadata/Items/Gem/SkillGemCullTheWeak	Cull The Weak	3	0	dexterity,grants_active_skill,attack,area,melee,strike
+Metadata/Items/Gem/SkillGemFangsOfFrost	Fangs of Frost	3	0	dexterity,grants_active_skill,attack,area,melee,strike,cold
+Metadata/Items/Gem/SkillGemWindSerpentsFury	Wind Serpent's Fury	13	0	dexterity,grants_active_skill,attack,area,melee,sustained,conditional,wind
+Metadata/Items/Gem/SkillGemRake	Rake	3	0	dexterity,grants_active_skill,attack,area,melee,strike,physical
+Metadata/Items/Gem/SkillGemBloodhoundsMark	Bloodhound's Mark	9	0	mark,dexterity,grants_active_skill,attack,area,trigger,physical,duration,payoff
+Metadata/Items/Gem/SkillGemTameBeast	Tame Beast	7	0	dexterity,grants_active_skill,minion,companion,persistent,duration
+Metadata/Items/Gem/SkillGemSpearOfSolaris	Spear of Solaris	13	0	dexterity,grants_active_skill,attack,area,projectile,sustained,fire,conditional
+Metadata/Items/Gem/SkillGemStormLance	Storm Lance	5	0	dexterity,grants_active_skill,attack,area,projectile,sustained,lightning,duration,repeatable
+Metadata/Items/Gem/SkillGemParry	Parry	0	0	grants_active_skill,attack,melee,physical,duration,channelling
+Metadata/Items/Gem/SkillGemElementalSundering	Elemental Sundering	11	0	dexterity,grants_active_skill,attack,area,melee,lightning,cold,fire,nova,payoff
+Metadata/Items/Gems/SkillGemSummonBeast	Companion: {0}	0	0	dexterity,grants_active_skill,minion,companion,persistent
+Metadata/Items/Gems/SkillGemCastOnCharmUse	Cast on Charm Use	0	0	grants_active_skill,buff,persistent,trigger,meta
+Metadata/Items/Gem/SkillGemTrinity	Trinity	14	0	dexterity,intelligence,grants_active_skill,buff,persistent,lightning,cold,fire
+Metadata/Items/Gems/SkillGemTrailOfCaltrops	Trail of Caltrops	8	0	dexterity,grants_active_skill,attack,buff,persistent,area,projectile,trigger,physical,duration,hazard
+Metadata/Items/Gem/SkillGemAscendancyInfuseWeapon	Elemental Surge	0	0	grants_active_skill,attack,area,trigger,lightning,cold,fire
+Metadata/Items/Gem/SkillGemChaoticInfusion	Chaotic Surge	0	0	grants_active_skill,attack,area,trigger,chaos
+Metadata/Items/Gems/SkillGemLightningSpellOnHit	Thundergod's Wrath	0	0	grants_active_skill,buff,persistent,trigger,lightning,meta
+Metadata/Items/Gem/SkillGemConvalescence	Convalescence	4	0	intelligence,grants_active_skill,spell,buff,persistent,duration
+Metadata/Items/Gem/SkillGemGeminiSurge	Gemini Surge	0	0	grants_active_skill,attack,area,trigger,cold,fire
+Metadata/Items/Gem/SkillGemWingBlast	Wing Blast	3	0	strength,intelligence,grants_active_skill,attack,shapeshift,wyvern,area,melee,wind
+Metadata/Items/Gem/SkillGemExplodingPoisonToad	Bursting Fen Toad	0	0	grants_active_skill,attack,area,trigger,physical,chaos
+Metadata/Items/Gem/SkillGemOilBarrage	Oil Barrage	9	0	strength,intelligence,grants_active_skill,attack,shapeshift,wyvern,area,projectile,sustained,channelling
+Metadata/Items/Gem/SkillGemIronWard	Iron Ward	4	0	strength,grants_active_skill,buff,persistent,area,physical,nova
+Metadata/Items/Gem/SkillGemWyvernFlameBreath	Flame Breath	13	0	strength,intelligence,grants_active_skill,attack,shapeshift,wyvern,area,sustained,fire,duration,channelling,detonator
+Metadata/Items/Gem/SkillGemEntangle	Entangle	1	0	strength,intelligence,grants_active_skill,spell,area,sustained,physical,duration,repeatable,plant
+Metadata/Items/Gem/SkillGemIceFragments	Ice Fragments	0	0	grants_active_skill,attack,area,projectile,trigger,cold
+Metadata/Items/Gem/SkillGemWolfShred	Shred	0	0	grants_active_skill,attack,shapeshift,wolf,area,melee,strike,projectile,trigger,cold,payoff
+Metadata/Items/Gem/SkillGemBearFuryOfTheMountain	Fury of the Mountain	5	0	strength,intelligence,grants_active_skill,attack,shapeshift,bear,area,melee,slam,sustained,duration,channelling
+Metadata/Items/Gem/SkillGemWolfCrossSlash	Cross Slash	7	0	strength,intelligence,grants_active_skill,attack,shapeshift,wolf,area,melee
+Metadata/Items/Gem/SkillGemIcestorm	Icestorm	0	0	intelligence,grants_active_skill,spell,area,sustained,cold,duration,payoff,repeatable,storm
+Metadata/Items/Gem/SkillGemPinnacleOfPower	Pinnacle of Power	0	0	grants_active_skill,spell,buff,lightning,cold,fire,duration,conditional
+Metadata/Items/Gem/SkillGemCrossbowRequiem	Requiem	0	0	grants_active_skill,attack,area,ammunition,projectile,cold,conditional
+Metadata/Items/Gem/SkillGemLunarAssault	Lunar Assault	1	0	strength,intelligence,grants_active_skill,attack,shapeshift,wolf,area,melee,strike,cold
+Metadata/Items/Gem/SkillGemHeartOfIce	Heart of Ice	0	0	intelligence,grants_active_skill,spell,buff,persistent,aura,cold
+Metadata/Items/Gem/SkillGemWyvernDevour	Devour	5	0	strength,intelligence,grants_active_skill,attack,shapeshift,wyvern,area,melee,slam
+Metadata/Items/Gem/SkillGemThrashingVines	Thrashing Vines	9	0	strength,intelligence,grants_active_skill,spell,area,sustained,physical,duration,plant
+Metadata/Items/Gem/SkillGemWolfLunarBlessing	Lunar Blessing	13	0	warcry,strength,intelligence,grants_active_skill,attack,shapeshift,buff,wolf,area,trigger,cold,duration
+Metadata/Items/Gem/SkillGemWolfArcticHowl	Arctic Howl	5	0	strength,intelligence,grants_active_skill,warcry,shapeshift,buff,wolf,area,cold,duration,nova
+Metadata/Items/Gem/SupportGemLivingLightning	Living Lightning	2	1	
+Metadata/Items/Gem/SupportGemLivingLightningTwo	Living Lightning II	4	1	
+Metadata/Items/Gem/SupportGemFrozenSpite	Frozen Spite	2	1	
+Metadata/Items/Gem/SupportGemShockingRift	Electromagnetism	3	1	
+Metadata/Items/Gem/SupportGemPietysMercy	Dominus' Grasp	0	1	
+Metadata/Items/Gem/SupportGemFlamePillar	Flame Pillar	0	1	
+Metadata/Items/Gem/SupportGemStreamlinedRounds	Streamlined Rounds	3	1	
+Metadata/Items/Gem/SupportGemPerfectedEndurance	Perfected Endurance	4	1	
+Metadata/Items/Gem/SupportGemEnduringImpact	Enduring Impact I	1	1	
+Metadata/Items/Gem/SupportGemEnduringImpactTwo	Enduring Impact II	4	1	
+Metadata/Items/Gem/SupportGemCrater	Crater	2	1	
+Metadata/Items/Gem/SupportGemVanguard	Vanguard I	1	1	
+Metadata/Items/Gem/SupportGemVanguardTwo	Vanguard II	2	1	
+Metadata/Items/Gem/SupportGemCrystallineShards	Crystalline Shards	1	1	
+Metadata/Items/Gem/SupportGemSkitteringStone	Skittering Stone I	2	1	
+Metadata/Items/Gem/SupportGemSkitteringStoneTwo	Skittering Stone II	4	1	
+Metadata/Items/Gem/SupportGemDiallasDesire	Dialla's Desire	0	1	
+Metadata/Items/Gem/SupportGemKalisasCrescendo	Kalisa's Crescendo	0	1	
+Metadata/Items/Gem/SupportGemDurability	Durability	2	1	
+Metadata/Items/Gem/SupportGemXophsPyre	Xoph's Pyre	0	1	
+Metadata/Items/Gem/SupportGemEshsRadiance	Esh's Radiance	0	1	
+Metadata/Items/Gem/SupportGemTulsStillness	Tul's Stillness	0	1	
+Metadata/Items/Gem/SupportGemUulNetolsEmbrace	Uul-Netol's Embrace	0	1	
+Metadata/Items/Gem/SupportGemRakiatasFlow	Rakiata's Flow	0	1	
+Metadata/Items/Gem/SupportGemRigwaldsFerocity	Rigwald's Ferocity	0	1	
+Metadata/Items/Gem/SupportGemUhtredsExodus	Uhtred's Exodus	0	1	
+Metadata/Items/Gem/SupportGemUhtredsOmen	Uhtred's Omen	0	1	
+Metadata/Items/Gem/SupportGemUhtredsAugury	Uhtred's Augury	0	1	
+Metadata/Items/Gem/SupportGemDaressosPassion	Daresso's Passion	0	1	
+Metadata/Items/Gem/SupportGemAtzirisAllure	Atziri's Allure	0	1	
+Metadata/Items/Gem/SupportGemAtzirisCommunion	Atziri's Communion	0	1	
+Metadata/Items/Gem/SupportGemAtzirisImpatience	Atziri's Impatience	0	1	
+Metadata/Items/Gem/SupportGemTacatisIre	Tacati's Ire	0	1	
+Metadata/Items/Gem/SupportGemZarokhsRefrain	Zarokh's Refrain	0	1	
+Metadata/Items/Gem/SupportGemGarukhansResolve	Garukhan's Resolve	0	1	
+Metadata/Items/Gem/SupportGemKurgalsLeash	Kurgal's Leash	0	1	
+Metadata/Items/Gem/SupportGemKulemaksDominion	Kulemak's Dominion	0	1	
+Metadata/Items/Gem/SupportGemAmanamusTithe	Amanamu's Tithe	0	1	
+Metadata/Items/Gem/SupportGemVarashtasBlessing	Varashta's Blessing	0	1	
+Metadata/Items/Gem/SupportGemArbitersIgnition	Arbiter's Ignition	0	1	
+Metadata/Items/Gem/SupportGemArakaalisLust	Arakaali's Lust	0	1	
+Metadata/Items/Gem/SupportGemTasaliosRhythm	Tasalio's Rhythm	0	1	
+Metadata/Items/Gem/SupportGemXibaquasRending	Xibaqua's Rending	0	1	
+Metadata/Items/Gem/SupportGemKhatalsRejuvenation	Khatal's Rejuvenation	0	1	
+Metadata/Items/Gem/SupportGemMorganasTempest	Morgana's Tempest	0	1	
+Metadata/Items/Gem/SkillGemForgeHammer	Forge Hammer	9	0	strength,grants_active_skill,attack,area,melee,slam,fire,duration
+Metadata/Items/Gem/SkillGemFulmination	Fulmination	0	0	intelligence,grants_active_skill,buff,persistent,aura,lightning
+Metadata/Items/Gem/SkillGemMortarCannon	Mortar Cannon	11	0	totem,strength,dexterity,grants_active_skill,grenade,duration,meta
+Metadata/Items/Gem/SkillGemAncestralCry	Ancestral Cry	13	0	warcry,strength,grants_active_skill,attack,buff,area,melee,slam,projectile,trigger,fire,duration,nova,conditional
+Metadata/Items/Gem/SkillGemPrimalBounty	Primal Bounty	0	0	grants_active_skill,buff,trigger
+Metadata/Items/Gem/SkillGemFeastOfFlesh	Feast of Flesh	0	0	intelligence,grants_active_skill,spell,buff,area,nova,repeatable
+Metadata/Items/Gem/SkillGemToxicDomain	Toxic Domain	13	0	buff,dexterity,grants_active_skill,attack,area,physical,chaos,duration,plant
+Metadata/Items/Gem/SkillGemSpellslinger	Spellslinger	0	0	intelligence,grants_active_skill,buff,persistent,trigger,invocation,meta
+Metadata/Items/Gem/SkillGemIceTippedArrows	Ice-Tipped Arrows	5	0	dexterity,grants_active_skill,spell,attack,buff,area,projectile,trigger,cold,duration
+Metadata/Items/Gems/SkillGemCracklingPalm	Crackling Palm	0	0	buff,grants_active_skill,attack,persistent,area,lightning
+Metadata/Items/Gems/SkillGemFuturePast	Future-Past	0	0	buff,grants_active_skill,persistent,duration
+Metadata/Items/Gems/SkillGemRunicTempering	Runic Tempering	0	0	grants_active_skill,channelling
+Metadata/Items/Gems/SkillGemHisWinnowingFlame	His Winnowing Flame	0	0	intelligence,grants_active_skill,spell,area,trigger,fire,payoff
+Metadata/Items/Gems/SkillGemHisFoulEmergence	His Foul Emergence	0	0	intelligence,grants_active_skill,spell,area,physical,chaos,duration,repeatable
+Metadata/Items/Gem/SkillGemSiphonElements	Siphon Elements	8	0	intelligence,grants_active_skill,buff,persistent,lightning,cold,fire,remnant
+Metadata/Items/Gem/SkillGemFrostDarts	Frost Darts	3	0	intelligence,grants_active_skill,spell,area,projectile,cold,payoff,repeatable
+Metadata/Items/Gem/SkillGemTriggeredAbyssalApparition	Abyssal Apparition	0	0	grants_active_skill,spell,trigger
+Metadata/Items/Gems/SupportGemCreepingChill	Creeping Chill	1	1	
+Metadata/Items/Gems/SkillGemBriarpatch	Briarpatch	4	0	buff,strength,intelligence,grants_active_skill,spell,persistent,area,sustained,physical,duration,plant
+Metadata/Items/Gems/SkillGemEternalRage	Eternal Rage	14	0	strength,grants_active_skill,buff,persistent
+Metadata/Items/Gems/SkillGemSavageFury	Savage Fury	4	0	strength,intelligence,grants_active_skill,buff,persistent,duration
+Metadata/Items/Gems/SkillGemWalkingCalamity	Walking Calamity	13	0	strength,intelligence,grants_active_skill,attack,shapeshift,buff,bear,area,trigger,fire,duration,conditional
+Metadata/Items/Gems/SkillGemTheStarsAnswer	The Stars Answer	0	0	grants_active_skill,spell,buff,area,trigger,physical,cold,duration
+Metadata/Items/Gems/SkillGemAscendancyApocalypse	Apocalypse	0	0	buff,grants_active_skill,spell,area,trigger,lightning,cold,fire,duration,conditional,storm
+Metadata/Items/Gems/SupportGemMarkOfSiphoning	Mark of Siphoning	1	1	
+Metadata/Items/Gems/SupportGemMarkOfSiphoningTwo	Mark of Siphoning II	4	1	
+Metadata/Items/Gems/SupportGemThrillOfTheKill	Thrill of the Kill	1	1	
+Metadata/Items/Gems/SupportGemThrillOfTheKillTwo	Thrill of the Kill II	3	1	
+Metadata/Items/Gems/SupportGemExposingCry	Exposing Cry	4	1	
+Metadata/Items/Gems/SupportGemOpeningMove	Opening Move	1	1	
+Metadata/Items/Gems/SupportGemExplosiveGrowth	Accelerated Growth	2	1	
+Metadata/Items/Gems/SupportGemExplosiveGrowthTwo	Accelerated Growth II	5	1	
+Metadata/Items/Gems/SupportGemFanTheFlames	Fan The Flames	2	1	
+Metadata/Items/Gems/SupportGemFanTheFlamesTwo	Fan The Flames II	4	1	
+Metadata/Items/Gems/SupportGemDeadlyCurrent	Coursing Current	1	1	
+Metadata/Items/Gems/SkillGemMirrorOfRefraction	Mirror of Refraction	0	0	intelligence,grants_active_skill,buff,persistent,duration
+Metadata/Items/Gem/SkillGemBarkskin	Barkskin	8	0	strength,intelligence,grants_active_skill,buff,persistent,duration
+Metadata/Items/Gem/SkillGemFeralInvocation	Feral Invocation	14	0	strength,intelligence,grants_active_skill,buff,persistent,invocation,meta
+Metadata/Items/Gem/SupportGemPoisonSpores	Poison Spores	3	1	
+Metadata/Items/Gem/SupportGemDeadlyResolve	Deadly Resolve	3	1	
+Metadata/Items/Gem/SupportGemAdvancingStorm	Advancing Storm	4	1	
+Metadata/Items/Gems/SupportGemEchoingCry	Echoing Cry	4	1	
+Metadata/Items/Gems/SupportGemGorge	Gorge	2	1	
+Metadata/Items/Gems/SupportGemEmpoweredSparks	Empowered Sparks I	2	1	
+Metadata/Items/Gems/SupportGemControlledHazard	Controlled Hazard	4	1	
+Metadata/Items/Gems/SupportGemBrittleArmour	Brittle Armour	3	1	
+Metadata/Items/Gems/SupportGemRendingApex	Rending Apex	3	1	
+Metadata/Items/Gems/SupportGemPracticalMagic	Practical Magic I	3	1	
+Metadata/Items/Gems/SupportGemPracticalMagicTwo	Practical Magic II	5	1	
+Metadata/Items/Gems/SupportGemBlazingCritical	Blazing Critical	4	1	
+Metadata/Items/Gems/SupportGemConcussiveSpells	Concussive Spells	4	1	
+Metadata/Items/Gems/SupportGemEternalMark	Eternal Mark	3	1	
+Metadata/Items/Gems/SupportGemCatalysingElements	Catalysing Elements	5	1	
+Metadata/Items/Gems/SupportGemNovaProjectilesTwo	Nova Projectiles II	4	1	
+Metadata/Items/Gems/SupportGemChargedMark	Charged Mark	5	1	
+Metadata/Items/Gems/SupportGemMinionMeleeSplash	Minion Splash I	2	1	
+Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo	Minion Splash II	5	1	
+Metadata/Items/Gems/SkillGemArchonOfChayula	Archon of Chayula	0	0	buff,grants_active_skill,attack,area,trigger,physical,chaos,duration,conditional,storm
+Metadata/Items/Gems/SkillGemAncientGifts	Wildwood's Gifts	0	0	grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gems/SkillGemStarbornOnslaught	Starborn Onslaught	0	0	grants_active_skill,attack,area,melee,slam,physical,cold,duration
+Metadata/Items/Gems/SkillGemAzmerianSwarm	Azmerian Swarms	0	0	buff,grants_active_skill,minion,persistent,physical,lightning,cold,fire,duration
+Metadata/Items/Gems/SkillGemHarbingerOfMadness	Harbinger of Madness	0	0	buff,grants_active_skill,persistent,area,physical
+Metadata/Items/Gems/SkillGemGlacialClash	Soaring Midnight	0	0	grants_active_skill,attack,area,melee,slam,projectile,physical,cold,travel
+Metadata/Items/Gems/SkillGemSpiritVessel	Spirit Vessel	0	0	grants_active_skill,minion,companion,persistent,meta
+Metadata/Items/Gem/SupportGemHerDeclaration	Her Declaration	0	1	
+Metadata/Items/Gem/SupportGemPrototypeSeventeen	Prototype Seventeen	0	1	
+Metadata/Items/Gem/SupportGemSeraphsHeart	Seraph's Heart	0	1	
+Metadata/Items/Gem/SupportGemUhtredsRite	Uhtred's Rite	0	1	
+Metadata/Items/Gem/SupportGemTrickstersShard	Trickster's Shard	0	1	
+Metadata/Items/Gem/SupportGemArbitersReach	Arbiter's Reach	0	1	
+Metadata/Items/Gem/SupportGemTangmazusThurible	Tangmazu's Thurible	0	1	
+Metadata/Items/Gems/SkillGemMidnightStar	Midnight Zenith	0	0	grants_active_skill,buff,persistent,area,cold,duration
+Metadata/Items/Gem/SupportGemEshsProwess	Esh's Prowess	0	1	
+Metadata/Items/Gem/SupportGemBreachlordsRift	Breachlord's Rift	0	1	
+Metadata/Items/Gem/SupportGemBreachlordsAmalgam	Breachlord's Amalgam	0	1	
+Metadata/Items/Gem/SupportGemVruunsAftermath	Vruun's Aftermath	0	1	
+Metadata/Items/Gem/SupportGemVruunsInevitability	Vruun's Inevitability	0	1	
+Metadata/Items/Gem/SupportGemUhtredsConstellation	Uhtred's Constellation	0	1	
+Metadata/Items/Gem/SupportGemMedvedsFelling	Medved's Felling	0	1	
+Metadata/Items/Gem/SupportGemVoranasSiege	Vorana's Siege	0	1	
+Metadata/Items/Gem/SupportGemStyrnsMountain	Styrn's Mountain	0	1	
+Metadata/Items/Gem/SupportGemStyrnsFerocity	Styrn's Ferocity	0	1	
+Metadata/Items/Gem/SupportGemCathasBrilliance	Catha's Brilliance	0	1	
+Metadata/Items/Gem/SupportGemMorrigansInsight	Morrigan's Insight	0	1	
+Metadata/Items/Gem/SupportGemTulsAvalanche	Tul's Avalanche	0	1	
+Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier	Virtuous Barrier	0	0	buff,grants_active_skill,persistent
+Metadata/Items/Gems/SupportGemConcussiveRunes	Concussive Runes	0	1	
+Metadata/Items/Gems/SkillGemLeylines	Leylines	0	0	grants_active_skill,buff,persistent,area,duration
+Metadata/Items/Gems/SkillGemFrostflameNova	Frostflame Nova	0	0	grants_active_skill,spell,area,cold,fire,nova,repeatable
+Metadata/Items/Gems/SkillGemHollowShell	Hollow Shell	0	0	grants_active_skill,spell,buff,area,nova
+Metadata/Items/Gems/SkillGemMoltenShower	Molten Shower	0	0	grants_active_skill,attack,area,projectile,trigger,fire
+Metadata/Items/Gems/SupportGemRunicInfusion	Runic Infusion	0	1	
+Metadata/Items/Gems/SupportGemRuneforgedBlades	Runeforged Blades	0	1	
+Metadata/Items/Gems/SkillGemPoweredByVerisium	Powered by Verisium	0	0	grants_active_skill,spell,repeatable
+Metadata/Items/Gems/SkillGemRefutation	Refutation	0	0	buff,grants_active_skill,spell,duration,repeatable
+Metadata/Items/Gems/SkillGemRepulsion	Repulsion	0	0	grants_active_skill,spell,attack,area,trigger,physical,duration,curse,repeatable
+Metadata/Items/Gems/SkillGemTriskelionCascade	Triskelion Cascade	0	0	grants_active_skill,spell,buff,duration
+Metadata/Items/Gems/SkillGemGelidPalm	Gelid Palm	0	0	buff,grants_active_skill,attack,persistent,area,cold
+Metadata/Items/Gems/SkillGemSkyfall	Skyfall	0	0	grants_active_skill,spell,minion,area,physical,cold,conditional,repeatable
+Metadata/Items/Gems/SkillGemDetonateLiving	Detonate Living	0	0	grants_active_skill,spell,area,physical,repeatable
+Metadata/Items/Gems/SkillGemAnimusExchange	Animus Exchange	0	0	grants_active_skill,spell
+Metadata/Items/Gems/SkillGemBitterDead	Bitter Dead	0	0	grants_active_skill,spell,area,cold,repeatable
+Metadata/Items/Gems/SkillGemEternalMarch	Eternal March	0	0	grants_active_skill,spell,minion
+Metadata/Items/Gems/SkillGemGrimPillars	Grim Pillars	0	0	grants_active_skill,spell,area,cold,duration,nova
+Metadata/Items/Gems/SkillGemVerisiumManifestation	Verisium Manifestations	0	0	buff,grants_active_skill,minion,persistent,duration
+Metadata/Items/Gems/SkillGemRemnantsOfKalguur	Remnants of Kalguur	0	0	grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gems/SkillGemWardboundMinions	Wardbound Minions	0	0	grants_active_skill,spell,minion,duration,repeatable
+Metadata/Items/Gems/SupportGemRunicExtraction	Runic Extraction	0	1	
+Metadata/Items/Gems/SkillGemFragmentsOfThePast	Fragments Of The Past	0	0	grants_active_skill,attack,area,projectile,trigger,sustained,cold,duration
+Metadata/Items/Gems/SkillGemConductiveRunes	Conductive Runes	0	0	grants_active_skill,attack,area,lightning,duration,hazard
+Metadata/Items/Gems/SkillGemUniqueAtziriHerald	Herald of the Royal Queen	0	0	buff,grants_active_skill,attack,persistent,area,physical,herald,payoff
+Metadata/Items/Gems/SkillGemAnimusSplinters	Animus Splinters	0	0	grants_active_skill,meta
+Metadata/Items/Gems/SupportGemScouringFlame	Scouring Flame	0	1	
+Metadata/Items/Gems/SkillGemRunicReprieve	Runic Reprieve	0	0	grants_active_skill,spell,channelling
+Metadata/Items/Gems/SupportGemFistOfKalguur	Fist Of Kalguur	0	1	
+Metadata/Items/Gems/SkillGemVoltaicBarrier	Voltaic Barrier	0	0	grants_active_skill,attack,area,trigger,lightning,chaining
+Metadata/Items/Gems/SupportGemHealingRunes	Healing Runes	0	1	
+Metadata/Items/Gems/SupportOlrothsConviction	Olroth's Conviction	0	1	
+Metadata/Items/Gems/SkillGemExplosiveTransmutation	Explosive Transmutation	0	0	buff,grants_active_skill,spell,persistent,area,trigger,physical,lightning,cold,fire,chaos
+Metadata/Items/Gems/SkillGemRainOfBlades	Rain of Blades	0	0	grants_active_skill,attack,buff,area,trigger,duration
+Metadata/Items/Gems/SupportGemOlrothsHubris	Olroth's Hubris	0	1	
+Metadata/Items/Gems/SkillGemSmashToSmithereens	Smash to Smithereens	0	0	grants_active_skill,attack,area,trigger,fire

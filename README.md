@@ -27,9 +27,9 @@ The app only does what GGG allows for third-party tools:
 1. Start the app, then start Path of Exile 2. The overlay only shows up while the game is running and in front (☰ → Overlay to change that). To show it while the game is closed, double-click the PoE2 Guide icon next to the clock.
 2. **Unlock** the overlay with the 🔓 button (top left), drag it where you want it and resize it from its edges / bottom-right corner. Click 🔒 again to lock it: when locked, clicks go through the overlay to the game (except on the top bar).
 3. Open the **☰ menu** (top right) and set up your character:
-   - **Weapon**: your weapon type → weapon base reminders at the right level and the weapons vendor regex.
-   - **Defence**: Energy Shield, Evasion or Armour → the armour vendor regex.
-   - **Build (gems)**: pick a `.build` file from the in-game Build Planner (`Documents\My Games\Path of Exile 2\BuildPlanner`) → the GEMS block shows which gems to equip at your level.
+   - **Weapon**: your weapon type → weapon base reminders at the right level and the weapons vendor regex (without a build file).
+   - **Defence**: Energy Shield, Evasion or Armour → the armour vendor regex (without a build file).
+   - **Build**: pick a `.build` file from the in-game Build Planner (`Documents\My Games\Path of Exile 2\BuildPlanner`). See [Build files](#build-files) below.
 4. Play. Everything is mouse-driven: there are no keyboard shortcuts.
 
 ### Automatic tracking
@@ -38,23 +38,49 @@ The app finds `Client.txt` by itself (Steam and standalone installs). Then, ever
 
 - the guide **moves to the matching step** (and goes back if you revisit an earlier zone);
 - your **real level** is used for the XP advice;
-- the **timer** runs (▶ to play / pause; it pauses when the game closes and resumes on the next campaign zone) and your times are saved zone by zone (☰ → Times).
+- the **timer** runs (▶ to play / pause; it pauses when the game closes and resumes on the next campaign zone) and your times are saved zone by zone (☰ → Times). A visit under 20 seconds outside towns and hideouts never counts as a best time.
 
 If `Client.txt` is not found: ☰ → Client.txt → Choose Client.txt…. You can always move between steps by hand with ◀ ▶, or jump to any step from ☰ → Campaign.
 
 ### The overlay blocks
 
+The overlay has two tabs, switched with the **BUILD / GUIDE** button in the top bar. It goes back to the campaign tab by itself on every zone change.
+
+**Campaign tab** (where to go, what to do):
+
 | Block | What it shows |
 |---|---|
-| **Top bar** | Act and step, 💎 gems, 🛡 / ⚔ vendor regexes (in town), timer, ◀ ▶ previous / next step, ▲ fold the overlay, ☰ menu |
+| **Top bar** | Act and step, BUILD tab, ★ / 🎯 vendor regexes with a build file, ⚔ / 🛡 without (in town: click, then Ctrl+V in the vendor's search box), timer, ◀ ▶ previous / next step, ▲ fold the overlay, ☰ menu |
+| **Notification** | One orange line when the BUILD tab has something worth a look: a **weapon upgrade** from the build at your level (★ = highlighted by the guide), new gems. The BUILD button turns orange too ("BUILD !") |
 | **EXP** | **CLEAR** (kill everything worth it), **PATH** (only what is on your way) or **RUSH** (run to the exit), based on the guide and your real level. When you are 1+ level behind, an **XP catch-up** line suggests the best zone to farm (here, or a good XP zone you already have the Waypoint for) |
 | **EXIT** | Where to go next, plus optional side zones (★) |
-| **OBJECTIVES** | What to do in the zone. Permanent buffs (Passive Points, Resistances, Spirit…) are marked as mandatory; optional rewards are marked ★ |
-| **VENDOR** (in town) | Search regexes for the weapons (⚔) and armour (🛡) vendors. Click ⚔ / 🛡 in the top bar (or the line itself when unlocked), then Ctrl+V in the vendor's search box |
-| **GEMS** | New gems / supports to equip at your level, from your `.build` file. 💎 shows the whole build |
+| **OBJECTIVES** | What to do in the zone. Permanent buffs (Passive Points, Resistances, Spirit…) are marked as mandatory; optional rewards are marked ★; build tips for this zone and the Ascendancy to pick are marked ♦ |
 | **Weapon** | Your current weapon base and the next one to look for |
 
-The overlay grows automatically when there is more to show (e.g. vendor regexes in town) and goes back to your size afterwards.
+**Build tab** (from your `.build` file):
+
+| Block | What it shows |
+|---|---|
+| **Build** | Build name, Ascendancy, next passive (maxroll files) |
+| **GEAR TO AIM AT** | The guide's gear for your level with its main stats: targets, not what you will find at league start. ★ (orange) = base highlighted by the guide author; ✦ = new |
+| **VENDOR** | ★ the build's exact bases and 🎯 build regex (⚔ weapons / 🛡 armour without a build file): click a line to copy it |
+| **GEMS** | Every gem / support of the build at your level; ✦ = new |
+
+Opening the BUILD tab marks what you saw as seen, so the notification goes away. The overlay grows automatically when there is more to show and goes back to your size afterwards.
+
+### Build files
+
+The app reads (read-only) the `.build` files that build guides export for the in-game Build Planner (mobalytics, maxroll…). It uses whatever the file contains:
+
+- **Gems** (`skills`): GEMS block of the BUILD tab.
+- **Gear** (`inventory_slots`): GEAR TO AIM AT block of the BUILD tab (★ for highlighted bases), ★ regex of the guide's exact bases at your level.
+- **🎯 Build regex**: with a build file, a single regex replaces the generic ⚔ / 🛡 ones (Weapon / Defence settings, which are only used without a build file). It covers the build's weapon types (taken from the file's weapons at your level, otherwise the closest level in the file or in the other files of the same series: a Talisman build looks for Talismans from level 1) plus helmets, body armours, gloves, boots, belts, amulets and rings.
+- **Build profile**: from the gems active at your level (gem tags from [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), stored in `gems.tsv`) and the passives taken, the app works out whether the build uses attacks, spells or minions, its damage types and its defences (ES / Evasion / Armour). The 🎯 regex and the GEAR TO AIM AT stats keep only what serves that profile: the guides' example items often carry unrelated mods. The regex always looks for life, resistances, movement speed and the build's defence. For attack builds it also looks for flat damage of any type (physical, fire, cold, lightning: on the weapon, and "to Attacks" on gloves, rings and amulet), attack speed and + level of melee / projectile skills. For spell builds it looks for + level of spell skills, cast speed and spell / element damage.
+- **Passive order** (maxroll files): "Next passive" line at the top of the BUILD tab (point count = level - 1 + quest Passive Points collected).
+- **Description** (maxroll files): tips that name a zone show up in OBJECTIVES when you are there (♦ Build).
+- **Ascendancy**: reminder at the Ascendancy steps.
+- **Series per act**: files named `Act 1 - X`, `Act 2 - X`, `Act 4+ - X`… from the same guide are switched automatically when you change act (☰ → Character → Build to turn it off).
+- ☰ → Character → Build → **Build notes** shows everything (tips, gear per level, gem notes), and **Open the build guide** opens the guide's link in your browser.
 
 ### Menu ☰
 
