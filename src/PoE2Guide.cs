@@ -672,6 +672,7 @@ namespace PoE2Guide
     public class GearItem
     {
         public string slot;        // Weapon, Offhand, Helm, BodyArmour, Gloves, Boots, Belt, Amulet, Ring, Flask, Charm
+        public bool swap;          // Weapon2 / Offhand2 : 2e set d'armes (ex. Talisman pour Pounce sur un build arc)
         public int min, max;       // tranche de levels
         public string baseName;    // base affichée (ou nom de l'unique)
         public bool highlight;     // base mise en couleur par l'auteur du guide = grosse upgrade
@@ -704,6 +705,7 @@ namespace PoE2Guide
         {
             GearItem g = new GearItem();
             g.slot = Slot(it.inventory_id);
+            g.swap = (g.slot == "Weapon" || g.slot == "Offhand") && (it.inventory_id ?? "").EndsWith("2");
             g.min = it.level_interval != null && it.level_interval.Count > 0 ? Math.Max(1, it.level_interval[0]) : 1;
             g.max = it.level_interval != null && it.level_interval.Count > 1 ? it.level_interval[1] : 100;
             string[] lines = (it.additional_text ?? "").Replace("\r", "").Split('\n');
@@ -1003,7 +1005,9 @@ namespace PoE2Guide
         // Classe d'objet ("Item Class: Staves" → "stav") d'après le dernier mot de la base
         public static string WeaponClass(string baseName)
         {
-            string[] w = (baseName ?? "").ToLowerInvariant().Split(' ');
+            string bn = (baseName ?? "").ToLowerInvariant().Trim();
+            if (bn == "ethereal blade") return "dag"; // dague, malgré le "Blade"
+            string[] w = bn.Split(' ');
             switch (w[w.Length - 1])
             {
                 case "bow": return "bow";
@@ -1019,10 +1023,12 @@ namespace PoE2Guide
                 case "shield": case "targe": return "shi";
                 case "buckler": return "buc";
                 case "mace": case "hammer": case "maul": case "club": return "(one|two) hand mac";
-                case "sword": case "blade": case "sabre": return "(one|two) hand sw";
+                case "sword": case "blade": case "sabre": case "broadsword": case "scimitar": case "shortsword": case "falchion": case "cutlass": case "messer":
+                case "greatsword": case "claymore": case "longsword": case "greatblade": return "(one|two) hand sw";
                 case "axe": case "hatchet": case "cleaver": return "(one|two) hand ax";
                 case "claw": return "cla";
-                case "dagger": case "knife": return "dag";
+                case "dagger": case "knife": case "shank": case "breaker": case "dirk": case "cinquedea": return "dag";
+                case "trap": return "trap";
                 case "flail": return "fla";
             }
             return null;
@@ -2083,12 +2089,15 @@ namespace PoE2Guide
             int used = 0;
             foreach (Control c in dockOrder)
                 if (c != lblText && c != lblLayout && IsShown(c)) used += c.Height;
-            int textH = lblText.Visible ? lblText.MeasureHeight(DisplayRectangle.Width) : 0;
+            int textH = IsShown(lblText) ? lblText.MeasureHeight(DisplayRectangle.Width) : 0; // IsShown : .Visible vaut false tant que la fenêtre n'est pas affichée
             if (!fitting && IsHandleCreated && WindowState == FormWindowState.Normal)
             {
                 if (baseH <= 0) baseH = Height;
                 int chrome = Height - DisplayRectangle.Height;
-                int want = Math.Max(baseH, used + textH + chrome + S(4));
+                // Hauteur choisie (baseH) gardée seulement s'il y a une carte de zone pour remplir la place ;
+                // sinon l'overlay colle au contenu (pas de grand vide sous les objectifs)
+                int content = used + textH + chrome + S(4);
+                int want = IsShown(lblLayout) ? Math.Max(baseH, content + S(110)) : content;
                 int maxH = Screen.FromControl(this).WorkingArea.Bottom - Top;
                 want = Math.Min(want, Math.Max(baseH, maxH));
                 if (want != Height)
@@ -2305,7 +2314,10 @@ namespace PoE2Guide
 
             // ── BUILD ──
             m.Items.Add(PoeMenuRenderer.Header(L("Personnage", "Character")));
-            ToolStripMenuItem wItem = new ToolStripMenuItem("Weapon : " + (string.IsNullOrEmpty(settings.weapon) ? L("(aucune)", "(none)") : settings.weapon) + (Profile() != null ? L("  (regex : celle du build)", "  (regex: the build's)") : ""));
+            string bwk = BuildWeaponKey();
+            ToolStripMenuItem wItem = new ToolStripMenuItem("Weapon : " + (bwk != null ? bwk + L("  (du build)", "  (from the build)")
+                : (string.IsNullOrEmpty(settings.weapon) ? L("(aucune)", "(none)") : settings.weapon) + (Profile() != null ? L("  (regex : celle du build)", "  (regex: the build's)") : "")));
+            if (bwk != null) wItem.Enabled = false; // choix manuel = repli sans fichier build
             FillWeaponItems(wItem.DropDownItems);
             m.Items.Add(wItem);
             m.Items.Add(DefenseMenu());
@@ -2500,6 +2512,7 @@ namespace PoE2Guide
                 case "Two Hand Axe": return new string[] { "s: two hand ax", RxAttack + RxMelee };
                 case "Claw": return new string[] { "s: cla", RxAttack + RxMelee };
                 case "Dagger": return new string[] { "s: dag", RxAttack + RxMelee };
+                case "Traps": return new string[] { "s: trap", RxAttack };
                 case "Flail": return new string[] { "s: fla", RxAttack + RxMelee };
                 case "Wand (caster)": return new string[] { "s: wa", @"ell.*ge$|st spe|^\+.*sp.*ls$" };
                 case "Staff (caster)": return new string[] { "s: stav", @"ell.*ge$|st spe|^\+.*sp.*ls$" };
@@ -2781,7 +2794,7 @@ namespace PoE2Guide
             if (sw.IsRunning && !string.IsNullOrEmpty(code))
             {
                 r = CurRun(true);
-                r.character = settings.characterName; r.weapon = settings.weapon;
+                r.character = settings.characterName; r.weapon = CurWeapon();
                 ZoneRec z = FindZone(r, code);
                 if (z == null)
                 {
@@ -2922,16 +2935,59 @@ namespace PoE2Guide
         // ---------- Texte selon l'arme choisie ----------
         // Dans guide.json, une ligne qui commence par "[attaque] " ne s'affiche que pour une Martial Weapon,
         // "[sort] " que pour Wand / Staff / Sceptre. Sans arme choisie : les deux, préfixées.
+        // Type d'arme : celui de l'arme principale du build chargé (Weapon1), sinon le choix manuel (menu ☰ → Weapon)
+        string CurWeapon()
+        {
+            string b = BuildWeaponKey();
+            return b ?? settings.weapon;
+        }
+        string BuildWeaponKey()
+        {
+            if (build == null || guide.weapons == null) return null;
+            foreach (GearItem g in BuildWeapons(BuildLvl()))
+            {
+                if (g.slot != "Weapon") continue;
+                // 1) base connue d'une liste d'armes du guide (règle aussi 1 main / 2 mains)
+                string bn = BuildRx.BaseForSearch(g.baseName);
+                foreach (KeyValuePair<string, List<WeaponBase>> kv in guide.weapons)
+                    foreach (WeaponBase wb in kv.Value)
+                        if (string.Equals(BuildRx.BaseForSearch(wb.name), bn, StringComparison.OrdinalIgnoreCase)) return kv.Key;
+                // 2) sinon d'après la classe d'arme
+                string c = BuildRx.WeaponClass(g.baseName);
+                bool two = Regex.IsMatch(bn, @"great|maul|hammer|claymore|longsword|poleaxe|halberd");
+                string k = null;
+                switch (c ?? "")
+                {
+                    case "bow": k = "Bow"; break;
+                    case "cr": k = "Crossbow"; break;
+                    case "spe": k = "Spear"; break;
+                    case "tali": k = "Talisman"; break;
+                    case "qua": k = "Quarterstaff"; break;
+                    case "wa": k = "Wand (caster)"; break;
+                    case "stav": k = "Staff (caster)"; break;
+                    case "sc": k = "Sceptre (minions)"; break;
+                    case "cla": k = "Claw"; break;
+                    case "dag": k = "Dagger"; break;
+                    case "fla": k = "Flail"; break;
+                    case "trap": k = "Traps"; break;
+                    case "(one|two) hand mac": k = two ? "Two Hand Mace" : "One Hand Mace"; break;
+                    case "(one|two) hand sw": k = two ? "Two Hand Sword" : "One Hand Sword"; break;
+                    case "(one|two) hand ax": k = two ? "Two Hand Axe" : "One Hand Axe"; break;
+                }
+                if (k != null && guide.weapons.ContainsKey(k)) return k;
+            }
+            return null;
+        }
         bool IsSpellWeapon()
         {
-            string w = settings.weapon ?? "";
+            string w = CurWeapon() ?? "";
             return w.Contains("caster") || w.Contains("minions");
         }
 
         string WeaponText(string text)
         {
             if (string.IsNullOrEmpty(text)) return "";
-            bool none = string.IsNullOrEmpty(settings.weapon), spell = IsSpellWeapon();
+            bool none = string.IsNullOrEmpty(CurWeapon()), spell = IsSpellWeapon();
             List<string> keep = new List<string>();
             foreach (string line in text.Replace("\\n", "\n").Split('\n'))
             {
@@ -3090,7 +3146,7 @@ namespace PoE2Guide
         string GearLine(GearItem g, int maxStats)
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append(SlotName(g.slot)).Append(" : ").Append(g.unique ? "◆ " : "").Append(g.baseName);
+            sb.Append(SlotName(g.slot)).Append(g.swap ? L(" (set 2)", " (set 2)") : "").Append(" : ").Append(g.unique ? "◆ " : "").Append(g.baseName);
             if (g.stats.Count > 0)
             {
                 List<string> st = new List<string>();
@@ -3153,7 +3209,7 @@ namespace PoE2Guide
             foreach (bool hl in new bool[] { true, false })
                 foreach (GearItem g in gear)
                 {
-                    if (g.slot != "Weapon" || g.highlight != hl || g.min > lvl || g.max < lvl || g.min <= state.hotAck) continue;
+                    if (g.slot != "Weapon" || g.swap || g.highlight != hl || g.min > lvl || g.max < lvl || g.min <= state.hotAck) continue;
                     string n = (hl ? "★ " : "") + g.baseName;
                     if (!r.Contains(n)) r.Add(n);
                 }
@@ -3255,18 +3311,29 @@ namespace PoE2Guide
             return NearestWeapons(all, lvl);
         }
 
+        // Armes du set principal (Weapon1 / Offhand1) au palier le plus proche, emplacement par emplacement.
+        // Le 2e set (Weapon2 / Offhand2, ex. Talisman pour Pounce sur un build arc) ne sert que s'il n'y a pas de set principal.
         static List<GearItem> NearestWeapons(List<GearItem> items, int lvl)
         {
-            List<GearItem> res = new List<GearItem>();
-            int best = int.MaxValue;
-            foreach (GearItem g in items)
+            foreach (bool swap in new bool[] { false, true })
             {
-                if (g.unique || (g.slot != "Weapon" && g.slot != "Offhand") || BuildRx.WeaponClass(g.baseName) == null) continue;
-                int d = lvl < g.min ? g.min - lvl : lvl > g.max ? lvl - g.max : 0;
-                if (d < best) { best = d; res.Clear(); }
-                if (d == best) res.Add(g);
+                List<GearItem> res = new List<GearItem>();
+                foreach (string slot in new string[] { "Weapon", "Offhand" })
+                {
+                    List<GearItem> near = new List<GearItem>();
+                    int best = int.MaxValue;
+                    foreach (GearItem g in items)
+                    {
+                        if (g.unique || g.slot != slot || g.swap != swap || BuildRx.WeaponClass(g.baseName) == null) continue;
+                        int d = lvl < g.min ? g.min - lvl : lvl > g.max ? lvl - g.max : 0;
+                        if (d < best) { best = d; near.Clear(); }
+                        if (d == best) near.Add(g);
+                    }
+                    res.AddRange(near);
+                }
+                if (res.Count > 0) return res;
             }
-            return res;
+            return new List<GearItem>();
         }
 
         // Ajoute les lignes ★ Bases et 🎯 Build (une seule regex : armes du build + armure / bijoux, stats du profil).
@@ -3493,13 +3560,16 @@ namespace PoE2Guide
             return bi;
         }
 
-        // Table des gems (gems.tsv, tirée de Path of Building) : id du fichier .build → nom en jeu + tier
+        // Table des gems (gems.tsv, tirée de Path of Building + poe2db pour les classes 1.0) : id du fichier .build → nom en jeu + tier
         Dictionary<string, KeyValuePair<string, int>> gemTable;
+        Dictionary<string, string> gemIdByName; // nom normalisé → id (repli si l'id du fichier .build n'est pas dans la table)
+        static string NameKey(string n) { return Regex.Replace((n ?? "").ToLowerInvariant(), "[^a-z0-9]", ""); }
 
         void LoadGemTable()
         {
             gemTable = new Dictionary<string, KeyValuePair<string, int>>(StringComparer.OrdinalIgnoreCase);
             gemTags = new Dictionary<string, string[]>();
+            gemIdByName = new Dictionary<string, string>();
             try
             {
                 foreach (string line in File.ReadAllLines(Path.Combine(baseDir, "gems.tsv"), Encoding.UTF8))
@@ -3509,15 +3579,29 @@ namespace PoE2Guide
                     if (p.Length < 3) continue;
                     int tier; int.TryParse(p[2], out tier);
                     gemTable[p[0]] = new KeyValuePair<string, int>(p[1], tier);
-                    // 5e colonne : tags de la gem (spell, attack, melee, minion, cold…), tirés de Path of Building
+                    // 5e colonne : tags de la gem (spell, attack, melee, minion, cold…)
                     string[] tg = p.Length > 4 && p[4].Length > 0 ? p[4].Split(',') : new string[0];
                     gemTags[p[0].ToLowerInvariant().Replace("/items/gem/", "/items/gems/")] = tg;
                     // les fichiers .build écrivent parfois "Items/Gem/" au lieu de "Items/Gems/"
                     gemTable[p[0].Replace("/Items/Gems/", "/Items/Gem/")] = gemTable[p[0]];
                     gemTable[p[0].Replace("/Items/Gem/", "/Items/Gems/")] = gemTable[p[0]];
+                    string nk = NameKey(p[1]) + (p.Length > 3 && p[3] == "1" ? "#s" : "");
+                    if (!gemIdByName.ContainsKey(nk)) gemIdByName[nk] = p[0];
                 }
             }
             catch { }
+        }
+
+        // Id connu de la table : tel quel, sinon d'après le nom déduit de l'id (SkillGemViperStrike → Viper Strike)
+        string KnownGemId(string id)
+        {
+            if (gemTable == null) LoadGemTable();
+            if (id == null) return null;
+            if (gemTable.ContainsKey(id)) return id;
+            string tail = id.Substring(id.LastIndexOf('/') + 1);
+            string k = NameKey(GemNameGuess(id)) + (tail.StartsWith("SupportGem") ? "#s" : "");
+            string r;
+            return gemIdByName.TryGetValue(k, out r) ? r : null;
         }
 
         // Level de personnage requis par niveau de gem (tier N = gem taillée au niveau N)
@@ -3527,7 +3611,8 @@ namespace PoE2Guide
         {
             if (gemTable == null) LoadGemTable();
             KeyValuePair<string, int> v;
-            if (id != null && gemTable.TryGetValue(id, out v)) return v;
+            string kid = KnownGemId(id);
+            if (kid != null && gemTable.TryGetValue(kid, out v)) return v;
             return new KeyValuePair<string, int>(GemNameGuess(id), 0);
         }
 
@@ -3552,7 +3637,8 @@ namespace PoE2Guide
         {
             if (gemTable == null) LoadGemTable();
             string[] t;
-            return id != null && gemTags.TryGetValue(id.ToLowerInvariant().Replace("/items/gem/", "/items/gems/"), out t) ? t : new string[0];
+            string kid = KnownGemId(id);
+            return kid != null && gemTags.TryGetValue(kid.ToLowerInvariant().Replace("/items/gem/", "/items/gems/"), out t) ? t : new string[0];
         }
 
         // Profil du build au level donné (gems actives + passifs) ; null sans build
@@ -3749,7 +3835,7 @@ namespace PoE2Guide
             {
                 string k = key;
                 ToolStripMenuItem it = new ToolStripMenuItem(k);
-                it.Checked = k == settings.weapon;
+                it.Checked = k == CurWeapon();
                 it.Click += delegate { settings.weapon = k; RefreshView(); SaveAll(); };
                 items.Add(it);
             }
@@ -3979,7 +4065,8 @@ namespace PoE2Guide
             UpdateXpAdvice(st, town, live, rec, outLv, inZone, mult);
 
             List<WeaponBase> list = null;
-            if (guide.weapons != null && !string.IsNullOrEmpty(settings.weapon)) guide.weapons.TryGetValue(settings.weapon, out list);
+            string wk = CurWeapon();
+            if (guide.weapons != null && !string.IsNullOrEmpty(wk)) guide.weapons.TryGetValue(wk, out list);
             if (list == null || list.Count == 0)
             {
                 lblWeapon.Text = L("⚔ Weapon : clic ici (ou ☰) pour choisir ton type de Weapon → rappels de bases au bon level.", "⚔ Weapon: click here (or ☰) to pick your Weapon type → base reminders at the right level.");
@@ -3992,7 +4079,7 @@ namespace PoE2Guide
                 if (w.lvl <= Lp && (cur == null || w.lvl >= cur.lvl)) cur = w;
                 if (w.lvl > Lp && (next == null || w.lvl < next.lvl)) next = w;
             }
-            StringBuilder sb = new StringBuilder("⚔ " + settings.weapon + " : ");
+            StringBuilder sb = new StringBuilder("⚔ " + wk + " : ");
             sb.Append(cur != null ? cur.name + " (" + cur.lvl + ")" : "—");
             if (next != null) sb.Append(L("   ›  prochaine : ", "   ›  next: ") + next.name + " (" + next.lvl + ")" + (next.craft ? " ⚒" : ""));
 

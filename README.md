@@ -27,7 +27,7 @@ The app only does what GGG allows for third-party tools:
 1. Start the app, then start Path of Exile 2. The overlay only shows up while the game is running and in front (☰ → Overlay to change that). To show it while the game is closed, double-click the PoE2 Guide icon next to the clock.
 2. **Unlock** the overlay with the 🔓 button (top left), drag it where you want it and resize it from its edges / bottom-right corner. Click 🔒 again to lock it: when locked, clicks go through the overlay to the game (except on the top bar).
 3. Open the **☰ menu** (top right) and set up your character:
-   - **Weapon**: your weapon type → weapon base reminders at the right level and the weapons vendor regex (without a build file).
+   - **Weapon**: with a build file, the weapon type comes from the build's main weapon (weapon set 1). Without one, pick it here → weapon base reminders at the right level and the weapons vendor regex.
    - **Defence**: Energy Shield, Evasion or Armour → the armour vendor regex (without a build file).
    - **Build**: pick a `.build` file from the in-game Build Planner (`Documents\My Games\Path of Exile 2\BuildPlanner`). See [Build files](#build-files) below.
 4. Play. Everything is mouse-driven: there are no keyboard shortcuts.
@@ -75,7 +75,7 @@ The app reads (read-only) the `.build` files that build guides export for the in
 - **Gems** (`skills`): GEMS block of the BUILD tab.
 - **Gear** (`inventory_slots`): GEAR TO AIM AT block of the BUILD tab (★ for highlighted bases), ★ regex of the guide's exact bases at your level.
 - **🎯 Build regex**: with a build file, a single regex replaces the generic ⚔ / 🛡 ones (Weapon / Defence settings, which are only used without a build file). It covers the build's weapon types (taken from the file's weapons at your level, otherwise the closest level in the file or in the other files of the same series: a Talisman build looks for Talismans from level 1) plus helmets, body armours, gloves, boots, belts, amulets and rings.
-- **Build profile**: from the gems active at your level (gem tags from [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), stored in `gems.tsv`) and the passives taken, the app works out whether the build uses attacks, spells or minions, its damage types and its defences (ES / Evasion / Armour). The 🎯 regex and the GEAR TO AIM AT stats keep only what serves that profile: the guides' example items often carry unrelated mods. The regex always looks for life, resistances, movement speed and the build's defence. For attack builds it also looks for flat damage of any type (physical, fire, cold, lightning: on the weapon, and "to Attacks" on gloves, rings and amulet), attack speed and + level of melee / projectile skills. For spell builds it looks for + level of spell skills, cast speed and spell / element damage.
+- **Build profile**: from the gems active at your level (gem tags from [Path of Building PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), plus the 1.0 Duelist / Shadow skills from [poe2db](https://poe2db.tw/), stored in `gems.tsv`) and the passives taken, the app works out whether the build uses attacks, spells or minions, its damage types and its defences (ES / Evasion / Armour). The 🎯 regex and the GEAR TO AIM AT stats keep only what serves that profile: the guides' example items often carry unrelated mods. The regex always looks for life, resistances, movement speed and the build's defence. For attack builds it also looks for flat damage of any type (physical, fire, cold, lightning: on the weapon, and "to Attacks" on gloves, rings and amulet), attack speed and + level of melee / projectile skills. For spell builds it looks for + level of spell skills, cast speed and spell / element damage.
 - **Passive order** (maxroll files): "Next passive" line at the top of the BUILD tab (point count = level - 1 + quest Passive Points collected).
 - **Description** (maxroll files): tips that name a zone show up in OBJECTIVES when you are there (♦ Build).
 - **Ascendancy**: reminder at the Ascendancy steps.
@@ -95,6 +95,7 @@ The app reads (read-only) the `.build` files that build guides export for the in
 - XP advice based on GuyThatDies' [How To: Campaign EXP](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp).
 - Route inspired by GuyThatDies' [How To Complete Act 1](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies) and [How To Complete Act 2](https://mobalytics.gg/poe-2/guides/guythatdies-how-to-complete-act-2).
 - Route and rewards cross-checked with Maxroll's campaign guide and poe2db.
+- Weapon bases (incl. Daggers, Swords and Traps for 1.0) and Duelist / Shadow skill data from [poe2db](https://poe2db.tw/).
 
 ## Development
 

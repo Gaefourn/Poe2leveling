@@ -1,4 +1,4 @@
-# gameId	nom en jeu	tier	support	tags  (source : Path of Building PoE2, src/Data/Gems.lua)
+# gameId	nom en jeu	tier	support	tags  (source : Path of Building PoE2, src/Data/Gems.lua ; Duelist / Shadow 1.0 : poe2db.tw)
 Metadata/Items/Gems/SkillGemIceNova	Ice Nova	1	0	intelligence,grants_active_skill,spell,area,cold,duration,nova,repeatable
 Metadata/Items/Gems/SkillGemLeapSlam	Leap Slam	7	0	strength,grants_active_skill,attack,area,melee,slam,travel,payoff
 Metadata/Items/Gems/SkillGemMoltenCrash	Molten Crash	0	0	grants_active_skill,attack,shapeshift,bear,area,melee,slam,travel
@@ -966,3 +966,45 @@ Metadata/Items/Gems/SkillGemExplosiveTransmutation	Explosive Transmutation	0	0	b
 Metadata/Items/Gems/SkillGemRainOfBlades	Rain of Blades	0	0	grants_active_skill,attack,buff,area,trigger,duration
 Metadata/Items/Gems/SupportGemOlrothsHubris	Olroth's Hubris	0	1	
 Metadata/Items/Gems/SkillGemSmashToSmithereens	Smash to Smithereens	0	0	grants_active_skill,attack,area,trigger,fire
+Metadata/Items/Gem/SkillGemBloodiedBlade	Bloodied Blade	1	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,physical,channelling,sword
+Metadata/Items/Gem/SkillGemSandScour	Sand Scour	1	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,sustained,channelling,sword
+Metadata/Items/Gem/SkillGemEngage	Engage	1	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,sword
+Metadata/Items/Gem/SkillGemChargedSlash	Charged Slash	1	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,projectile,lightning,sword
+Metadata/Items/Gem/SkillGemEarthrend	Earthrend	3	0	strength,dexterity,grants_active_skill,attack,area,melee,trigger,sustained,duration,sword
+Metadata/Items/Gem/SkillGemHaemorrhage	Haemorrhage	3	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,physical,payoff,sword
+Metadata/Items/Gem/SkillGemIntimidate	Intimidate	3	0	strength,dexterity,grants_active_skill,attack,warcry,area,melee,trigger,nova
+Metadata/Items/Gem/SkillGemBladePlunge	Blade Plunge	5	0	strength,dexterity,grants_active_skill,attack,area,melee,trigger,sustained,physical,duration,channelling,sword
+Metadata/Items/Gem/SkillGemRendingDash	Rending Dash	5	0	strength,dexterity,grants_active_skill,attack,area,melee,physical,travel,payoff,sword
+Metadata/Items/Gem/SkillGemPerforate	Perforate	5	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,sustained,physical,sword
+Metadata/Items/Gem/SkillGemCyclone	Cyclone	7	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,sustained,channelling,wind,sword
+Metadata/Items/Gem/SkillGemEchoingStrikes	Echoing Strikes	9	0	strength,dexterity,grants_active_skill,spell,buff,duration
+Metadata/Items/Gem/SkillGemBladeConduit	Blade Conduit	9	0	strength,dexterity,grants_active_skill,attack,area,lightning,duration,nova,sword
+Metadata/Items/Gem/SkillGemBloodRage	Blood Rage	9	0	strength,dexterity,grants_active_skill,buff,conditional
+Metadata/Items/Gem/SkillGemWorldcutter	Worldcutter	11	0	strength,dexterity,grants_active_skill,attack,area,melee,strike,duration,channelling,staged,sword
+Metadata/Items/Gem/SkillGemRainOfSteel	Rain of Steel	13	0	strength,dexterity,grants_active_skill,attack,area,melee,projectile,trigger,sustained,duration,conditional,sword
+Metadata/Items/Gem/SkillGemArcaneParry	Arcane Parry	4	0	strength,dexterity,grants_active_skill,buff,attack,persistent,area,melee,trigger,physical,duration
+Metadata/Items/Gem/SkillGemShrapnelTrap	Shrapnel Trap	1	0	dexterity,intelligence,grants_active_skill,attack,area,trap,trigger,hazard
+Metadata/Items/Gem/SkillGemShroud	Shroud	1	0	dexterity,intelligence,grants_active_skill,attack,area,melee,trigger,duration,travel,dagger
+Metadata/Items/Gem/SkillGemFreezingTrap	Freezing Trap	1	0	dexterity,intelligence,grants_active_skill,attack,area,trap,projectile,trigger,cold,hazard
+Metadata/Items/Gem/SkillGemEtherealKnives	Ethereal Knives	1	0	dexterity,intelligence,grants_active_skill,attack,projectile,physical,chaos,dagger
+Metadata/Items/Gem/SkillGemViperStrike	Viper Strike	1	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,trigger,chaos,dagger
+Metadata/Items/Gem/SkillGemBladeOfNight	Blade of Night	3	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,trigger,duration,remnant,dagger
+Metadata/Items/Gem/SkillGemConcussiveTrap	Concussive Trap	3	0	dexterity,intelligence,grants_active_skill,attack,area,trap,trigger,duration,payoff,hazard,wind
+Metadata/Items/Gem/SkillGemPestilentVolley	Pestilent Volley	3	0	dexterity,intelligence,grants_active_skill,attack,area,projectile,chaos,duration,payoff,dagger
+Metadata/Items/Gem/SkillGemFireTrap	Fire Trap	5	0	dexterity,intelligence,grants_active_skill,attack,area,trap,trigger,fire,detonator,hazard
+Metadata/Items/Gem/SkillGemShadowAssault	Shadow Assault	5	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,dagger
+Metadata/Items/Gem/SkillGemWhispersOfTheDamned	Whispers of the Damned	5	0	dexterity,intelligence,grants_active_skill,warcry,area,chaos,duration,spread,dagger
+Metadata/Items/Gem/SkillGemShadowExtraction	Shadow Extraction	7	0	dexterity,intelligence,grants_active_skill,attack,area,melee,strike,dagger
+Metadata/Items/Gem/SkillGemWhirlingBlades	Whirling Blades	7	0	dexterity,intelligence,grants_active_skill,attack,projectile,physical,dagger
+Metadata/Items/Gem/SkillGemPoisonTrap	Poison Trap	7	0	dexterity,intelligence,grants_active_skill,attack,area,trap,trigger,fire,chaos,detonator,hazard
+Metadata/Items/Gem/SkillGemElectrocutionTrap	Electrocution Trap	9	0	dexterity,intelligence,grants_active_skill,attack,area,trap,trigger,lightning,hazard
+Metadata/Items/Gem/SkillGemDetonate	Detonate	9	0	dexterity,intelligence,grants_active_skill,detonator,trap
+Metadata/Items/Gem/SkillGemDuplicity	Duplicity	9	0	dexterity,intelligence,grants_active_skill,attack,area,trigger,duration,channelling,remnant,dagger
+Metadata/Items/Gem/SkillGemNullTrap	Null Trap	11	0	dexterity,intelligence,grants_active_skill,attack,area,trap,trigger,chaos,duration,hazard
+Metadata/Items/Gem/SkillGemContingencyPlan	Contingency Plan	11	0	dexterity,intelligence,grants_active_skill,buff,trap,dagger
+Metadata/Items/Gem/SkillGemBladeVortex	Blade Vortex	11	0	dexterity,intelligence,grants_active_skill,attack,area,sustained,physical,duration,channelling,dagger
+Metadata/Items/Gem/SkillGemClusterTrap	Cluster Trap	13	0	dexterity,intelligence,grants_active_skill,attack,area,trap,projectile,trigger,physical,hazard
+Metadata/Items/Gem/SkillGemEclipse	Eclipse	13	0	dexterity,intelligence,grants_active_skill,spell,buff,conditional
+Metadata/Items/Gem/SkillGemScrapCollector	Scrap Collector	4	0	dexterity,intelligence,grants_active_skill,buff,persistent,remnant
+Metadata/Items/Gem/SkillGemGrimBargain	Grim Bargain	8	0	dexterity,intelligence,grants_active_skill,buff,persistent
+Metadata/Items/Gem/SkillGemCloakOfDarkness	Cloak of Darkness	14	0	dexterity,intelligence,grants_active_skill,buff,persistent
