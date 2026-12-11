@@ -747,13 +747,14 @@ namespace PoE2Guide
 
         static readonly string[] AscNames = { "Smith of Kitava", "Warbringer", "Titan", "Deadeye", "Pathfinder", "Infernalist", "Blood Mage", "Lich",
             "Stormweaver", "Chronomancer", "Disciple of Varashta", "Tactician", "Witchhunter", "Gemling Legionnaire", "Invoker", "Acolyte of Chayula",
-            "Amazon", "Ritualist", "Spirit Walker", "Oracle", "Shaman" };
+            "Amazon", "Ritualist", "Spirit Walker", "Oracle", "Shaman", "Assassin", "Infiltrator", "Knight", "Gladiator" };
         // Ascendancy : d'après le nom du build, sinon d'après l'identifiant du fichier (Druid2…)
         public static string Ascendancy(BuildFile b)
         {
             if (b == null) return null;
             string n = (b.name ?? "") + " " + (b.description ?? "");
             foreach (string a in AscNames) if (Regex.IsMatch(n, @"\b" + Regex.Escape(a) + @"\b", RegexOptions.IgnoreCase)) return a;
+            if (Regex.IsMatch(n, @"\bChayula\b", RegexOptions.IgnoreCase)) return "Acolyte of Chayula"; // "Chayula Chaos Dagger…"
             switch (b.ascendancy ?? "")
             {
                 case "Druid1": return "Oracle";
@@ -883,7 +884,7 @@ namespace PoE2Guide
                 {
                     if (p.melee) f.Add("melee sk");
                     if (p.projectile) f.Add("ectile sk");
-                    f.Add("LOC:ph"); f.Add("LOC:fi"); f.Add("LOC:co"); f.Add("LOC:li");
+                    f.Add("LOC:ph"); f.Add("LOC:fi"); f.Add("LOC:co"); f.Add("LOC:li"); if (p.elems.Contains("chaos")) f.Add("LOC:ch");
                     f.Add("d phys"); f.Add("ck sp");
                 }
                 if (p.spell)
@@ -896,10 +897,12 @@ namespace PoE2Guide
                 return f;
             }
             f.Add("um life"); f.Add("RES:re"); f.Add("RES:ld"); f.Add("RES:ng"); f.Add("mov");
-            if (p.es) f.Add("energy sh");
-            if (p.evasion) f.Add("evasion");
-            if (p.armour) f.Add("armour");
-            if (p.attack) { f.Add("ATT:ph"); f.Add("ATT:fi"); f.Add("ATT:co"); f.Add("ATT:li"); f.Add("ck sp"); if (p.melee) f.Add("melee sk"); if (p.projectile) f.Add("ectile sk"); }
+            // Mods de défense seulement ("+# to Evasion", "increased Energy Shield"…) : pas la ligne de propriété de la base,
+            // sinon toutes les bases Evasion / ES s'allument
+            if (p.es) f.Add("[md] energy");
+            if (p.evasion) f.Add("[od] evasion");
+            if (p.armour) f.Add("[od] armour");
+            if (p.attack) { f.Add("ATT:ph"); f.Add("ATT:fi"); f.Add("ATT:co"); f.Add("ATT:li"); if (p.elems.Contains("chaos")) f.Add("ATT:ch"); if (p.crit) f.Add("[do] crit"); f.Add("ck sp"); if (p.melee) f.Add("melee sk"); if (p.projectile) f.Add("ectile sk"); }
             if (p.spell) { f.Add("spell sk"); f.Add("cast sp"); }
             if (p.minion) { f.Add("minion sk"); f.Add("allies"); }
             return f;
@@ -936,18 +939,18 @@ namespace PoE2Guide
             if (s.Contains("maximum life")) return "um life";
             if (s.Contains("maximum mana")) return "um mana";
             if (s.Contains("energy shield recharge")) return "ld rech";
-            if (s.Contains("energy shield")) return "energy sh";
+            if (s.Contains("energy shield")) return "[md] energy";
             if (s.Contains("movement speed")) return "mov";
             if (s.Contains("attack speed")) return "ck sp";
             if (s.Contains("cast speed")) return "cast sp";
             if (s.Contains("spirit")) return "spirit";
-            if (s.Contains("evasion")) return "evasion";
-            if (s.Contains("armour")) return "armour";
+            if (s.Contains("evasion")) return "[od] evasion";
+            if (s.Contains("armour")) return "[od] armour";
             if (s.Contains("strength")) return "to str";
             if (s.Contains("dexterity")) return "to dex";
             if (s.Contains("intelligence")) return "to int";
             if (s.Contains("rarity")) return "rarity";
-            if (s.Contains("critical")) return "crit";
+            if (s.Contains("critical")) return "[do] crit";
             if (s.Contains("mana regeneration")) return "mana reg";
             if (s.Contains("life regeneration")) return "life reg";
             if (s.Contains("stun threshold")) return "stun thr";
