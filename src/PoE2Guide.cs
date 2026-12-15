@@ -1262,8 +1262,8 @@ namespace PoE2Guide
 
             // Début de run : le chrono démarre en entrant dans The Riverbank
             if (code == "G1_1" && state.act == 0 && state.step == 0 && !sw.IsRunning && Elapsed() == 0) sw.Start();
-            // Reprise auto : changer de zone de campagne (Acts 1-4) relance le chrono, sauf pause manuelle
-            else if (!sw.IsRunning && !manualPause && Regex.IsMatch(code ?? "", @"^G[1-4]_")) sw.Start();
+            // Reprise auto : changer de zone de campagne (Acts 1-6) relance le chrono, sauf pause manuelle
+            else if (!sw.IsRunning && !manualPause && Regex.IsMatch(code ?? "", @"^G[1-6]_")) sw.Start();
 
             TrackZone(code);
             GemsOnZone();

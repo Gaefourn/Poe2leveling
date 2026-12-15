@@ -1,6 +1,6 @@
 # Poe2leveling
 
-A Windows overlay that guides you through the **Path of Exile 2 campaign (Acts 1 to 4)**, step by step: where to go, what to do, which permanent buffs to grab, how much to kill for XP, which gems to equip and what to look for at vendors.
+A Windows overlay that guides you through the **Path of Exile 2 campaign (Acts 1 to 6)**, step by step: where to go, what to do, which permanent buffs to grab, how much to kill for XP, which gems to equip and what to look for at vendors.
 
 Available in **English** and **French** (☰ menu → Language).
 
@@ -95,6 +95,7 @@ The app reads (read-only) the `.build` files that build guides export for the in
 - XP advice based on GuyThatDies' [How To: Campaign EXP](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp).
 - Route inspired by GuyThatDies' [How To Complete Act 1](https://mobalytics.gg/poe-2/guides/act-1-guide-guythatdies) and [How To Complete Act 2](https://mobalytics.gg/poe-2/guides/guythatdies-how-to-complete-act-2).
 - Route and rewards cross-checked with Maxroll's campaign guide and poe2db.
+- Acts 5 and 6 route and rewards from ConquestCapped's [Act 5](https://conquestcapped.com/guides/fr/path-of-exile-2/act-5/) and [Act 6](https://conquestcapped.com/guides/fr/path-of-exile-2/act-6/) walkthroughs.
 - Weapon bases (incl. Daggers, Swords and Traps for 1.0) and Duelist / Shadow skill data from [poe2db](https://poe2db.tw/).
 
 ## Development
